@@ -530,5 +530,13 @@ window.I18N.en = {
   "f39_p2": "<strong>Make an audio version</strong> of a document (PREMIUM): an MP3 per part, an M4B or an EPUB with the voice, to listen to on the phone or in the car. The sample is free.",
   "f39_p3": "<strong>Translate documents</strong> that aren't PDFs or e-books (PREMIUM): the whole document in another language, as a new Word file or .txt, with the headings in place.",
   "f39_p4": "And <strong>turn a document's pages into images</strong> (PREMIUM), as PNG or JPEG: a Word file comes out as it would on paper.",
-  "f39_mark": "DOCX · DOC · TXT · MD · RTF · ODT"
+  "f39_mark": "DOCX · DOC · TXT · MD · RTF · ODT",
+  "wn_meupc": "🖥 My PC",
+  "f40_num": "40 — MY PC",
+  "f40_h": "Your computer and your network, in one place.",
+  "f40_p": "The base tab is now <strong>“My PC”</strong>: inside it, “My Storage” with your drives, as before, and a new branch, “My Network”. Click either one to see everything in a table, with a filter.",
+  "f40_p2": "<strong>“My Network”</strong>: the computers on the internal network, at home or at work, and the folders each one shares, one click away; and, whenever you want, all the other devices, like printers and TVs. The network is only scanned if you ask, and the password stays with Windows. Free.",
+  "f40_p3": "<strong>Branches that don't respond stay in sight</strong>, greyed out, with the reason: (Not connected), (Not found), (Vault locked). They come back on their own when the drive does, no F5 needed.",
+  "f40_p4": "<strong>The views in the right-click menu</strong>, as a user asked: right-click an empty spot in the list, and the “View” section switches between details, compact and the icons, without going to the toolbar.",
+  "f40_mark": "My Storage · My Network · Filter · View"
 };

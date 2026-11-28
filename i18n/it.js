@@ -530,5 +530,13 @@ window.I18N.it = {
   "f39_p2": "<strong>Crea una versione audio</strong> di un documento (PREMIUM): un MP3 per parte, un M4B o un EPUB con la voce, da ascoltare sul telefono o in macchina. Il campione è gratis.",
   "f39_p3": "<strong>Tradurre documenti</strong> che non sono PDF né e-book (PREMIUM): l'intero documento in un'altra lingua, in un nuovo Word o .txt, con i titoli al loro posto.",
   "f39_p4": "E <strong>trasformare le pagine di un documento in immagini</strong> (PREMIUM), in PNG o JPEG: un Word esce come sulla carta.",
-  "f39_mark": "DOCX · DOC · TXT · MD · RTF · ODT"
+  "f39_mark": "DOCX · DOC · TXT · MD · RTF · ODT",
+  "wn_meupc": "🖥 Il mio PC",
+  "f40_num": "40 — IL MIO PC",
+  "f40_h": "Il computer e la rete, in un unico posto.",
+  "f40_p": "La scheda base diventa <strong>«Il mio PC»</strong>: al suo interno, «Il mio archivio» con le unità, come finora, e un nuovo ramo, «La mia rete». Un clic su ciascuno mostra tutto in una tabella, con filtro.",
+  "f40_p2": "<strong>«La mia rete»</strong>: i computer della rete interna, a casa o in azienda, e le cartelle che ognuno condivide, a un clic; e, quando vuoi, tutti gli altri dispositivi, come stampanti e televisori. La rete viene scansionata solo se lo chiedi, e la password resta a Windows. Gratis.",
+  "f40_p3": "<strong>I rami che non rispondono restano in vista</strong>, in grigio e con il motivo: (Non connesso), (Non trovato), (Cassaforte chiusa). Tornano da soli quando torna l'unità, senza F5.",
+  "f40_p4": "<strong>Le viste nel clic destro</strong>, su richiesta di un utente: in uno spazio vuoto dell'elenco, la sezione «Vista» passa tra dettagli, compatta e icone, senza andare alla barra.",
+  "f40_mark": "Il mio archivio · La mia rete · Filtra · Vista"
 };

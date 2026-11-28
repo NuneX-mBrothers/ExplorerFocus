@@ -530,5 +530,13 @@ window.I18N.pl = {
   "f39_p2": "<strong>Utwórz wersję audio</strong> dokumentu (PREMIUM): plik MP3 na każdą część, M4B albo EPUB z głosem, do słuchania na telefonie lub w samochodzie. Próbka jest za darmo.",
   "f39_p3": "<strong>Tłumacz dokumenty</strong>, które nie są plikami PDF ani e-bookami (PREMIUM): cały dokument w innym języku, w nowym pliku Word lub .txt, z nagłówkami na swoim miejscu.",
   "f39_p4": "A także <strong>zamieniaj strony dokumentu na obrazy</strong> (PREMIUM), w formacie PNG lub JPEG: plik Word wygląda jak na papierze.",
-  "f39_mark": "DOCX · DOC · TXT · MD · RTF · ODT"
+  "f39_mark": "DOCX · DOC · TXT · MD · RTF · ODT",
+  "wn_meupc": "🖥 Mój komputer",
+  "f40_num": "40 — MÓJ KOMPUTER",
+  "f40_h": "Komputer i sieć w jednym miejscu.",
+  "f40_p": "Karta bazowa nazywa się teraz <strong>„Mój komputer”</strong>: w niej „Mój magazyn” z Twoimi dyskami, jak dotąd, i nowa gałąź, „Moja sieć”. Kliknięcie każdej z nich pokazuje wszystko w tabeli, z filtrem.",
+  "f40_p2": "<strong>„Moja sieć”</strong>: komputery w sieci wewnętrznej, w domu lub w firmie, i foldery udostępniane przez każdy z nich, na jedno kliknięcie; a kiedy zechcesz, wszystkie inne urządzenia, jak drukarki i telewizory. Sieć jest skanowana tylko na żądanie, a hasło zostaje w Windows. Za darmo.",
+  "f40_p3": "<strong>Gałęzie, które nie odpowiadają, zostają na widoku</strong>, na szaro i z powodem: (Nie połączono), (Nie znaleziono), (Sejf zablokowany). Wracają same, gdy wraca dysk, bez F5.",
+  "f40_p4": "<strong>Widoki pod prawym przyciskiem</strong>, na prośbę użytkownika: w pustym miejscu listy sekcja „Widok” przełącza między szczegółami, widokiem kompaktowym i ikonami, bez sięgania do paska.",
+  "f40_mark": "Mój magazyn · Moja sieć · Filtruj · Widok"
 };

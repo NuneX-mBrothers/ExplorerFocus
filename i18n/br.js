@@ -534,5 +534,13 @@ window.I18N.br = {
   "f39_p2": "<strong>Fazer uma versão em áudio</strong> de um documento (PREMIUM): um MP3 por parte, um M4B ou um EPUB com a voz, para ouvir no celular ou no carro. A amostra é grátis.",
   "f39_p3": "<strong>Traduzir documentos</strong> que não são PDF nem e-books (PREMIUM): o documento inteiro em outro idioma, em um Word ou um .txt novo, com os títulos no lugar.",
   "f39_p4": "E <strong>transformar as páginas de um documento em imagens</strong> (PREMIUM), em PNG ou JPEG: um Word sai como no papel.",
-  "f39_mark": "DOCX · DOC · TXT · MD · RTF · ODT"
+  "f39_mark": "DOCX · DOC · TXT · MD · RTF · ODT",
+  "wn_meupc": "🖥 Meu PC",
+  "f40_num": "40 — MEU PC",
+  "f40_h": "O computador e a rede, num só lugar.",
+  "f40_p": "A aba base passa a ser <strong>«Meu PC»</strong>: dentro dela, «Meu armazenamento» com as unidades, como até agora, e um ramo novo, «Minha rede». Um clique em cada um mostra tudo numa tabela, com filtro.",
+  "f40_p2": "<strong>«Minha rede»</strong>: os computadores da rede interna, em casa ou na empresa, e as pastas que cada um compartilha, a um clique; e, quando você quiser, todos os outros aparelhos, como impressoras e TVs. A rede só é varrida a pedido, e a senha fica com o Windows. Grátis.",
+  "f40_p3": "<strong>Os ramos que não respondem ficam à vista</strong>, em cinza e com o motivo: (Desconectado), (Não encontrado), (Cofre trancado). Voltam sozinhos quando a unidade volta, sem F5.",
+  "f40_p4": "<strong>As visões no clique direito</strong>, a pedido de um usuário: num espaço vazio da lista, a área «Visão» muda entre os detalhes, a compacta e os ícones, sem ir à barra.",
+  "f40_mark": "Meu armazenamento · Minha rede · Filtrar · Visão"
 };

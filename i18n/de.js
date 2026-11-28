@@ -530,5 +530,13 @@ window.I18N.de = {
   "f39_p2": "Aus einem Dokument <strong>eine Audioversion erstellen</strong> (PREMIUM): eine MP3 pro Teil, ein M4B oder ein EPUB mit der Stimme, zum Hören auf dem Handy oder im Auto. Die Hörprobe ist kostenlos.",
   "f39_p3": "<strong>Dokumente übersetzen</strong>, die keine PDFs oder E-Books sind (PREMIUM): das ganze Dokument in einer anderen Sprache, als neue Word-Datei oder .txt, mit den Überschriften an ihrem Platz.",
   "f39_p4": "Und <strong>die Seiten eines Dokuments in Bilder umwandeln</strong> (PREMIUM), als PNG oder JPEG: Eine Word-Datei sieht aus wie auf Papier.",
-  "f39_mark": "DOCX · DOC · TXT · MD · RTF · ODT"
+  "f39_mark": "DOCX · DOC · TXT · MD · RTF · ODT",
+  "wn_meupc": "🖥 Mein PC",
+  "f40_num": "40 — MEIN PC",
+  "f40_h": "Computer und Netzwerk an einem Ort.",
+  "f40_p": "Der Basis-Tab heißt jetzt <strong>„Mein PC“</strong>: darin „Mein Speicher“ mit Ihren Laufwerken, wie bisher, und ein neuer Zweig, „Mein Netzwerk“. Ein Klick auf einen der beiden zeigt alles in einer Tabelle, mit Filter.",
+  "f40_p2": "<strong>„Mein Netzwerk“</strong>: die Computer im internen Netzwerk, zu Hause oder in der Firma, und die Ordner, die jeder freigibt, mit einem Klick; und, wann immer Sie wollen, alle anderen Geräte, etwa Drucker und Fernseher. Das Netzwerk wird nur auf Wunsch durchsucht, und das Passwort bleibt bei Windows. Kostenlos.",
+  "f40_p3": "<strong>Zweige, die nicht antworten, bleiben sichtbar</strong>, ausgegraut und mit dem Grund: (Nicht verbunden), (Nicht gefunden), (Tresor gesperrt). Sie kommen von selbst zurück, sobald das Laufwerk wieder da ist, ohne F5.",
+  "f40_p4": "<strong>Die Ansichten im Rechtsklick</strong>, auf Wunsch eines Nutzers: An einer freien Stelle der Liste wechselt der Bereich „Ansicht“ zwischen Details, Kompaktansicht und den Symbolen, ohne Umweg über die Leiste.",
+  "f40_mark": "Mein Speicher · Mein Netzwerk · Filtern · Ansicht"
 };

@@ -530,5 +530,13 @@ window.I18N.es = {
   "f39_p2": "<strong>Hacer una versión en audio</strong> de un documento (PREMIUM): un MP3 por parte, un M4B o un EPUB con la voz, para escucharla en el móvil o en el coche. La muestra es gratis.",
   "f39_p3": "<strong>Traducir documentos</strong> que no son PDF ni e-books (PREMIUM): el documento entero en otro idioma, en un Word o un .txt nuevo, con los títulos en su sitio.",
   "f39_p4": "Y <strong>pasar las páginas de un documento a imágenes</strong> (PREMIUM), en PNG o JPEG: un Word sale como en el papel.",
-  "f39_mark": "DOCX · DOC · TXT · MD · RTF · ODT"
+  "f39_mark": "DOCX · DOC · TXT · MD · RTF · ODT",
+  "wn_meupc": "🖥 Mi PC",
+  "f40_num": "40 — MI PC",
+  "f40_h": "El ordenador y la red, en un solo sitio.",
+  "f40_p": "La pestaña base pasa a ser <strong>«Mi PC»</strong>: dentro, «Mi almacenamiento» con las unidades, como hasta ahora, y una rama nueva, «Mi red». Un clic en cada uno lo muestra todo en una tabla, con filtro.",
+  "f40_p2": "<strong>«Mi red»</strong>: los ordenadores de la red interna, en casa o en la empresa, y las carpetas que comparte cada uno, a un clic; y, cuando quieras, todos los demás aparatos, como impresoras y televisores. La red solo se escanea si lo pides, y la contraseña se queda en Windows. Gratis.",
+  "f40_p3": "<strong>Las ramas que no responden siguen a la vista</strong>, en gris y con el motivo: (Desconectado), (No encontrada), (Caja fuerte cerrada). Vuelven solas cuando vuelve la unidad, sin F5.",
+  "f40_p4": "<strong>Las vistas en el clic derecho</strong>, a petición de un usuario: en un espacio vacío de la lista, el apartado «Vista» cambia entre detalles, compacta y los iconos, sin ir a la barra.",
+  "f40_mark": "Mi almacenamiento · Mi red · Filtrar · Vista"
 };

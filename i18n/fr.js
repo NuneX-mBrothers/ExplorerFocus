@@ -530,5 +530,13 @@ window.I18N.fr = {
   "f39_p2": "<strong>Faire une version audio</strong> d'un document (PREMIUM) : un MP3 par partie, un M4B ou un EPUB avec la voix, à écouter sur le téléphone ou en voiture. L'extrait est gratuit.",
   "f39_p3": "<strong>Traduire des documents</strong> qui ne sont ni des PDF ni des livres numériques (PREMIUM) : le document entier dans une autre langue, dans un nouveau fichier Word ou .txt, avec les titres à leur place.",
   "f39_p4": "Et <strong>transformer les pages d'un document en images</strong> (PREMIUM), en PNG ou JPEG : un fichier Word sort comme sur papier.",
-  "f39_mark": "DOCX · DOC · TXT · MD · RTF · ODT"
+  "f39_mark": "DOCX · DOC · TXT · MD · RTF · ODT",
+  "wn_meupc": "🖥 Mon PC",
+  "f40_num": "40 — MON PC",
+  "f40_h": "L'ordinateur et le réseau, au même endroit.",
+  "f40_p": "L'onglet de base devient <strong>« Mon PC »</strong> : à l'intérieur, « Mon stockage » avec vos disques, comme avant, et une nouvelle branche, « Mon réseau ». Un clic sur chacun affiche tout dans un tableau, avec un filtre.",
+  "f40_p2": "<strong>« Mon réseau »</strong> : les ordinateurs du réseau interne, à la maison ou au travail, et les dossiers que chacun partage, à un clic ; et, quand vous le voulez, tous les autres appareils, comme les imprimantes et les téléviseurs. Le réseau n'est balayé que si vous le demandez, et le mot de passe reste chez Windows. Gratuit.",
+  "f40_p3": "<strong>Les branches qui ne répondent pas restent visibles</strong>, en gris, avec la raison : (Déconnecté), (Introuvable), (Coffre verrouillé). Elles reviennent d'elles-mêmes quand le disque revient, sans F5.",
+  "f40_p4": "<strong>Les vues dans le clic droit</strong>, à la demande d'un utilisateur : sur un espace vide de la liste, la section « Vue » passe des détails à la vue compacte et aux icônes, sans aller dans la barre.",
+  "f40_mark": "Mon stockage · Mon réseau · Filtrer · Vue"
 };

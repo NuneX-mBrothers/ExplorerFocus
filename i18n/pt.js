@@ -530,5 +530,13 @@ window.I18N.pt = {
   "f39_p2": "<strong>Fazer uma versão em áudio</strong> de um documento (PREMIUM): um MP3 por parte, um M4B ou um EPUB com a voz, para ouvir no telefone ou no carro. A amostra é grátis.",
   "f39_p3": "<strong>Traduzir documentos</strong> que não são PDF nem e-books (PREMIUM): o documento inteiro noutra língua, num Word ou num .txt novo, com os títulos no lugar.",
   "f39_p4": "E <strong>passar as páginas de um documento a imagens</strong> (PREMIUM), em PNG ou JPEG: um Word sai como no papel.",
-  "f39_mark": "DOCX · DOC · TXT · MD · RTF · ODT"
+  "f39_mark": "DOCX · DOC · TXT · MD · RTF · ODT",
+  "wn_meupc": "🖥 O meu PC",
+  "f40_num": "40 — O MEU PC",
+  "f40_h": "O computador e a rede, num só sítio.",
+  "f40_p": "O separador de base passa a <strong>«O meu PC»</strong>: lá dentro, «O meu armazenamento» com os discos, como até aqui, e um ramo novo, «A minha rede». Um clique em cada um mostra tudo numa tabela, com filtro.",
+  "f40_p2": "<strong>«A minha rede»</strong>: os computadores da rede interna, em casa ou na empresa, e as pastas que cada um partilha, a um clique; e, quando se quiser, todos os outros aparelhos, como impressoras e televisões. A rede só é varrida a pedido, e a palavra-passe fica com o Windows. Grátis.",
+  "f40_p3": "<strong>Os ramos que não respondem ficam à vista</strong>, a cinzento e com o porquê: (Desligado), (Não encontrado), (Cofre trancado). Voltam sozinhos quando o disco volta, sem F5.",
+  "f40_p4": "<strong>As vistas no clique direito</strong>, a pedido de um utilizador: num espaço vazio da lista, a área «Vista» muda entre os detalhes, a compacta e os ícones, sem ir à barra.",
+  "f40_mark": "O meu armazenamento · A minha rede · Filtrar · Vista"
 };

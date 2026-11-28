@@ -538,5 +538,6 @@ window.I18N.de = {
   "f40_p2": "<strong>„Mein Netzwerk“</strong>: die Computer im internen Netzwerk, zu Hause oder in der Firma, und die Ordner, die jeder freigibt, mit einem Klick; und, wann immer Sie wollen, alle anderen Geräte, etwa Drucker und Fernseher. Das Netzwerk wird nur auf Wunsch durchsucht, und das Passwort bleibt bei Windows. Kostenlos.",
   "f40_p3": "<strong>Zweige, die nicht antworten, bleiben sichtbar</strong>, ausgegraut und mit dem Grund: (Nicht verbunden), (Nicht gefunden), (Tresor gesperrt). Sie kommen von selbst zurück, sobald das Laufwerk wieder da ist, ohne F5.",
   "f40_p4": "<strong>Die Ansichten im Rechtsklick</strong>, auf Wunsch eines Nutzers: An einer freien Stelle der Liste wechselt der Bereich „Ansicht“ zwischen Details, Kompaktansicht und den Symbolen, ohne Umweg über die Leiste.",
-  "f40_mark": "Mein Speicher · Mein Netzwerk · Filtern · Ansicht"
+  "f40_mark": "Mein Speicher · Mein Netzwerk · Filtern · Ansicht",
+  "f40_p5": "<strong>Jedes Gerät im Netzwerk hat sein eigenes Menü</strong>, im Baum und in der Tabelle: „Über dieses Gerät…“ zeigt alles, was sich darüber herausfinden lässt (bei einem Shelly auch Leistung, Energie und Temperatur), und „Seite des Geräts öffnen“ öffnet die Seite des Routers, des Druckers oder des Shelly. In den Tabellen ist das Rechtsklickmenü dasselbe wie im Baum."
 };

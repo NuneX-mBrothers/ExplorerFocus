@@ -538,5 +538,6 @@ window.I18N.en = {
   "f40_p2": "<strong>“My Network”</strong>: the computers on the internal network, at home or at work, and the folders each one shares, one click away; and, whenever you want, all the other devices, like printers and TVs. The network is only scanned if you ask, and the password stays with Windows. Free.",
   "f40_p3": "<strong>Branches that don't respond stay in sight</strong>, greyed out, with the reason: (Not connected), (Not found), (Vault locked). They come back on their own when the drive does, no F5 needed.",
   "f40_p4": "<strong>The views in the right-click menu</strong>, as a user asked: right-click an empty spot in the list, and the “View” section switches between details, compact and the icons, without going to the toolbar.",
-  "f40_mark": "My Storage · My Network · Filter · View"
+  "f40_mark": "My Storage · My Network · Filter · View",
+  "f40_p5": "<strong>Every device on the network has its own menu</strong>, in the tree and in the table: “About this device…” shows everything that can be found out about it (on a Shelly, also its power, energy and temperature), and “Open the device's page” opens the router's, the printer's or the Shelly's page. In the tables, the right-click menu is the same as in the tree."
 };

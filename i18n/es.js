@@ -539,5 +539,5 @@ window.I18N.es = {
   "f40_p3": "<strong>Las ramas que no responden siguen a la vista</strong>, en gris y con el motivo: (Desconectado), (No encontrada), (Caja fuerte cerrada). Vuelven solas cuando vuelve la unidad, sin F5.",
   "f40_p4": "<strong>Las vistas en el clic derecho</strong>, a petición de un usuario: en un espacio vacío de la lista, el apartado «Vista» cambia entre detalles, compacta y los iconos, sin ir a la barra.",
   "f40_mark": "Mi almacenamiento · Mi red · Filtrar · Vista",
-  "f40_p5": "<strong>Cada aparato de la red tiene su propio menú</strong>, en el árbol y en la tabla: «Acerca de este aparato…» muestra todo lo que se puede saber de él (en un Shelly, también la potencia, la energía y la temperatura), y «Abrir la página del aparato» abre la del router, la impresora o el Shelly. En las tablas, el clic derecho es el mismo que en el árbol."
+  "f40_p5": "<strong>Cada aparato de la red tiene su propio menú</strong>, en el árbol y en la tabla: «Acerca de este aparato…» muestra todo lo que se puede saber de él (en un Shelly, también la potencia, la energía y la temperatura), y «Abrir la página del aparato» abre la del router, la impresora o el Shelly. En las tablas, el clic derecho es el mismo que en el árbol. Y dos aparatos con la misma IP aparecen en rojo, con el otro a un clic."
 };

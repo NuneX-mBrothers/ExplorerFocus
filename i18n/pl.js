@@ -539,5 +539,5 @@ window.I18N.pl = {
   "f40_p3": "<strong>Gałęzie, które nie odpowiadają, zostają na widoku</strong>, na szaro i z powodem: (Nie połączono), (Nie znaleziono), (Sejf zablokowany). Wracają same, gdy wraca dysk, bez F5.",
   "f40_p4": "<strong>Widoki pod prawym przyciskiem</strong>, na prośbę użytkownika: w pustym miejscu listy sekcja „Widok” przełącza między szczegółami, widokiem kompaktowym i ikonami, bez sięgania do paska.",
   "f40_mark": "Mój magazyn · Moja sieć · Filtruj · Widok",
-  "f40_p5": "<strong>Każde urządzenie w sieci ma własne menu</strong>, w drzewie i w tabeli: „O tym urządzeniu…” pokazuje wszystko, czego da się o nim dowiedzieć (w Shelly także moc, energię i temperaturę), a „Otwórz stronę urządzenia” otwiera stronę routera, drukarki lub Shelly. W tabelach menu prawego przycisku jest takie samo jak w drzewie."
+  "f40_p5": "<strong>Każde urządzenie w sieci ma własne menu</strong>, w drzewie i w tabeli: „O tym urządzeniu…” pokazuje wszystko, czego da się o nim dowiedzieć (w Shelly także moc, energię i temperaturę), a „Otwórz stronę urządzenia” otwiera stronę routera, drukarki lub Shelly. W tabelach menu prawego przycisku jest takie samo jak w drzewie. A dwa urządzenia z tym samym IP są na czerwono, a drugie jest o jedno kliknięcie."
 };

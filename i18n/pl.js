@@ -537,7 +537,7 @@ window.I18N.pl = {
   "f40_p": "Karta bazowa nazywa się teraz <strong>„Mój komputer”</strong>: w niej „Mój magazyn” z Twoimi dyskami, jak dotąd, i nowa gałąź, „Moja sieć”. Kliknięcie każdej z nich pokazuje wszystko w tabeli, z filtrem.",
   "f40_p2": "<strong>„Moja sieć”</strong>: komputery w sieci wewnętrznej, w domu lub w firmie, i foldery udostępniane przez każdy z nich, na jedno kliknięcie; a kiedy zechcesz, wszystkie inne urządzenia, jak drukarki i telewizory. Sieć jest skanowana tylko na żądanie, a hasło zostaje w Windows. Za darmo.",
   "f40_p3": "<strong>Gałęzie, które nie odpowiadają, zostają na widoku</strong>, na szaro i z powodem: (Nie połączono), (Nie znaleziono), (Sejf zablokowany). Wracają same, gdy wraca dysk, bez F5.",
-  "f40_p4": "<strong>Widoki pod prawym przyciskiem</strong>, na prośbę użytkownika: w pustym miejscu listy sekcja „Widok” przełącza między szczegółami, widokiem kompaktowym i ikonami, bez sięgania do paska.",
+  "f40_p4": "<strong>Widoki i ↻ pod prawym przyciskiem</strong>, na prośbę użytkownika: w pustym miejscu listy sekcja „Widok” przełącza między szczegółami, widokiem kompaktowym i ikonami, bez sięgania do paska, a ↻ w rogu odświeża folder, jak F5.",
   "f40_mark": "Mój magazyn · Moja sieć · Filtruj · Widok",
   "f40_p5": "<strong>Każde urządzenie w sieci ma własne menu</strong>, w drzewie i w tabeli: „O tym urządzeniu…” pokazuje wszystko, czego da się o nim dowiedzieć (w Shelly także moc, energię i temperaturę), a „Otwórz stronę urządzenia” otwiera stronę routera, drukarki lub Shelly. W tabelach menu prawego przycisku jest takie samo jak w drzewie. A dwa urządzenia z tym samym IP są na czerwono, a drugie jest o jedno kliknięcie."
 };

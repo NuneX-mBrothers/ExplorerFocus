@@ -541,7 +541,7 @@ window.I18N.br = {
   "f40_p": "A aba base passa a ser <strong>«Meu PC»</strong>: dentro dela, «Meu armazenamento» com as unidades, como até agora, e um ramo novo, «Minha rede». Um clique em cada um mostra tudo numa tabela, com filtro.",
   "f40_p2": "<strong>«Minha rede»</strong>: os computadores da rede interna, em casa ou na empresa, e as pastas que cada um compartilha, a um clique; e, quando você quiser, todos os outros aparelhos, como impressoras e TVs. A rede só é varrida a pedido, e a senha fica com o Windows. Grátis.",
   "f40_p3": "<strong>Os ramos que não respondem ficam à vista</strong>, em cinza e com o motivo: (Desconectado), (Não encontrado), (Cofre trancado). Voltam sozinhos quando a unidade volta, sem F5.",
-  "f40_p4": "<strong>As visões no clique direito</strong>, a pedido de um usuário: num espaço vazio da lista, a área «Visão» muda entre os detalhes, a compacta e os ícones, sem ir à barra.",
+  "f40_p4": "<strong>As visões e o ↻ no clique direito</strong>, a pedido de um usuário: num espaço vazio da lista, a área «Visão» muda entre os detalhes, a compacta e os ícones, sem ir à barra, e o ↻ no canto atualiza a pasta, como o F5.",
   "f40_mark": "Meu armazenamento · Minha rede · Filtrar · Visão",
   "f40_p5": "<strong>Cada aparelho da rede tem seu próprio menu</strong>, na árvore e na tabela: «Sobre este aparelho…» mostra tudo o que se consegue saber sobre ele (num Shelly, também a potência, a energia e a temperatura), e «Abrir a página do aparelho» abre a do roteador, da impressora ou do Shelly. Nas tabelas, o clique direito é o mesmo da árvore. E dois aparelhos com o mesmo IP ficam em vermelho, com o outro a um clique."
 };

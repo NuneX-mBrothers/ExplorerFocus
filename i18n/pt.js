@@ -537,7 +537,7 @@ window.I18N.pt = {
   "f40_p": "O separador de base passa a <strong>«O meu PC»</strong>: lá dentro, «O meu armazenamento» com os discos, como até aqui, e um ramo novo, «A minha rede». Um clique em cada um mostra tudo numa tabela, com filtro.",
   "f40_p2": "<strong>«A minha rede»</strong>: os computadores da rede interna, em casa ou na empresa, e as pastas que cada um partilha, a um clique; e, quando se quiser, todos os outros aparelhos, como impressoras e televisões. A rede só é varrida a pedido, e a palavra-passe fica com o Windows. Grátis.",
   "f40_p3": "<strong>Os ramos que não respondem ficam à vista</strong>, a cinzento e com o porquê: (Desligado), (Não encontrado), (Cofre trancado). Voltam sozinhos quando o disco volta, sem F5.",
-  "f40_p4": "<strong>As vistas no clique direito</strong>, a pedido de um utilizador: num espaço vazio da lista, a área «Vista» muda entre os detalhes, a compacta e os ícones, sem ir à barra.",
+  "f40_p4": "<strong>As vistas e o ↻ no clique direito</strong>, a pedido de um utilizador: num espaço vazio da lista, a área «Vista» muda entre os detalhes, a compacta e os ícones, sem ir à barra, e o ↻ no canto atualiza a pasta, como o F5.",
   "f40_mark": "O meu armazenamento · A minha rede · Filtrar · Vista",
   "f40_p5": "<strong>Cada aparelho da rede tem o seu menu</strong>, na árvore e na tabela: «Sobre este aparelho…» mostra tudo o que se consegue saber dele (num Shelly, também a potência, a energia e a temperatura), e «Abrir a página do aparelho» abre a do router, da impressora ou do Shelly. Nas tabelas, o clique direito é o mesmo da árvore. E dois aparelhos com o mesmo IP ficam a vermelho, com o outro a um clique."
 };

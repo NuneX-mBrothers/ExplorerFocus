@@ -96,11 +96,12 @@
     "Web pages and internet shortcuts open in the browser of your choice, in a normal or private window",
     "My Windows secrets: the hidden folders behind %APPDATA%, %LOCALAPPDATA% and the other environment variables, with their full paths, and every environment variable with its value (free); what Windows keeps about you, such as what was typed in Run, recent files, what was copied, the USB drives it remembers, the thumbnails of deleted photos and saved notifications, with the way to get there by hand, and some of it can be deleted (PREMIUM)",
     "Docs: Word, text, Markdown, RTF and LibreOffice documents read aloud with natural voices, the sentence lit up as it's read (free); an audio version of a document (an MP3 per part, an M4B or an EPUB with the voice), the whole document translated into a new Word file or .txt, and its pages as PNG or JPEG images (PREMIUM)",
+    "My PC: the drives (My Storage) and the internal network (My Network): the computers and the folders each one shares, the other devices when you want, in tables with a filter; branches that don't respond stay in sight with the reason; the network is only scanned on request (free)",
     "Single self-contained .exe, no installer"
   ],
   "url": "https://intrepidparallel.com/explorerfocus/pl/",
   "downloadUrl": "https://github.com/NuneX-mBrothers/ExplorerFocus/releases/latest",
-  "softwareVersion": "2.2.10",
+  "softwareVersion": "2.2.11",
   "image": "https://intrepidparallel.com/explorerfocus/og-cover.png",
   "screenshot": [
     "https://intrepidparallel.com/explorerfocus/shots/01-perfis.webp",
@@ -1516,7 +1517,7 @@
       <a href="#premium" data-i18n="nav_premium">Premium</a>
       <a href="#prices" data-i18n="nav_prices">Ceny</a>
       <a href="#download" data-i18n="nav_download">Pobierz</a>
-      <span class="nav-version">v2.2.10</span>
+      <span class="nav-version">v2.2.11</span>
     </nav>
   </div>
 </header>
@@ -1878,14 +1879,16 @@
          as legendas (voltam); saem os e-books e o PDF, que repetiam a leitura ao lado dos audiolivros. -->
     <!-- 26/11/2026: a 2.2.10. Entra o «Docs» (#feat39), à cabeça; sai a dos audiolivros, a mais antiga das que podem sair (os
          segredos e as legendas foram escolhas do João a 24/11; o cofre é A novidade da versão 2), e o «Docs» também é ouvir. -->
+    <!-- 28/11/2026: a 2.2.11. Entra o «My PC» (#feat40), à cabeça; sai a dos arquivos comprimidos (2.2.8), a mais antiga das que
+         podem sair (os segredos e as legendas foram escolhas do João a 24/11; o cofre é A novidade da versão 2). -->
+    <a href="#feat40" data-i18n="wn_meupc">🖥 Mój komputer</a>
     <a href="#feat39" data-i18n="wn_docs">📝 Docs</a>
     <a href="#feat38" data-i18n="wn_segredos">🗝 Moje sekrety Windows</a>
     <a href="#feat37" data-i18n="wn_menus">🗂 Menu kontekstowe</a>
-    <a href="#feat29" data-i18n="wn_arquivos">🗜 Archiwa skompresowane</a>
     <a href="#ouvir" data-i18n="wn_legendas">🎬 Napisy</a>
     <a href="#vault" data-i18n="wn_vault">🔒 Sejfy</a>
   </nav>
-  <span class="whatsnew-ver">v2.2.10</span>
+  <span class="whatsnew-ver">v2.2.11</span>
 </div>
 
 <!-- CATALOG -->
@@ -2322,6 +2325,19 @@
     <p class="feat-p2" data-i18n-html="f39_p3"><strong>Tłumacz dokumenty</strong>, które nie są plikami PDF ani e-bookami (PREMIUM): cały dokument w innym języku, w nowym pliku Word lub .txt, z nagłówkami na swoim miejscu.</p>
     <p class="feat-p2" data-i18n-html="f39_p4">A także <strong>zamieniaj strony dokumentu na obrazy</strong> (PREMIUM), w formacie PNG lub JPEG: plik Word wygląda jak na papierze.</p>
     <div class="feat-mark" data-i18n="f39_mark">DOCX · DOC · TXT · MD · RTF · ODT</div>
+  </div>
+
+  <!-- 28/11/2026: a 2.2.11, o «My PC» (os textos do cartão da app: Cl2211MeuPc, Cl2211ARede, Cl2211RamosAVista e
+       Cl2211Vistas). Tudo grátis. -->
+  <div class="feat w12" id="feat40">
+    <div class="num"><span data-i18n="f40_num">40 — MÓJ KOMPUTER</span><a class="badge-free" href="#free" data-i18n="badge_free">Darmowe</a></div>
+    <h3 data-i18n="f40_h">Komputer i sieć w jednym miejscu.</h3>
+    <p data-i18n-html="f40_p">Karta bazowa nazywa się teraz <strong>„Mój komputer”</strong>: w niej „Mój magazyn” z Twoimi dyskami, jak dotąd, i nowa gałąź, „Moja sieć”. Kliknięcie każdej z nich pokazuje wszystko w tabeli, z filtrem.</p>
+    <p class="feat-p2" data-i18n-html="f40_p2"><strong>„Moja sieć”</strong>: komputery w sieci wewnętrznej, w domu lub w firmie, i foldery udostępniane przez każdy z nich, na jedno kliknięcie; a kiedy zechcesz, wszystkie inne urządzenia, jak drukarki i telewizory. Sieć jest skanowana tylko na żądanie, a hasło zostaje w Windows. Za darmo.</p>
+    <p class="feat-p2" data-i18n-html="f40_p5"><strong>Każde urządzenie w sieci ma własne menu</strong>, w drzewie i w tabeli: „O tym urządzeniu…” pokazuje wszystko, czego da się o nim dowiedzieć (w Shelly także moc, energię i temperaturę), a „Otwórz stronę urządzenia” otwiera stronę routera, drukarki lub Shelly. W tabelach menu prawego przycisku jest takie samo jak w drzewie. A dwa urządzenia z tym samym IP są na czerwono, a drugie jest o jedno kliknięcie.</p>
+    <p class="feat-p2" data-i18n-html="f40_p3"><strong>Gałęzie, które nie odpowiadają, zostają na widoku</strong>, na szaro i z powodem: (Nie połączono), (Nie znaleziono), (Sejf zablokowany). Wracają same, gdy wraca dysk, bez F5.</p>
+    <p class="feat-p2" data-i18n-html="f40_p4"><strong>Widoki i ↻ pod prawym przyciskiem</strong>, na prośbę użytkownika: w pustym miejscu listy sekcja „Widok” przełącza między szczegółami, widokiem kompaktowym i ikonami, bez sięgania do paska, a ↻ w rogu odświeża folder, jak F5.</p>
+    <div class="feat-mark" data-i18n="f40_mark">Mój magazyn · Moja sieć · Filtruj · Widok</div>
   </div>
 
 </section>
@@ -2905,7 +2921,7 @@
   </div>
 
   <div class="footer-baseline">
-    <span>© 2026 <span class="brand-mb">mBrothers</span> · v2.2.10 · WPF · net10.0-windows · single-file</span>
+    <span>© 2026 <span class="brand-mb">mBrothers</span> · v2.2.11 · WPF · net10.0-windows · single-file</span>
     <span data-i18n="ft_baseline">zrobione na codzienną robotę</span>
   </div>
 

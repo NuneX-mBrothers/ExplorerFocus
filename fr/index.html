@@ -96,11 +96,12 @@
     "Web pages and internet shortcuts open in the browser of your choice, in a normal or private window",
     "My Windows secrets: the hidden folders behind %APPDATA%, %LOCALAPPDATA% and the other environment variables, with their full paths, and every environment variable with its value (free); what Windows keeps about you, such as what was typed in Run, recent files, what was copied, the USB drives it remembers, the thumbnails of deleted photos and saved notifications, with the way to get there by hand, and some of it can be deleted (PREMIUM)",
     "Docs: Word, text, Markdown, RTF and LibreOffice documents read aloud with natural voices, the sentence lit up as it's read (free); an audio version of a document (an MP3 per part, an M4B or an EPUB with the voice), the whole document translated into a new Word file or .txt, and its pages as PNG or JPEG images (PREMIUM)",
+    "My PC: the drives (My Storage) and the internal network (My Network): the computers and the folders each one shares, the other devices when you want, in tables with a filter; branches that don't respond stay in sight with the reason; the network is only scanned on request (free)",
     "Single self-contained .exe, no installer"
   ],
   "url": "https://intrepidparallel.com/explorerfocus/fr/",
   "downloadUrl": "https://github.com/NuneX-mBrothers/ExplorerFocus/releases/latest",
-  "softwareVersion": "2.2.10",
+  "softwareVersion": "2.2.11",
   "image": "https://intrepidparallel.com/explorerfocus/og-cover.png",
   "screenshot": [
     "https://intrepidparallel.com/explorerfocus/shots/01-perfis.webp",
@@ -1516,7 +1517,7 @@
       <a href="#premium" data-i18n="nav_premium">Premium</a>
       <a href="#prices" data-i18n="nav_prices">Tarifs</a>
       <a href="#download" data-i18n="nav_download">Télécharger</a>
-      <span class="nav-version">v2.2.10</span>
+      <span class="nav-version">v2.2.11</span>
     </nav>
   </div>
 </header>
@@ -1878,14 +1879,16 @@
          as legendas (voltam); saem os e-books e o PDF, que repetiam a leitura ao lado dos audiolivros. -->
     <!-- 26/11/2026: a 2.2.10. Entra o «Docs» (#feat39), à cabeça; sai a dos audiolivros, a mais antiga das que podem sair (os
          segredos e as legendas foram escolhas do João a 24/11; o cofre é A novidade da versão 2), e o «Docs» também é ouvir. -->
+    <!-- 28/11/2026: a 2.2.11. Entra o «My PC» (#feat40), à cabeça; sai a dos arquivos comprimidos (2.2.8), a mais antiga das que
+         podem sair (os segredos e as legendas foram escolhas do João a 24/11; o cofre é A novidade da versão 2). -->
+    <a href="#feat40" data-i18n="wn_meupc">🖥 Mon PC</a>
     <a href="#feat39" data-i18n="wn_docs">📝 Docs</a>
     <a href="#feat38" data-i18n="wn_segredos">🗝 Les secrets de mon Windows</a>
     <a href="#feat37" data-i18n="wn_menus">🗂 Menus contextuels</a>
-    <a href="#feat29" data-i18n="wn_arquivos">🗜 Archives compressées</a>
     <a href="#ouvir" data-i18n="wn_legendas">🎬 Sous-titres</a>
     <a href="#vault" data-i18n="wn_vault">🔒 Les coffres</a>
   </nav>
-  <span class="whatsnew-ver">v2.2.10</span>
+  <span class="whatsnew-ver">v2.2.11</span>
 </div>
 
 <!-- CATALOG -->
@@ -2322,6 +2325,19 @@
     <p class="feat-p2" data-i18n-html="f39_p3"><strong>Traduire des documents</strong> qui ne sont ni des PDF ni des livres numériques (PREMIUM) : le document entier dans une autre langue, dans un nouveau fichier Word ou .txt, avec les titres à leur place.</p>
     <p class="feat-p2" data-i18n-html="f39_p4">Et <strong>transformer les pages d'un document en images</strong> (PREMIUM), en PNG ou JPEG : un fichier Word sort comme sur papier.</p>
     <div class="feat-mark" data-i18n="f39_mark">DOCX · DOC · TXT · MD · RTF · ODT</div>
+  </div>
+
+  <!-- 28/11/2026: a 2.2.11, o «My PC» (os textos do cartão da app: Cl2211MeuPc, Cl2211ARede, Cl2211RamosAVista e
+       Cl2211Vistas). Tudo grátis. -->
+  <div class="feat w12" id="feat40">
+    <div class="num"><span data-i18n="f40_num">40 — MON PC</span><a class="badge-free" href="#free" data-i18n="badge_free">Gratuit</a></div>
+    <h3 data-i18n="f40_h">L'ordinateur et le réseau, au même endroit.</h3>
+    <p data-i18n-html="f40_p">L'onglet de base devient <strong>« Mon PC »</strong> : à l'intérieur, « Mon stockage » avec vos disques, comme avant, et une nouvelle branche, « Mon réseau ». Un clic sur chacun affiche tout dans un tableau, avec un filtre.</p>
+    <p class="feat-p2" data-i18n-html="f40_p2"><strong>« Mon réseau »</strong> : les ordinateurs du réseau interne, à la maison ou au travail, et les dossiers que chacun partage, à un clic ; et, quand vous le voulez, tous les autres appareils, comme les imprimantes et les téléviseurs. Le réseau n'est balayé que si vous le demandez, et le mot de passe reste chez Windows. Gratuit.</p>
+    <p class="feat-p2" data-i18n-html="f40_p5"><strong>Chaque appareil du réseau a son propre menu</strong>, dans l'arbre et dans le tableau : « À propos de cet appareil… » affiche tout ce qu'on peut savoir de lui (sur un Shelly, aussi la puissance, l'énergie et la température), et « Ouvrir la page de l'appareil » ouvre celle du routeur, de l'imprimante ou du Shelly. Dans les tableaux, le clic droit est le même que dans l'arbre. Et deux appareils avec la même adresse IP s'affichent en rouge, l'autre à un clic.</p>
+    <p class="feat-p2" data-i18n-html="f40_p3"><strong>Les branches qui ne répondent pas restent visibles</strong>, en gris, avec la raison : (Déconnecté), (Introuvable), (Coffre verrouillé). Elles reviennent d'elles-mêmes quand le disque revient, sans F5.</p>
+    <p class="feat-p2" data-i18n-html="f40_p4"><strong>Les vues et le ↻ dans le clic droit</strong>, à la demande d'un utilisateur : sur un espace vide de la liste, la section « Vue » passe des détails à la vue compacte et aux icônes, sans aller dans la barre, et le ↻ dans le coin actualise le dossier, comme F5.</p>
+    <div class="feat-mark" data-i18n="f40_mark">Mon stockage · Mon réseau · Filtrer · Vue</div>
   </div>
 
 </section>
@@ -2905,7 +2921,7 @@
   </div>
 
   <div class="footer-baseline">
-    <span>© 2026 <span class="brand-mb">mBrothers</span> · v2.2.10 · WPF · net10.0-windows · single-file</span>
+    <span>© 2026 <span class="brand-mb">mBrothers</span> · v2.2.11 · WPF · net10.0-windows · single-file</span>
     <span data-i18n="ft_baseline">conçu pour le quotidien</span>
   </div>
 

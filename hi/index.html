@@ -96,11 +96,12 @@
     "Web pages and internet shortcuts open in the browser of your choice, in a normal or private window",
     "My Windows secrets: the hidden folders behind %APPDATA%, %LOCALAPPDATA% and the other environment variables, with their full paths, and every environment variable with its value (free); what Windows keeps about you, such as what was typed in Run, recent files, what was copied, the USB drives it remembers, the thumbnails of deleted photos and saved notifications, with the way to get there by hand, and some of it can be deleted (PREMIUM)",
     "Docs: Word, text, Markdown, RTF and LibreOffice documents read aloud with natural voices, the sentence lit up as it's read (free); an audio version of a document (an MP3 per part, an M4B or an EPUB with the voice), the whole document translated into a new Word file or .txt, and its pages as PNG or JPEG images (PREMIUM)",
+    "My PC: the drives (My Storage) and the internal network (My Network): the computers and the folders each one shares, the other devices when you want, in tables with a filter; branches that don't respond stay in sight with the reason; the network is only scanned on request (free)",
     "Single self-contained .exe, no installer"
   ],
   "url": "https://intrepidparallel.com/explorerfocus/hi/",
   "downloadUrl": "https://github.com/NuneX-mBrothers/ExplorerFocus/releases/latest",
-  "softwareVersion": "2.2.10",
+  "softwareVersion": "2.2.11",
   "image": "https://intrepidparallel.com/explorerfocus/og-cover.png",
   "screenshot": [
     "https://intrepidparallel.com/explorerfocus/shots/01-perfis.webp",
@@ -1516,7 +1517,7 @@
       <a href="#premium" data-i18n="nav_premium">Premium</a>
       <a href="#prices" data-i18n="nav_prices">कीमतें</a>
       <a href="#download" data-i18n="nav_download">पाइए</a>
-      <span class="nav-version">v2.2.10</span>
+      <span class="nav-version">v2.2.11</span>
     </nav>
   </div>
 </header>
@@ -1878,14 +1879,16 @@
          as legendas (voltam); saem os e-books e o PDF, que repetiam a leitura ao lado dos audiolivros. -->
     <!-- 26/11/2026: a 2.2.10. Entra o «Docs» (#feat39), à cabeça; sai a dos audiolivros, a mais antiga das que podem sair (os
          segredos e as legendas foram escolhas do João a 24/11; o cofre é A novidade da versão 2), e o «Docs» também é ouvir. -->
+    <!-- 28/11/2026: a 2.2.11. Entra o «My PC» (#feat40), à cabeça; sai a dos arquivos comprimidos (2.2.8), a mais antiga das que
+         podem sair (os segredos e as legendas foram escolhas do João a 24/11; o cofre é A novidade da versão 2). -->
+    <a href="#feat40" data-i18n="wn_meupc">🖥 मेरा पीसी</a>
     <a href="#feat39" data-i18n="wn_docs">📝 दस्तावेज़</a>
     <a href="#feat38" data-i18n="wn_segredos">🗝 मेरे Windows के रहस्य</a>
     <a href="#feat37" data-i18n="wn_menus">🗂 संदर्भ मेनू</a>
-    <a href="#feat29" data-i18n="wn_arquivos">🗜 कंप्रेस किए गए आर्काइव</a>
     <a href="#ouvir" data-i18n="wn_legendas">🎬 सबटाइटल</a>
     <a href="#vault" data-i18n="wn_vault">🔒 तिजोरियाँ</a>
   </nav>
-  <span class="whatsnew-ver">v2.2.10</span>
+  <span class="whatsnew-ver">v2.2.11</span>
 </div>
 
 <!-- CATALOG -->
@@ -2322,6 +2325,19 @@
     <p class="feat-p2" data-i18n-html="f39_p3">उन <strong>दस्तावेज़ों का अनुवाद करें</strong> जो PDF या ई-बुक नहीं हैं (PREMIUM): पूरा दस्तावेज़ किसी दूसरी भाषा में, एक नई Word फ़ाइल या .txt में, शीर्षक अपनी जगह पर।</p>
     <p class="feat-p2" data-i18n-html="f39_p4">और <strong>किसी दस्तावेज़ के पेजों को छवियों में बदलें</strong> (PREMIUM), PNG या JPEG में: Word फ़ाइल वैसी ही निकलती है जैसी काग़ज़ पर।</p>
     <div class="feat-mark" data-i18n="f39_mark">DOCX · DOC · TXT · MD · RTF · ODT</div>
+  </div>
+
+  <!-- 28/11/2026: a 2.2.11, o «My PC» (os textos do cartão da app: Cl2211MeuPc, Cl2211ARede, Cl2211RamosAVista e
+       Cl2211Vistas). Tudo grátis. -->
+  <div class="feat w12" id="feat40">
+    <div class="num"><span data-i18n="f40_num">40 — मेरा पीसी</span><a class="badge-free" href="#free" data-i18n="badge_free">मुफ़्त</a></div>
+    <h3 data-i18n="f40_h">कंप्यूटर और नेटवर्क, एक ही जगह।</h3>
+    <p data-i18n-html="f40_p">आधार टैब अब <strong>«मेरा पीसी»</strong> है: इसके अंदर «मेरा संग्रहण» आपकी ड्राइवों के साथ, पहले की तरह, और एक नई शाखा, «मेरा नेटवर्क»। हर एक पर क्लिक करने से सब कुछ एक तालिका में दिखता है, फ़िल्टर के साथ।</p>
+    <p class="feat-p2" data-i18n-html="f40_p2"><strong>«मेरा नेटवर्क»</strong>: आंतरिक नेटवर्क के कंप्यूटर, घर पर या दफ़्तर में, और हर एक के साझा किए गए फ़ोल्डर, एक क्लिक पर; और जब चाहें, बाकी सभी उपकरण, जैसे प्रिंटर और टीवी। नेटवर्क सिर्फ़ आपके कहने पर स्कैन होता है, और पासवर्ड Windows के पास रहता है। मुफ़्त।</p>
+    <p class="feat-p2" data-i18n-html="f40_p5"><strong>नेटवर्क के हर उपकरण का अपना मेनू है</strong>, ट्री में और तालिका में: «इस उपकरण के बारे में…» उसके बारे में जो कुछ भी पता चल सकता है, सब दिखाता है (Shelly में पावर, ऊर्जा और तापमान भी), और «उपकरण का पेज खोलें» राउटर, प्रिंटर या Shelly का पेज खोलता है। तालिकाओं में दायाँ क्लिक वही है जो ट्री में। और एक ही IP वाले दो उपकरण लाल दिखते हैं, दूसरा एक क्लिक पर।</p>
+    <p class="feat-p2" data-i18n-html="f40_p3"><strong>जो शाखाएँ जवाब नहीं देतीं, वे दिखती रहती हैं</strong>, धूसर रंग में और कारण के साथ: (कनेक्ट नहीं), (नहीं मिली), (तिजोरी बंद)। ड्राइव लौटते ही वे अपने आप लौट आती हैं, F5 के बिना।</p>
+    <p class="feat-p2" data-i18n-html="f40_p4"><strong>दाएँ क्लिक में दृश्य और ↻</strong>, एक उपयोगकर्ता के अनुरोध पर: सूची की किसी खाली जगह पर, «दृश्य» भाग विवरण, संक्षिप्त और आइकनों के बीच बदलता है, पट्टी तक जाए बिना, और कोने का ↻ फ़ोल्डर को रीफ़्रेश करता है, F5 की तरह।</p>
+    <div class="feat-mark" data-i18n="f40_mark">मेरा संग्रहण · मेरा नेटवर्क · फ़िल्टर · दृश्य</div>
   </div>
 
 </section>
@@ -2905,7 +2921,7 @@
   </div>
 
   <div class="footer-baseline">
-    <span>© 2026 <span class="brand-mb">mBrothers</span> · v2.2.10 · WPF · net10.0-windows · single-file</span>
+    <span>© 2026 <span class="brand-mb">mBrothers</span> · v2.2.11 · WPF · net10.0-windows · single-file</span>
     <span data-i18n="ft_baseline">रोज़ की मेहनत के लिए बनाया गया</span>
   </div>
 

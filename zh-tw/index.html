@@ -96,11 +96,12 @@
     "Web pages and internet shortcuts open in the browser of your choice, in a normal or private window",
     "My Windows secrets: the hidden folders behind %APPDATA%, %LOCALAPPDATA% and the other environment variables, with their full paths, and every environment variable with its value (free); what Windows keeps about you, such as what was typed in Run, recent files, what was copied, the USB drives it remembers, the thumbnails of deleted photos and saved notifications, with the way to get there by hand, and some of it can be deleted (PREMIUM)",
     "Docs: Word, text, Markdown, RTF and LibreOffice documents read aloud with natural voices, the sentence lit up as it's read (free); an audio version of a document (an MP3 per part, an M4B or an EPUB with the voice), the whole document translated into a new Word file or .txt, and its pages as PNG or JPEG images (PREMIUM)",
+    "My PC: the drives (My Storage) and the internal network (My Network): the computers and the folders each one shares, the other devices when you want, in tables with a filter; branches that don't respond stay in sight with the reason; the network is only scanned on request (free)",
     "Single self-contained .exe, no installer"
   ],
   "url": "https://intrepidparallel.com/explorerfocus/zh-tw/",
   "downloadUrl": "https://github.com/NuneX-mBrothers/ExplorerFocus/releases/latest",
-  "softwareVersion": "2.2.10",
+  "softwareVersion": "2.2.11",
   "image": "https://intrepidparallel.com/explorerfocus/og-cover.png",
   "screenshot": [
     "https://intrepidparallel.com/explorerfocus/shots/01-perfis.webp",
@@ -1516,7 +1517,7 @@
       <a href="#premium" data-i18n="nav_premium">Premium</a>
       <a href="#prices" data-i18n="nav_prices">價格</a>
       <a href="#download" data-i18n="nav_download">下載</a>
-      <span class="nav-version">v2.2.10</span>
+      <span class="nav-version">v2.2.11</span>
     </nav>
   </div>
 </header>
@@ -1878,14 +1879,16 @@
          as legendas (voltam); saem os e-books e o PDF, que repetiam a leitura ao lado dos audiolivros. -->
     <!-- 26/11/2026: a 2.2.10. Entra o «Docs» (#feat39), à cabeça; sai a dos audiolivros, a mais antiga das que podem sair (os
          segredos e as legendas foram escolhas do João a 24/11; o cofre é A novidade da versão 2), e o «Docs» também é ouvir. -->
+    <!-- 28/11/2026: a 2.2.11. Entra o «My PC» (#feat40), à cabeça; sai a dos arquivos comprimidos (2.2.8), a mais antiga das que
+         podem sair (os segredos e as legendas foram escolhas do João a 24/11; o cofre é A novidade da versão 2). -->
+    <a href="#feat40" data-i18n="wn_meupc">🖥 我的電腦</a>
     <a href="#feat39" data-i18n="wn_docs">📝 文件</a>
     <a href="#feat38" data-i18n="wn_segredos">🗝 我的 Windows 秘密</a>
     <a href="#feat37" data-i18n="wn_menus">🗂 右鍵選單</a>
-    <a href="#feat29" data-i18n="wn_arquivos">🗜 壓縮檔</a>
     <a href="#ouvir" data-i18n="wn_legendas">🎬 字幕</a>
     <a href="#vault" data-i18n="wn_vault">🔒 保險庫</a>
   </nav>
-  <span class="whatsnew-ver">v2.2.10</span>
+  <span class="whatsnew-ver">v2.2.11</span>
 </div>
 
 <!-- CATALOG -->
@@ -2322,6 +2325,19 @@
     <p class="feat-p2" data-i18n-html="f39_p3"><strong>翻譯文件</strong>，適用於 PDF 和電子書以外的文件（PREMIUM）：整份文件譯成另一種語言，產生新的 Word 檔案或 .txt，標題保持原位。</p>
     <p class="feat-p2" data-i18n-html="f39_p4">還能<strong>把文件的頁面轉成圖片</strong>（PREMIUM），格式為 PNG 或 JPEG：Word 檔案轉出來和印在紙上一樣。</p>
     <div class="feat-mark" data-i18n="f39_mark">DOCX · DOC · TXT · MD · RTF · ODT</div>
+  </div>
+
+  <!-- 28/11/2026: a 2.2.11, o «My PC» (os textos do cartão da app: Cl2211MeuPc, Cl2211ARede, Cl2211RamosAVista e
+       Cl2211Vistas). Tudo grátis. -->
+  <div class="feat w12" id="feat40">
+    <div class="num"><span data-i18n="f40_num">40 — 我的電腦</span><a class="badge-free" href="#free" data-i18n="badge_free">免費</a></div>
+    <h3 data-i18n="f40_h">電腦和網路，集中在一處。</h3>
+    <p data-i18n-html="f40_p">基本分頁現在叫 <strong>「我的電腦」</strong>：裡面是「我的儲存空間」，和以前一樣放著你的磁碟機，還有一個新分支「我的網路」。按一下任一個，都會在表格中顯示全部內容，並可篩選。</p>
+    <p class="feat-p2" data-i18n-html="f40_p2"><strong>「我的網路」</strong>：內部網路中的電腦（在家或在公司）以及每台電腦分享的資料夾，一鍵即達；需要時，還能看到其他所有裝置，例如印表機和電視。只有在你要求時才會掃描網路，密碼留在 Windows 中。免費。</p>
+    <p class="feat-p2" data-i18n-html="f40_p5"><strong>網路中的每個裝置都有自己的選單</strong>，在樹和表格中都有：「關於此裝置…」會顯示能得知的關於它的一切（對於 Shelly，還有功率、耗電量和溫度），「開啟裝置頁面」會開啟路由器、印表機或 Shelly 的頁面。在表格中，右鍵選單和樹中的相同。兩個使用同一 IP 的裝置會顯示為紅色，按一下即可看到另一個。</p>
+    <p class="feat-p2" data-i18n-html="f40_p3"><strong>沒有回應的分支會留在原處</strong>，顯示為灰色並註明原因：(未連線)、(找不到)、(保險庫已鎖定)。磁碟機回來後它們會自己恢復，不需要 F5。</p>
+    <p class="feat-p2" data-i18n-html="f40_p4"><strong>右鍵選單中的檢視和 ↻</strong>，應一位使用者的要求：在清單的空白處，「檢視」區可在詳細資料、精簡和圖示之間切換，不必到工具列；角落的 ↻ 會重新整理資料夾，和 F5 一樣。</p>
+    <div class="feat-mark" data-i18n="f40_mark">我的儲存空間 · 我的網路 · 篩選 · 檢視</div>
   </div>
 
 </section>
@@ -2905,7 +2921,7 @@
   </div>
 
   <div class="footer-baseline">
-    <span>© 2026 <span class="brand-mb">mBrothers</span> · v2.2.10 · WPF · net10.0-windows · single-file</span>
+    <span>© 2026 <span class="brand-mb">mBrothers</span> · v2.2.11 · WPF · net10.0-windows · single-file</span>
     <span data-i18n="ft_baseline">為每天的活兒而做</span>
   </div>
 

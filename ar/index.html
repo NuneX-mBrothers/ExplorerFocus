@@ -96,11 +96,12 @@
     "Web pages and internet shortcuts open in the browser of your choice, in a normal or private window",
     "My Windows secrets: the hidden folders behind %APPDATA%, %LOCALAPPDATA% and the other environment variables, with their full paths, and every environment variable with its value (free); what Windows keeps about you, such as what was typed in Run, recent files, what was copied, the USB drives it remembers, the thumbnails of deleted photos and saved notifications, with the way to get there by hand, and some of it can be deleted (PREMIUM)",
     "Docs: Word, text, Markdown, RTF and LibreOffice documents read aloud with natural voices, the sentence lit up as it's read (free); an audio version of a document (an MP3 per part, an M4B or an EPUB with the voice), the whole document translated into a new Word file or .txt, and its pages as PNG or JPEG images (PREMIUM)",
+    "My PC: the drives (My Storage) and the internal network (My Network): the computers and the folders each one shares, the other devices when you want, in tables with a filter; branches that don't respond stay in sight with the reason; the network is only scanned on request (free)",
     "Single self-contained .exe, no installer"
   ],
   "url": "https://intrepidparallel.com/explorerfocus/ar/",
   "downloadUrl": "https://github.com/NuneX-mBrothers/ExplorerFocus/releases/latest",
-  "softwareVersion": "2.2.10",
+  "softwareVersion": "2.2.11",
   "image": "https://intrepidparallel.com/explorerfocus/og-cover.png",
   "screenshot": [
     "https://intrepidparallel.com/explorerfocus/shots/01-perfis.webp",
@@ -1516,7 +1517,7 @@
       <a href="#premium" data-i18n="nav_premium">Premium</a>
       <a href="#prices" data-i18n="nav_prices">الأسعار</a>
       <a href="#download" data-i18n="nav_download">التنزيل</a>
-      <span class="nav-version">v2.2.10</span>
+      <span class="nav-version">v2.2.11</span>
     </nav>
   </div>
 </header>
@@ -1878,14 +1879,16 @@
          as legendas (voltam); saem os e-books e o PDF, que repetiam a leitura ao lado dos audiolivros. -->
     <!-- 26/11/2026: a 2.2.10. Entra o «Docs» (#feat39), à cabeça; sai a dos audiolivros, a mais antiga das que podem sair (os
          segredos e as legendas foram escolhas do João a 24/11; o cofre é A novidade da versão 2), e o «Docs» também é ouvir. -->
+    <!-- 28/11/2026: a 2.2.11. Entra o «My PC» (#feat40), à cabeça; sai a dos arquivos comprimidos (2.2.8), a mais antiga das que
+         podem sair (os segredos e as legendas foram escolhas do João a 24/11; o cofre é A novidade da versão 2). -->
+    <a href="#feat40" data-i18n="wn_meupc">🖥 حاسوبي</a>
     <a href="#feat39" data-i18n="wn_docs">📝 مستندات</a>
     <a href="#feat38" data-i18n="wn_segredos">🗝 أسرار Windows الخاص بي</a>
     <a href="#feat37" data-i18n="wn_menus">🗂 قوائم السياق</a>
-    <a href="#feat29" data-i18n="wn_arquivos">🗜 الملفات المضغوطة</a>
     <a href="#ouvir" data-i18n="wn_legendas">🎬 ترجمة مصاحبة</a>
     <a href="#vault" data-i18n="wn_vault">🔒 الخزائن</a>
   </nav>
-  <span class="whatsnew-ver">v2.2.10</span>
+  <span class="whatsnew-ver">v2.2.11</span>
 </div>
 
 <!-- CATALOG -->
@@ -2322,6 +2325,19 @@
     <p class="feat-p2" data-i18n-html="f39_p3"><strong>ترجمة المستندات</strong> التي ليست PDF ولا كتبًا إلكترونية (PREMIUM): المستند كله بلغة أخرى، في ملف Word أو ‎.txt جديد، مع بقاء العناوين في مكانها.</p>
     <p class="feat-p2" data-i18n-html="f39_p4">وكذلك <strong>تحويل صفحات المستند إلى صور</strong> (PREMIUM)، بصيغة PNG أو JPEG: يخرج ملف Word كما يظهر على الورق.</p>
     <div class="feat-mark" data-i18n="f39_mark">DOCX · DOC · TXT · MD · RTF · ODT</div>
+  </div>
+
+  <!-- 28/11/2026: a 2.2.11, o «My PC» (os textos do cartão da app: Cl2211MeuPc, Cl2211ARede, Cl2211RamosAVista e
+       Cl2211Vistas). Tudo grátis. -->
+  <div class="feat w12" id="feat40">
+    <div class="num"><span data-i18n="f40_num">40 — حاسوبي</span><a class="badge-free" href="#free" data-i18n="badge_free">مجاني</a></div>
+    <h3 data-i18n="f40_h">الحاسوب والشبكة في مكان واحد.</h3>
+    <p data-i18n-html="f40_p">أصبح التبويب الأساسي <strong>«حاسوبي»</strong>: وفي داخله «تخزيني» مع محركات الأقراص كما كان، وفرع جديد هو «شبكتي». والنقر على أيٍّ منهما يعرض كل شيء في جدول، مع تصفية.</p>
+    <p class="feat-p2" data-i18n-html="f40_p2"><strong>«شبكتي»</strong>: حواسيب الشبكة الداخلية، في المنزل أو في العمل، والمجلدات التي يشاركها كل منها، بنقرة واحدة؛ ومتى شئت، كل الأجهزة الأخرى، مثل الطابعات والتلفزيونات. لا تُمسح الشبكة إلا بطلب منك، وتبقى كلمة المرور لدى Windows. مجانًا.</p>
+    <p class="feat-p2" data-i18n-html="f40_p5"><strong>لكل جهاز في الشبكة قائمته الخاصة</strong>، في الشجرة وفي الجدول: «حول هذا الجهاز…» يعرض كل ما يمكن معرفته عنه، وفي جهاز Shelly أيضًا القدرة والطاقة ودرجة الحرارة، و«فتح صفحة الجهاز» يفتح صفحة الموجّه أو الطابعة أو جهاز Shelly. وفي الجداول، قائمة النقر بزر الفأرة الأيمن هي نفسها التي في الشجرة. ويظهر الجهازان اللذان لهما عنوان IP نفسه باللون الأحمر، والآخر على بُعد نقرة.</p>
+    <p class="feat-p2" data-i18n-html="f40_p3"><strong>الفروع التي لا تستجيب تبقى ظاهرة</strong>، باللون الرمادي ومع السبب: (غير متصل)، (غير موجود)، (الخزنة مقفلة). وتعود وحدها عندما يعود القرص، دون F5.</p>
+    <p class="feat-p2" data-i18n-html="f40_p4"><strong>طرق العرض والزر ↻ في النقر بزر الفأرة الأيمن</strong>، بطلب من أحد المستخدمين: في مكان فارغ من القائمة، يبدّل قسم «العرض» بين التفاصيل والعرض المضغوط والأيقونات، دون الذهاب إلى الشريط، والزر ↻ في الزاوية يحدّث المجلد، مثل F5.</p>
+    <div class="feat-mark" data-i18n="f40_mark">تخزيني · شبكتي · تصفية · العرض</div>
   </div>
 
 </section>
@@ -2905,7 +2921,7 @@
   </div>
 
   <div class="footer-baseline">
-    <span>© 2026 <span class="brand-mb">mBrothers</span> · v2.2.10 · WPF · net10.0-windows · single-file</span>
+    <span>© 2026 <span class="brand-mb">mBrothers</span> · v2.2.11 · WPF · net10.0-windows · single-file</span>
     <span data-i18n="ft_baseline">مصنوع لعمل كل يوم</span>
   </div>
 

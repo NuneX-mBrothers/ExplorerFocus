@@ -96,11 +96,12 @@
     "Web pages and internet shortcuts open in the browser of your choice, in a normal or private window",
     "My Windows secrets: the hidden folders behind %APPDATA%, %LOCALAPPDATA% and the other environment variables, with their full paths, and every environment variable with its value (free); what Windows keeps about you, such as what was typed in Run, recent files, what was copied, the USB drives it remembers, the thumbnails of deleted photos and saved notifications, with the way to get there by hand, and some of it can be deleted (PREMIUM)",
     "Docs: Word, text, Markdown, RTF and LibreOffice documents read aloud with natural voices, the sentence lit up as it's read (free); an audio version of a document (an MP3 per part, an M4B or an EPUB with the voice), the whole document translated into a new Word file or .txt, and its pages as PNG or JPEG images (PREMIUM)",
+    "My PC: the drives (My Storage) and the internal network (My Network): the computers and the folders each one shares, the other devices when you want, in tables with a filter; branches that don't respond stay in sight with the reason; the network is only scanned on request (free)",
     "Single self-contained .exe, no installer"
   ],
   "url": "https://intrepidparallel.com/explorerfocus/ko/",
   "downloadUrl": "https://github.com/NuneX-mBrothers/ExplorerFocus/releases/latest",
-  "softwareVersion": "2.2.10",
+  "softwareVersion": "2.2.11",
   "image": "https://intrepidparallel.com/explorerfocus/og-cover.png",
   "screenshot": [
     "https://intrepidparallel.com/explorerfocus/shots/01-perfis.webp",
@@ -1516,7 +1517,7 @@
       <a href="#premium" data-i18n="nav_premium">Premium</a>
       <a href="#prices" data-i18n="nav_prices">가격</a>
       <a href="#download" data-i18n="nav_download">받기</a>
-      <span class="nav-version">v2.2.10</span>
+      <span class="nav-version">v2.2.11</span>
     </nav>
   </div>
 </header>
@@ -1878,14 +1879,16 @@
          as legendas (voltam); saem os e-books e o PDF, que repetiam a leitura ao lado dos audiolivros. -->
     <!-- 26/11/2026: a 2.2.10. Entra o «Docs» (#feat39), à cabeça; sai a dos audiolivros, a mais antiga das que podem sair (os
          segredos e as legendas foram escolhas do João a 24/11; o cofre é A novidade da versão 2), e o «Docs» também é ouvir. -->
+    <!-- 28/11/2026: a 2.2.11. Entra o «My PC» (#feat40), à cabeça; sai a dos arquivos comprimidos (2.2.8), a mais antiga das que
+         podem sair (os segredos e as legendas foram escolhas do João a 24/11; o cofre é A novidade da versão 2). -->
+    <a href="#feat40" data-i18n="wn_meupc">🖥 내 PC</a>
     <a href="#feat39" data-i18n="wn_docs">📝 문서</a>
     <a href="#feat38" data-i18n="wn_segredos">🗝 내 Windows의 비밀</a>
     <a href="#feat37" data-i18n="wn_menus">🗂 상황에 맞는 메뉴</a>
-    <a href="#feat29" data-i18n="wn_arquivos">🗜 압축 파일</a>
     <a href="#ouvir" data-i18n="wn_legendas">🎬 자막</a>
     <a href="#vault" data-i18n="wn_vault">🔒 금고</a>
   </nav>
-  <span class="whatsnew-ver">v2.2.10</span>
+  <span class="whatsnew-ver">v2.2.11</span>
 </div>
 
 <!-- CATALOG -->
@@ -2322,6 +2325,19 @@
     <p class="feat-p2" data-i18n-html="f39_p3">PDF나 전자책이 아닌 <strong>문서 번역</strong>(PREMIUM): 문서 전체를 다른 언어로 옮겨 새 Word 파일이나 .txt로 만들며, 제목은 제자리에 그대로 둡니다.</p>
     <p class="feat-p2" data-i18n-html="f39_p4">그리고 <strong>문서의 페이지를 이미지로 변환</strong>(PREMIUM): PNG 또는 JPEG로, Word 파일은 종이에 인쇄한 모습 그대로 나옵니다.</p>
     <div class="feat-mark" data-i18n="f39_mark">DOCX · DOC · TXT · MD · RTF · ODT</div>
+  </div>
+
+  <!-- 28/11/2026: a 2.2.11, o «My PC» (os textos do cartão da app: Cl2211MeuPc, Cl2211ARede, Cl2211RamosAVista e
+       Cl2211Vistas). Tudo grátis. -->
+  <div class="feat w12" id="feat40">
+    <div class="num"><span data-i18n="f40_num">40 — 내 PC</span><a class="badge-free" href="#free" data-i18n="badge_free">무료</a></div>
+    <h3 data-i18n="f40_h">컴퓨터와 네트워크를 한곳에서.</h3>
+    <p data-i18n-html="f40_p">기본 탭의 이름이 <strong>“내 PC”</strong>로 바뀝니다. 안에는 지금처럼 드라이브가 있는 “내 저장소”와 새 가지 “내 네트워크”가 있습니다. 어느 쪽이든 클릭하면 모든 것이 표로 표시되며 필터도 있습니다.</p>
+    <p class="feat-p2" data-i18n-html="f40_p2"><strong>“내 네트워크”</strong>: 집이나 회사의 내부 네트워크에 있는 컴퓨터와 각 컴퓨터가 공유하는 폴더를 클릭 한 번으로. 원할 때는 프린터, TV 등 다른 모든 기기도 볼 수 있습니다. 네트워크는 요청할 때만 스캔하며, 암호는 Windows가 관리합니다. 무료.</p>
+    <p class="feat-p2" data-i18n-html="f40_p5"><strong>네트워크의 기기마다 자체 메뉴가 있습니다</strong>. 트리와 표 어디서나 “이 기기 정보…”를 선택하면 그 기기에 대해 알아낼 수 있는 모든 것이 표시되고(Shelly는 전력, 에너지, 온도까지), “기기 페이지 열기”를 선택하면 라우터, 프린터, Shelly의 페이지가 열립니다. 표의 오른쪽 클릭 메뉴는 트리와 같습니다. 같은 IP를 쓰는 기기 두 대는 빨간색으로 표시되고, 클릭하면 다른 쪽이 무엇인지 알 수 있습니다.</p>
+    <p class="feat-p2" data-i18n-html="f40_p3"><strong>응답하지 않는 가지도 그대로 보입니다</strong>. 회색으로, 이유와 함께: (연결 안 됨), (찾을 수 없음), (금고 잠김). 드라이브가 돌아오면 F5 없이 저절로 돌아옵니다.</p>
+    <p class="feat-p2" data-i18n-html="f40_p4"><strong>오른쪽 클릭으로 보기 전환과 ↻</strong>(사용자의 요청): 목록의 빈 곳에서 “보기” 영역으로 자세히, 간단히, 아이콘 사이를 바꿀 수 있습니다. 도구 모음으로 갈 필요가 없습니다. 모서리의 ↻는 F5처럼 폴더를 새로 고칩니다.</p>
+    <div class="feat-mark" data-i18n="f40_mark">내 저장소 · 내 네트워크 · 필터 · 보기</div>
   </div>
 
 </section>
@@ -2905,7 +2921,7 @@
   </div>
 
   <div class="footer-baseline">
-    <span>© 2026 <span class="brand-mb">mBrothers</span> · v2.2.10 · WPF · net10.0-windows · single-file</span>
+    <span>© 2026 <span class="brand-mb">mBrothers</span> · v2.2.11 · WPF · net10.0-windows · single-file</span>
     <span data-i18n="ft_baseline">매일의 일을 위해 만들었습니다</span>
   </div>
 

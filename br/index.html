@@ -96,11 +96,12 @@
     "Web pages and internet shortcuts open in the browser of your choice, in a normal or private window",
     "My Windows secrets: the hidden folders behind %APPDATA%, %LOCALAPPDATA% and the other environment variables, with their full paths, and every environment variable with its value (free); what Windows keeps about you, such as what was typed in Run, recent files, what was copied, the USB drives it remembers, the thumbnails of deleted photos and saved notifications, with the way to get there by hand, and some of it can be deleted (PREMIUM)",
     "Docs: Word, text, Markdown, RTF and LibreOffice documents read aloud with natural voices, the sentence lit up as it's read (free); an audio version of a document (an MP3 per part, an M4B or an EPUB with the voice), the whole document translated into a new Word file or .txt, and its pages as PNG or JPEG images (PREMIUM)",
+    "My PC: the drives (My Storage) and the internal network (My Network): the computers and the folders each one shares, the other devices when you want, in tables with a filter; branches that don't respond stay in sight with the reason; the network is only scanned on request (free)",
     "Single self-contained .exe, no installer"
   ],
   "url": "https://intrepidparallel.com/explorerfocus/br/",
   "downloadUrl": "https://github.com/NuneX-mBrothers/ExplorerFocus/releases/latest",
-  "softwareVersion": "2.2.10",
+  "softwareVersion": "2.2.11",
   "image": "https://intrepidparallel.com/explorerfocus/og-cover.png",
   "screenshot": [
     "https://intrepidparallel.com/explorerfocus/shots/01-perfis.webp",
@@ -1516,7 +1517,7 @@
       <a href="#premium" data-i18n="nav_premium">Premium</a>
       <a href="#prices" data-i18n="nav_prices">Preços</a>
       <a href="#download" data-i18n="nav_download">Baixar</a>
-      <span class="nav-version">v2.2.10</span>
+      <span class="nav-version">v2.2.11</span>
     </nav>
   </div>
 </header>
@@ -1878,14 +1879,16 @@
          as legendas (voltam); saem os e-books e o PDF, que repetiam a leitura ao lado dos audiolivros. -->
     <!-- 26/11/2026: a 2.2.10. Entra o «Docs» (#feat39), à cabeça; sai a dos audiolivros, a mais antiga das que podem sair (os
          segredos e as legendas foram escolhas do João a 24/11; o cofre é A novidade da versão 2), e o «Docs» também é ouvir. -->
+    <!-- 28/11/2026: a 2.2.11. Entra o «My PC» (#feat40), à cabeça; sai a dos arquivos comprimidos (2.2.8), a mais antiga das que
+         podem sair (os segredos e as legendas foram escolhas do João a 24/11; o cofre é A novidade da versão 2). -->
+    <a href="#feat40" data-i18n="wn_meupc">🖥 Meu PC</a>
     <a href="#feat39" data-i18n="wn_docs">📝 Docs</a>
     <a href="#feat38" data-i18n="wn_segredos">🗝 Os segredos do meu Windows</a>
     <a href="#feat37" data-i18n="wn_menus">🗂 Menus de contexto</a>
-    <a href="#feat29" data-i18n="wn_arquivos">🗜 Arquivos compactados</a>
     <a href="#ouvir" data-i18n="wn_legendas">🎬 Legendas</a>
     <a href="#vault" data-i18n="wn_vault">🔒 Os cofres</a>
   </nav>
-  <span class="whatsnew-ver">v2.2.10</span>
+  <span class="whatsnew-ver">v2.2.11</span>
 </div>
 
 <!-- CATALOG -->
@@ -2322,6 +2325,19 @@
     <p class="feat-p2" data-i18n-html="f39_p3"><strong>Traduzir documentos</strong> que não são PDF nem e-books (PREMIUM): o documento inteiro em outro idioma, em um Word ou um .txt novo, com os títulos no lugar.</p>
     <p class="feat-p2" data-i18n-html="f39_p4">E <strong>transformar as páginas de um documento em imagens</strong> (PREMIUM), em PNG ou JPEG: um Word sai como no papel.</p>
     <div class="feat-mark" data-i18n="f39_mark">DOCX · DOC · TXT · MD · RTF · ODT</div>
+  </div>
+
+  <!-- 28/11/2026: a 2.2.11, o «My PC» (os textos do cartão da app: Cl2211MeuPc, Cl2211ARede, Cl2211RamosAVista e
+       Cl2211Vistas). Tudo grátis. -->
+  <div class="feat w12" id="feat40">
+    <div class="num"><span data-i18n="f40_num">40 — MEU PC</span><a class="badge-free" href="#free" data-i18n="badge_free">Grátis</a></div>
+    <h3 data-i18n="f40_h">O computador e a rede, num só lugar.</h3>
+    <p data-i18n-html="f40_p">A aba base passa a ser <strong>«Meu PC»</strong>: dentro dela, «Meu armazenamento» com as unidades, como até agora, e um ramo novo, «Minha rede». Um clique em cada um mostra tudo numa tabela, com filtro.</p>
+    <p class="feat-p2" data-i18n-html="f40_p2"><strong>«Minha rede»</strong>: os computadores da rede interna, em casa ou na empresa, e as pastas que cada um compartilha, a um clique; e, quando você quiser, todos os outros aparelhos, como impressoras e TVs. A rede só é varrida a pedido, e a senha fica com o Windows. Grátis.</p>
+    <p class="feat-p2" data-i18n-html="f40_p5"><strong>Cada aparelho da rede tem seu próprio menu</strong>, na árvore e na tabela: «Sobre este aparelho…» mostra tudo o que se consegue saber sobre ele (num Shelly, também a potência, a energia e a temperatura), e «Abrir a página do aparelho» abre a do roteador, da impressora ou do Shelly. Nas tabelas, o clique direito é o mesmo da árvore. E dois aparelhos com o mesmo IP ficam em vermelho, com o outro a um clique.</p>
+    <p class="feat-p2" data-i18n-html="f40_p3"><strong>Os ramos que não respondem ficam à vista</strong>, em cinza e com o motivo: (Desconectado), (Não encontrado), (Cofre trancado). Voltam sozinhos quando a unidade volta, sem F5.</p>
+    <p class="feat-p2" data-i18n-html="f40_p4"><strong>As visões e o ↻ no clique direito</strong>, a pedido de um usuário: num espaço vazio da lista, a área «Visão» muda entre os detalhes, a compacta e os ícones, sem ir à barra, e o ↻ no canto atualiza a pasta, como o F5.</p>
+    <div class="feat-mark" data-i18n="f40_mark">Meu armazenamento · Minha rede · Filtrar · Visão</div>
   </div>
 
 </section>
@@ -2905,7 +2921,7 @@
   </div>
 
   <div class="footer-baseline">
-    <span>© 2026 <span class="brand-mb">mBrothers</span> · v2.2.10 · WPF · net10.0-windows · single-file</span>
+    <span>© 2026 <span class="brand-mb">mBrothers</span> · v2.2.11 · WPF · net10.0-windows · single-file</span>
     <span data-i18n="ft_baseline">feito para o dia a dia</span>
   </div>
 

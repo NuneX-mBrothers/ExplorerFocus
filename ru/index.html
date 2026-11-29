@@ -96,11 +96,12 @@
     "Web pages and internet shortcuts open in the browser of your choice, in a normal or private window",
     "My Windows secrets: the hidden folders behind %APPDATA%, %LOCALAPPDATA% and the other environment variables, with their full paths, and every environment variable with its value (free); what Windows keeps about you, such as what was typed in Run, recent files, what was copied, the USB drives it remembers, the thumbnails of deleted photos and saved notifications, with the way to get there by hand, and some of it can be deleted (PREMIUM)",
     "Docs: Word, text, Markdown, RTF and LibreOffice documents read aloud with natural voices, the sentence lit up as it's read (free); an audio version of a document (an MP3 per part, an M4B or an EPUB with the voice), the whole document translated into a new Word file or .txt, and its pages as PNG or JPEG images (PREMIUM)",
+    "My PC: the drives (My Storage) and the internal network (My Network): the computers and the folders each one shares, the other devices when you want, in tables with a filter; branches that don't respond stay in sight with the reason; the network is only scanned on request (free)",
     "Single self-contained .exe, no installer"
   ],
   "url": "https://intrepidparallel.com/explorerfocus/ru/",
   "downloadUrl": "https://github.com/NuneX-mBrothers/ExplorerFocus/releases/latest",
-  "softwareVersion": "2.2.10",
+  "softwareVersion": "2.2.11",
   "image": "https://intrepidparallel.com/explorerfocus/og-cover.png",
   "screenshot": [
     "https://intrepidparallel.com/explorerfocus/shots/01-perfis.webp",
@@ -1516,7 +1517,7 @@
       <a href="#premium" data-i18n="nav_premium">Premium</a>
       <a href="#prices" data-i18n="nav_prices">Цены</a>
       <a href="#download" data-i18n="nav_download">Скачать</a>
-      <span class="nav-version">v2.2.10</span>
+      <span class="nav-version">v2.2.11</span>
     </nav>
   </div>
 </header>
@@ -1878,14 +1879,16 @@
          as legendas (voltam); saem os e-books e o PDF, que repetiam a leitura ao lado dos audiolivros. -->
     <!-- 26/11/2026: a 2.2.10. Entra o «Docs» (#feat39), à cabeça; sai a dos audiolivros, a mais antiga das que podem sair (os
          segredos e as legendas foram escolhas do João a 24/11; o cofre é A novidade da versão 2), e o «Docs» também é ouvir. -->
+    <!-- 28/11/2026: a 2.2.11. Entra o «My PC» (#feat40), à cabeça; sai a dos arquivos comprimidos (2.2.8), a mais antiga das que
+         podem sair (os segredos e as legendas foram escolhas do João a 24/11; o cofre é A novidade da versão 2). -->
+    <a href="#feat40" data-i18n="wn_meupc">🖥 Мой компьютер</a>
     <a href="#feat39" data-i18n="wn_docs">📝 Документы</a>
     <a href="#feat38" data-i18n="wn_segredos">🗝 Секреты моего Windows</a>
     <a href="#feat37" data-i18n="wn_menus">🗂 Контекстные меню</a>
-    <a href="#feat29" data-i18n="wn_arquivos">🗜 Сжатые архивы</a>
     <a href="#ouvir" data-i18n="wn_legendas">🎬 Субтитры</a>
     <a href="#vault" data-i18n="wn_vault">🔒 Хранилища</a>
   </nav>
-  <span class="whatsnew-ver">v2.2.10</span>
+  <span class="whatsnew-ver">v2.2.11</span>
 </div>
 
 <!-- CATALOG -->
@@ -2322,6 +2325,19 @@
     <p class="feat-p2" data-i18n-html="f39_p3"><strong>Перевод документов</strong>, которые не являются PDF или электронными книгами (PREMIUM): весь документ на другом языке, в новом файле Word или .txt, с заголовками на своих местах.</p>
     <p class="feat-p2" data-i18n-html="f39_p4">А ещё <strong>превращать страницы документа в изображения</strong> (PREMIUM), в PNG или JPEG: файл Word выглядит так же, как на бумаге.</p>
     <div class="feat-mark" data-i18n="f39_mark">DOCX · DOC · TXT · MD · RTF · ODT</div>
+  </div>
+
+  <!-- 28/11/2026: a 2.2.11, o «My PC» (os textos do cartão da app: Cl2211MeuPc, Cl2211ARede, Cl2211RamosAVista e
+       Cl2211Vistas). Tudo grátis. -->
+  <div class="feat w12" id="feat40">
+    <div class="num"><span data-i18n="f40_num">40 — МОЙ КОМПЬЮТЕР</span><a class="badge-free" href="#free" data-i18n="badge_free">Бесплатно</a></div>
+    <h3 data-i18n="f40_h">Компьютер и сеть — в одном месте.</h3>
+    <p data-i18n-html="f40_p">Базовая вкладка теперь называется <strong>«Мой компьютер»</strong>: внутри — «Мои диски» с вашими дисками, как и раньше, и новая ветвь «Моя сеть». Щелчок по любому из них показывает всё в таблице, с фильтром.</p>
+    <p class="feat-p2" data-i18n-html="f40_p2"><strong>«Моя сеть»</strong>: компьютеры внутренней сети, дома или на работе, и папки, к которым каждый открыл общий доступ, в один щелчок; а когда захотите — и все остальные устройства, например принтеры и телевизоры. Сеть сканируется только по вашей просьбе, а пароль остаётся у Windows. Бесплатно.</p>
+    <p class="feat-p2" data-i18n-html="f40_p5"><strong>У каждого устройства в сети своё меню</strong>, в дереве и в таблице: «Об этом устройстве…» показывает всё, что удаётся о нём узнать (у Shelly — ещё мощность, энергию и температуру), а «Открыть страницу устройства» открывает страницу роутера, принтера или Shelly. В таблицах меню правой кнопки то же, что и в дереве. А два устройства с одним и тем же IP выделяются красным, и второе — в один щелчок.</p>
+    <p class="feat-p2" data-i18n-html="f40_p3"><strong>Ветви, которые не отвечают, остаются на виду</strong>: серым цветом и с причиной — (Не подключено), (Не найдено), (Хранилище заблокировано). Они возвращаются сами, как только возвращается диск, без F5.</p>
+    <p class="feat-p2" data-i18n-html="f40_p4"><strong>Виды и ↻ в меню правой кнопки</strong>, по просьбе пользователя: на пустом месте списка раздел «Вид» переключает подробный, компактный вид и значки, без похода на панель, а ↻ в углу обновляет папку, как F5.</p>
+    <div class="feat-mark" data-i18n="f40_mark">Мои диски · Моя сеть · Фильтр · Вид</div>
   </div>
 
 </section>
@@ -2905,7 +2921,7 @@
   </div>
 
   <div class="footer-baseline">
-    <span>© 2026 <span class="brand-mb">mBrothers</span> · v2.2.10 · WPF · net10.0-windows · single-file</span>
+    <span>© 2026 <span class="brand-mb">mBrothers</span> · v2.2.11 · WPF · net10.0-windows · single-file</span>
     <span data-i18n="ft_baseline">сделано для ежедневной работы</span>
   </div>
 

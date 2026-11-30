@@ -97,6 +97,7 @@
     "My Windows secrets: the hidden folders behind %APPDATA%, %LOCALAPPDATA% and the other environment variables, with their full paths, and every environment variable with its value (free); what Windows keeps about you, such as what was typed in Run, recent files, what was copied, the USB drives it remembers, the thumbnails of deleted photos and saved notifications, with the way to get there by hand, and some of it can be deleted (PREMIUM)",
     "Docs: Word, text, Markdown, RTF and LibreOffice documents read aloud with natural voices, the sentence lit up as it's read (free); an audio version of a document (an MP3 per part, an M4B or an EPUB with the voice), the whole document translated into a new Word file or .txt, and its pages as PNG or JPEG images (PREMIUM)",
     "My PC: the drives (My Storage) and the internal network (My Network): the computers and the folders each one shares, the other devices when you want, in tables with a filter; branches that don't respond stay in sight with the reason; the network is only scanned on request (free)",
+    "Bulk rename (PREMIUM): rename many files at once with 11 rules that add up (replace, regular expressions, remove, add, case, the date, including the date a photo was taken, the folder's name, numbering, moving parts, the extension), each new name seen before anything changes, nothing ever written over another file, and the last batch can be undone",
     "Single self-contained .exe, no installer"
   ],
   "url": "https://intrepidparallel.com/explorerfocus/ja/",
@@ -815,6 +816,11 @@
      ⚠ Classe própria em vez de `.feat p + p`: há 12 pares de parágrafos
      seguidos na página e nenhum deles quer esta margem. */
   .feat p.feat-p2 { margin-top: 14px; }
+  /* 30/11/2026: a lista das regras do «Renomear em lote» (a caixa 41): duas colunas no ecrã largo, uma no telemóvel. */
+  .feat ul.feat-list { margin: 10px 0 0; padding-left: 18px; columns: 2; column-gap: 34px; }
+  .feat ul.feat-list li { margin: 0 0 8px; break-inside: avoid; line-height: 1.5; }
+  [dir="rtl"] .feat ul.feat-list { padding-left: 0; padding-right: 18px; }
+  @media (max-width: 900px) { .feat ul.feat-list { columns: 1; } }
   .feat-note { margin-top: 16px; font-size: 12.5px; line-height: 1.55; color: var(--fg-2); }
   /* Nota de rodapé do cartão — deliberadamente discreta: quem chega aqui já desceu
      o cartão todo. Não trava ninguém à entrada. */
@@ -1881,10 +1887,12 @@
          segredos e as legendas foram escolhas do João a 24/11; o cofre é A novidade da versão 2), e o «Docs» também é ouvir. -->
     <!-- 28/11/2026: a 2.2.11. Entra o «My PC» (#feat40), à cabeça; sai a dos arquivos comprimidos (2.2.8), a mais antiga das que
          podem sair (os segredos e as legendas foram escolhas do João a 24/11; o cofre é A novidade da versão 2). -->
+    <!-- 30/11/2026: a 2.2.12. Entra o «Renomear em lote» (#feat41), à cabeça; sai a dos menus de contexto (a 2.2.8), a mais
+         antiga das que podem sair. -->
+    <a href="#feat41" data-i18n="wn_renomear">✏️ 名前の一括変更</a>
     <a href="#feat40" data-i18n="wn_meupc">🖥 マイ PC</a>
     <a href="#feat39" data-i18n="wn_docs">📝 文書</a>
     <a href="#feat38" data-i18n="wn_segredos">🗝 この Windows の秘密</a>
-    <a href="#feat37" data-i18n="wn_menus">🗂 コンテキスト メニュー</a>
     <a href="#ouvir" data-i18n="wn_legendas">🎬 字幕</a>
     <a href="#vault" data-i18n="wn_vault">🔒 金庫</a>
   </nav>
@@ -2338,6 +2346,30 @@
     <p class="feat-p2" data-i18n-html="f40_p3"><strong>応答しない枝も表示されたまま</strong>になり、灰色で理由を示します：(未接続)、(見つかりません)、(金庫はロック中)。ドライブが戻れば自動で戻ります。F5 は不要です。</p>
     <p class="feat-p2" data-i18n-html="f40_p4"><strong>右クリックで表示の切り替えと ↻</strong>（ユーザーの要望より）：一覧の空いている所を右クリックすると、「表示」の欄で詳細、コンパクト、アイコンを切り替えられます。ツールバーに行く必要はありません。隅の ↻ では、F5 と同じようにフォルダーを更新できます。</p>
     <div class="feat-mark" data-i18n="f40_mark">マイ ストレージ · マイ ネットワーク · 絞り込み · 表示</div>
+  </div>
+
+  <!-- 30/11/2026: a 2.2.12, o «Renomear em lote» (PREMIUM, a família «Organizar»; o João: «uma lista intensiva daquilo que ele
+       faz»). Os factos são os da engenharia (ENG_EF-000655 a 665). -->
+  <div class="feat w12" id="feat41">
+    <div class="num"><span data-i18n="f41_num">41 — 名前の一括変更</span><a class="badge-pro" href="#premium" data-i18n="badge_pro">PREMIUM</a></div>
+    <h3 data-i18n="f41_h">たくさんのファイルの名前を一度に変更。変える前に、新しい名前をすべて確認できます。</h3>
+    <p data-i18n-html="f41_p">2 つ以上のファイルを選んで右クリック →「整理」→<strong>「名前の一括変更…」</strong>、または F2 でウィンドウが開きます。左に今の名前、右に新しい名前が並び、ルールを変えるたびにその場で変わります。消える部分は赤、加わる部分は緑で表示されます。</p>
+    <p class="feat-p2" data-i18n-html="f41_p2">ルールは重ねて使え、表示されている順に適用されます：</p>
+    <ul class="feat-list">
+      <li data-i18n-html="f41_li1">すべてのファイルに<strong>固定の名前</strong>を付けるか、名前なしで、番号を振ります：「休暇 001」、「休暇 002」…</li>
+      <li data-i18n-html="f41_li2">テキストを別のテキストに<strong>置換</strong>：最初の 1 か所だけ、またはすべて。大文字と小文字の区別や、正規表現も使えます。</li>
+      <li data-i18n-html="f41_li3"><strong>大文字と小文字：</strong>すべて小文字、すべて大文字、各単語の先頭を大文字、最初の文字だけ大文字。例外は書いたとおりに残せます（略語、「of」、「PDF」）。</li>
+      <li data-i18n-html="f41_li4"><strong>削除</strong>：先頭または末尾の文字、ある位置から別の位置までの文字、あるテキストより前または後ろのすべて、選んだ単語や文字、そして数字、記号、アクセント記号、余分なスペース。</li>
+      <li data-i18n-html="f41_li5">先頭、末尾、または指定の位置にテキストを<strong>追加</strong>。大文字の前ごとにスペースを入れることもできます（「MyHolidays」→「My Holidays」）。</li>
+      <li data-i18n-html="f41_li6">名前に<strong>日付</strong>：更新日、作成日、今日の日付、写真の撮影日を、好きな書式で。時計がずれたカメラで撮った写真の時刻を直すこともできます。</li>
+      <li data-i18n-html="f41_li7"><strong>フォルダー名</strong>を前または後ろに。</li>
+      <li data-i18n-html="f41_li8">先頭、末尾、または指定の位置に<strong>連番</strong>：開始値、増分、先頭のゼロ埋め、区切り文字を指定でき、数字、アルファベット（a b c, A B C）、ローマ数字（i ii iii, I II III）、16 進数で振れます。グループごとに番号を振り直すこともできます。</li>
+      <li data-i18n-html="f41_li9">名前の一部を<strong>移動またはコピー</strong>：先頭または末尾の文字を、先頭、末尾、または指定の位置へ（「2026-11-30 ビーチ」→「ビーチ - 2026-11-30」）。</li>
+      <li data-i18n-html="f41_li10"><strong>名前の一部だけ：</strong>ルールは選んだ文字だけに働き、残りはそのままです。</li>
+      <li data-i18n-html="f41_li11"><strong>拡張子：</strong>小文字に、大文字に、または別の拡張子に置き換え。</li>
+    </ul>
+    <p class="feat-p2" data-i18n-html="f41_p3">変更の前に、変わるファイルの数を示し、「変更前 → 変更後」の形で一覧にします。重複する名前や使えない名前には印が付き、ほかのファイルを上書きすることはありません。ほかのプログラムで開いているファイルがあっても、残りは止まりません。終わったあとは、<strong>「直前の一括変更を元に戻す」</strong>ですべて元どおりに。開いている金庫の中でも同じように動き、金庫の外に跡を残しません。</p>
+    <div class="feat-mark" data-i18n="f41_mark">11 のルール · 変更前に確認 · 元に戻す · 金庫</div>
   </div>
 
 </section>

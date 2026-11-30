@@ -97,6 +97,7 @@
     "My Windows secrets: the hidden folders behind %APPDATA%, %LOCALAPPDATA% and the other environment variables, with their full paths, and every environment variable with its value (free); what Windows keeps about you, such as what was typed in Run, recent files, what was copied, the USB drives it remembers, the thumbnails of deleted photos and saved notifications, with the way to get there by hand, and some of it can be deleted (PREMIUM)",
     "Docs: Word, text, Markdown, RTF and LibreOffice documents read aloud with natural voices, the sentence lit up as it's read (free); an audio version of a document (an MP3 per part, an M4B or an EPUB with the voice), the whole document translated into a new Word file or .txt, and its pages as PNG or JPEG images (PREMIUM)",
     "My PC: the drives (My Storage) and the internal network (My Network): the computers and the folders each one shares, the other devices when you want, in tables with a filter; branches that don't respond stay in sight with the reason; the network is only scanned on request (free)",
+    "Bulk rename (PREMIUM): rename many files at once with 11 rules that add up (replace, regular expressions, remove, add, case, the date, including the date a photo was taken, the folder's name, numbering, moving parts, the extension), each new name seen before anything changes, nothing ever written over another file, and the last batch can be undone",
     "Single self-contained .exe, no installer"
   ],
   "url": "https://intrepidparallel.com/explorerfocus/pl/",
@@ -815,6 +816,11 @@
      ⚠ Classe própria em vez de `.feat p + p`: há 12 pares de parágrafos
      seguidos na página e nenhum deles quer esta margem. */
   .feat p.feat-p2 { margin-top: 14px; }
+  /* 30/11/2026: a lista das regras do «Renomear em lote» (a caixa 41): duas colunas no ecrã largo, uma no telemóvel. */
+  .feat ul.feat-list { margin: 10px 0 0; padding-left: 18px; columns: 2; column-gap: 34px; }
+  .feat ul.feat-list li { margin: 0 0 8px; break-inside: avoid; line-height: 1.5; }
+  [dir="rtl"] .feat ul.feat-list { padding-left: 0; padding-right: 18px; }
+  @media (max-width: 900px) { .feat ul.feat-list { columns: 1; } }
   .feat-note { margin-top: 16px; font-size: 12.5px; line-height: 1.55; color: var(--fg-2); }
   /* Nota de rodapé do cartão — deliberadamente discreta: quem chega aqui já desceu
      o cartão todo. Não trava ninguém à entrada. */
@@ -1881,10 +1887,12 @@
          segredos e as legendas foram escolhas do João a 24/11; o cofre é A novidade da versão 2), e o «Docs» também é ouvir. -->
     <!-- 28/11/2026: a 2.2.11. Entra o «My PC» (#feat40), à cabeça; sai a dos arquivos comprimidos (2.2.8), a mais antiga das que
          podem sair (os segredos e as legendas foram escolhas do João a 24/11; o cofre é A novidade da versão 2). -->
+    <!-- 30/11/2026: a 2.2.12. Entra o «Renomear em lote» (#feat41), à cabeça; sai a dos menus de contexto (a 2.2.8), a mais
+         antiga das que podem sair. -->
+    <a href="#feat41" data-i18n="wn_renomear">✏️ Zmień nazwy hurtowo</a>
     <a href="#feat40" data-i18n="wn_meupc">🖥 Mój komputer</a>
     <a href="#feat39" data-i18n="wn_docs">📝 Docs</a>
     <a href="#feat38" data-i18n="wn_segredos">🗝 Moje sekrety Windows</a>
-    <a href="#feat37" data-i18n="wn_menus">🗂 Menu kontekstowe</a>
     <a href="#ouvir" data-i18n="wn_legendas">🎬 Napisy</a>
     <a href="#vault" data-i18n="wn_vault">🔒 Sejfy</a>
   </nav>
@@ -2338,6 +2346,30 @@
     <p class="feat-p2" data-i18n-html="f40_p3"><strong>Gałęzie, które nie odpowiadają, zostają na widoku</strong>, na szaro i z powodem: (Nie połączono), (Nie znaleziono), (Sejf zablokowany). Wracają same, gdy wraca dysk, bez F5.</p>
     <p class="feat-p2" data-i18n-html="f40_p4"><strong>Widoki i ↻ pod prawym przyciskiem</strong>, na prośbę użytkownika: w pustym miejscu listy sekcja „Widok” przełącza między szczegółami, widokiem kompaktowym i ikonami, bez sięgania do paska, a ↻ w rogu odświeża folder, jak F5.</p>
     <div class="feat-mark" data-i18n="f40_mark">Mój magazyn · Moja sieć · Filtruj · Widok</div>
+  </div>
+
+  <!-- 30/11/2026: a 2.2.12, o «Renomear em lote» (PREMIUM, a família «Organizar»; o João: «uma lista intensiva daquilo que ele
+       faz»). Os factos são os da engenharia (ENG_EF-000655 a 665). -->
+  <div class="feat w12" id="feat41">
+    <div class="num"><span data-i18n="f41_num">41 — ZMIEŃ NAZWY HURTOWO</span><a class="badge-pro" href="#premium" data-i18n="badge_pro">PREMIUM</a></div>
+    <h3 data-i18n="f41_h">Wiele plików, nowe nazwy za jednym razem, widoczne przed zmianą.</h3>
+    <p data-i18n-html="f41_p">Zaznacz dwa lub więcej plików, a kliknięcie prawym przyciskiem → „Porządkuj” → <strong>„Zmień nazwy hurtowo…”</strong> albo F2 otworzy okno. Po lewej obecne nazwy, po prawej nowe, które zmieniają się na bieżąco, gdy ustawiasz reguły; to, co znika, jest na czerwono, a to, co dochodzi, na zielono.</p>
+    <p class="feat-p2" data-i18n-html="f41_p2">Reguły łączą się ze sobą, w kolejności, w jakiej się pojawiają:</p>
+    <ul class="feat-list">
+      <li data-i18n-html="f41_li1"><strong>Stała nazwa</strong> dla wszystkich albo żadna, z numeracją: „Wakacje 001”, „Wakacje 002”…</li>
+      <li data-i18n-html="f41_li2"><strong>Zamiana</strong> jednego tekstu na inny: tylko pierwsze wystąpienie albo wszystkie, z rozróżnianiem wielkości liter lub za pomocą wyrażenia regularnego.</li>
+      <li data-i18n-html="f41_li3"><strong>Wielkość liter:</strong> wszystko małymi literami, WSZYSTKO WIELKIMI LITERAMI, Każde Słowo Wielką Literą, Tylko pierwsza litera wielka, z wyjątkami, które zostają tak, jak je zapiszesz (skróty, „i”, „PDF”).</li>
+      <li data-i18n-html="f41_li4"><strong>Usuwanie</strong> pierwszych lub ostatnich znaków albo od jednej pozycji do drugiej; wszystkiego przed tekstem lub po nim; wybranych słów i znaków; cyfr, symboli, znaków diakrytycznych i nadmiarowych spacji.</li>
+      <li data-i18n-html="f41_li5"><strong>Dodawanie</strong> tekstu na początku, na końcu lub na wybranej pozycji oraz spacji przed każdą wielką literą („MojeWakacje” → „Moje Wakacje”).</li>
+      <li data-i18n-html="f41_li6"><strong>Data</strong> w nazwie: modyfikacji, utworzenia, dzisiejsza albo data zrobienia zdjęcia, w dowolnym formacie; a także korekta godziny zdjęć zrobionych aparatem z błędnie ustawionym zegarem.</li>
+      <li data-i18n-html="f41_li7"><strong>Nazwa folderu</strong>, przed albo po.</li>
+      <li data-i18n-html="f41_li8"><strong>Numerowanie</strong> na początku, na końcu lub na wybranej pozycji: wartość początkowa, krok, zera wiodące i separator; cyframi, literami (a b c, A B C), liczbami rzymskimi (i ii iii, I II III) albo szesnastkowo; i liczenie od nowa w każdej grupie.</li>
+      <li data-i18n-html="f41_li9"><strong>Przenoszenie lub kopiowanie</strong> części nazwy: pierwszych lub ostatnich znaków na początek, na koniec albo na wybraną pozycję („2026-11-30 Plaża” → „Plaża - 2026-11-30”).</li>
+      <li data-i18n-html="f41_li10"><strong>Tylko część nazwy:</strong> reguły zmieniają tylko wybrane znaki, a reszta zostaje bez zmian.</li>
+      <li data-i18n-html="f41_li11"><strong>Rozszerzenie:</strong> małymi literami, wielkimi literami albo zamienione na inne.</li>
+    </ul>
+    <p class="feat-p2" data-i18n-html="f41_p3">Przed zmianą okno podaje, ile plików się zmieni, i pokazuje je w postaci „z → na”. Powtarzające się lub nieprawidłowe nazwy są oznaczone, a żaden plik nie zostanie nadpisany. Plik otwarty w innym programie nie zatrzymuje pozostałych. Potem <strong>„Cofnij ostatnią partię”</strong> przywraca wszystko. Działa tak samo w otwartym sejfie, nie zostawiając śladu poza nim.</p>
+    <div class="feat-mark" data-i18n="f41_mark">11 reguł · Podgląd przed zmianą · Cofanie · Sejfy</div>
   </div>
 
 </section>

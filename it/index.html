@@ -97,6 +97,7 @@
     "My Windows secrets: the hidden folders behind %APPDATA%, %LOCALAPPDATA% and the other environment variables, with their full paths, and every environment variable with its value (free); what Windows keeps about you, such as what was typed in Run, recent files, what was copied, the USB drives it remembers, the thumbnails of deleted photos and saved notifications, with the way to get there by hand, and some of it can be deleted (PREMIUM)",
     "Docs: Word, text, Markdown, RTF and LibreOffice documents read aloud with natural voices, the sentence lit up as it's read (free); an audio version of a document (an MP3 per part, an M4B or an EPUB with the voice), the whole document translated into a new Word file or .txt, and its pages as PNG or JPEG images (PREMIUM)",
     "My PC: the drives (My Storage) and the internal network (My Network): the computers and the folders each one shares, the other devices when you want, in tables with a filter; branches that don't respond stay in sight with the reason; the network is only scanned on request (free)",
+    "Bulk rename (PREMIUM): rename many files at once with 11 rules that add up (replace, regular expressions, remove, add, case, the date, including the date a photo was taken, the folder's name, numbering, moving parts, the extension), each new name seen before anything changes, nothing ever written over another file, and the last batch can be undone",
     "Single self-contained .exe, no installer"
   ],
   "url": "https://intrepidparallel.com/explorerfocus/it/",
@@ -815,6 +816,11 @@
      ⚠ Classe própria em vez de `.feat p + p`: há 12 pares de parágrafos
      seguidos na página e nenhum deles quer esta margem. */
   .feat p.feat-p2 { margin-top: 14px; }
+  /* 30/11/2026: a lista das regras do «Renomear em lote» (a caixa 41): duas colunas no ecrã largo, uma no telemóvel. */
+  .feat ul.feat-list { margin: 10px 0 0; padding-left: 18px; columns: 2; column-gap: 34px; }
+  .feat ul.feat-list li { margin: 0 0 8px; break-inside: avoid; line-height: 1.5; }
+  [dir="rtl"] .feat ul.feat-list { padding-left: 0; padding-right: 18px; }
+  @media (max-width: 900px) { .feat ul.feat-list { columns: 1; } }
   .feat-note { margin-top: 16px; font-size: 12.5px; line-height: 1.55; color: var(--fg-2); }
   /* Nota de rodapé do cartão — deliberadamente discreta: quem chega aqui já desceu
      o cartão todo. Não trava ninguém à entrada. */
@@ -1881,10 +1887,12 @@
          segredos e as legendas foram escolhas do João a 24/11; o cofre é A novidade da versão 2), e o «Docs» também é ouvir. -->
     <!-- 28/11/2026: a 2.2.11. Entra o «My PC» (#feat40), à cabeça; sai a dos arquivos comprimidos (2.2.8), a mais antiga das que
          podem sair (os segredos e as legendas foram escolhas do João a 24/11; o cofre é A novidade da versão 2). -->
+    <!-- 30/11/2026: a 2.2.12. Entra o «Renomear em lote» (#feat41), à cabeça; sai a dos menus de contexto (a 2.2.8), a mais
+         antiga das que podem sair. -->
+    <a href="#feat41" data-i18n="wn_renomear">✏️ Rinomina in blocco</a>
     <a href="#feat40" data-i18n="wn_meupc">🖥 Il mio PC</a>
     <a href="#feat39" data-i18n="wn_docs">📝 Docs</a>
     <a href="#feat38" data-i18n="wn_segredos">🗝 I segreti del mio Windows</a>
-    <a href="#feat37" data-i18n="wn_menus">🗂 Menu contestuali</a>
     <a href="#ouvir" data-i18n="wn_legendas">🎬 Sottotitoli</a>
     <a href="#vault" data-i18n="wn_vault">🔒 Le casseforti</a>
   </nav>
@@ -2338,6 +2346,30 @@
     <p class="feat-p2" data-i18n-html="f40_p3"><strong>I rami che non rispondono restano in vista</strong>, in grigio e con il motivo: (Non connesso), (Non trovato), (Cassaforte chiusa). Tornano da soli quando torna l'unità, senza F5.</p>
     <p class="feat-p2" data-i18n-html="f40_p4"><strong>Le viste e il ↻ nel clic destro</strong>, su richiesta di un utente: in uno spazio vuoto dell'elenco, la sezione «Vista» passa tra dettagli, compatta e icone, senza andare alla barra, e il ↻ nell'angolo aggiorna la cartella, come F5.</p>
     <div class="feat-mark" data-i18n="f40_mark">Il mio archivio · La mia rete · Filtra · Vista</div>
+  </div>
+
+  <!-- 30/11/2026: a 2.2.12, o «Renomear em lote» (PREMIUM, a família «Organizar»; o João: «uma lista intensiva daquilo que ele
+       faz»). Os factos são os da engenharia (ENG_EF-000655 a 665). -->
+  <div class="feat w12" id="feat41">
+    <div class="num"><span data-i18n="f41_num">41 — RINOMINA IN BLOCCO</span><a class="badge-pro" href="#premium" data-i18n="badge_pro">PREMIUM</a></div>
+    <h3 data-i18n="f41_h">Molti file, nomi nuovi in una volta sola, visti prima di cambiare.</h3>
+    <p data-i18n-html="f41_p">Seleziona due o più file e apri la finestra con il clic destro → «Organizza» → <strong>«Rinomina in blocco…»</strong>, o con F2. A sinistra i nomi attuali, a destra quelli nuovi, che cambiano mentre modifichi le regole, con ciò che esce in rosso e ciò che entra in verde.</p>
+    <p class="feat-p2" data-i18n-html="f41_p2">Le regole si sommano, nell'ordine in cui compaiono:</p>
+    <ul class="feat-list">
+      <li data-i18n-html="f41_li1"><strong>Un nome fisso</strong> per tutti, o nessuno, con numerazione: «Vacanze 001», «Vacanze 002»…</li>
+      <li data-i18n-html="f41_li2"><strong>Sostituire</strong> un testo con un altro, solo la prima volta o tutte, distinguendo maiuscole e minuscole, o con un'espressione regolare.</li>
+      <li data-i18n-html="f41_li3"><strong>Maiuscole e minuscole:</strong> tutto minuscolo, TUTTO MAIUSCOLO, Iniziali Maiuscole, Solo la prima lettera, con eccezioni che restano come le scrivi (sigle, «di», «PDF»).</li>
+      <li data-i18n-html="f41_li4"><strong>Togliere</strong> i primi o gli ultimi caratteri, o da una posizione all'altra; tutto ciò che sta prima o dopo un testo; parole e caratteri scelti; le cifre, i simboli, gli accenti e gli spazi in più.</li>
+      <li data-i18n-html="f41_li5"><strong>Aggiungere</strong> testo all'inizio, alla fine o in una posizione, e uno spazio prima di ogni maiuscola («LeMieVacanze» → «Le Mie Vacanze»).</li>
+      <li data-i18n-html="f41_li6"><strong>La data</strong> nel nome: quella di modifica, di creazione, di oggi o dello scatto, nel formato che vuoi; e correggere l'ora delle foto scattate con la fotocamera impostata sull'ora sbagliata.</li>
+      <li data-i18n-html="f41_li7"><strong>Il nome della cartella</strong>, prima o dopo.</li>
+      <li data-i18n-html="f41_li8"><strong>Numerare</strong> all'inizio, alla fine o in una posizione: il valore iniziale, il passo, gli zeri iniziali e il separatore; in numeri, in lettere (a b c, A B C), in numeri romani (i ii iii, I II III) o in esadecimale; e ricominciare il conteggio per gruppi.</li>
+      <li data-i18n-html="f41_li9"><strong>Spostare o copiare</strong> parti del nome: i primi o gli ultimi caratteri all'inizio, alla fine o in una posizione («2026-11-30 Spiaggia» → «Spiaggia - 2026-11-30»).</li>
+      <li data-i18n-html="f41_li10"><strong>Solo una parte del nome:</strong> le regole toccano solo i caratteri scelti, e il resto rimane com'è.</li>
+      <li data-i18n-html="f41_li11"><strong>L'estensione:</strong> in minuscolo, in maiuscolo, o sostituita da un'altra.</li>
+    </ul>
+    <p class="feat-p2" data-i18n-html="f41_p3">Prima di rinominare, dice quanti file cambiano e li mostra «da → a». I nomi ripetuti o non validi vengono segnalati, e nessun file ne sovrascrive un altro. Un file aperto in un altro programma non ferma gli altri. Alla fine, <strong>«Annulla l'ultima rinomina»</strong> riporta tutto com'era. Funziona allo stesso modo dentro una cassaforte aperta, senza lasciare traccia fuori.</p>
+    <div class="feat-mark" data-i18n="f41_mark">11 regole · Vedi prima di rinominare · Annulla · Casseforti</div>
   </div>
 
 </section>

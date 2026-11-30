@@ -97,6 +97,7 @@
     "My Windows secrets: the hidden folders behind %APPDATA%, %LOCALAPPDATA% and the other environment variables, with their full paths, and every environment variable with its value (free); what Windows keeps about you, such as what was typed in Run, recent files, what was copied, the USB drives it remembers, the thumbnails of deleted photos and saved notifications, with the way to get there by hand, and some of it can be deleted (PREMIUM)",
     "Docs: Word, text, Markdown, RTF and LibreOffice documents read aloud with natural voices, the sentence lit up as it's read (free); an audio version of a document (an MP3 per part, an M4B or an EPUB with the voice), the whole document translated into a new Word file or .txt, and its pages as PNG or JPEG images (PREMIUM)",
     "My PC: the drives (My Storage) and the internal network (My Network): the computers and the folders each one shares, the other devices when you want, in tables with a filter; branches that don't respond stay in sight with the reason; the network is only scanned on request (free)",
+    "Bulk rename (PREMIUM): rename many files at once with 11 rules that add up (replace, regular expressions, remove, add, case, the date, including the date a photo was taken, the folder's name, numbering, moving parts, the extension), each new name seen before anything changes, nothing ever written over another file, and the last batch can be undone",
     "Single self-contained .exe, no installer"
   ],
   "url": "https://intrepidparallel.com/explorerfocus/de/",
@@ -815,6 +816,11 @@
      ⚠ Classe própria em vez de `.feat p + p`: há 12 pares de parágrafos
      seguidos na página e nenhum deles quer esta margem. */
   .feat p.feat-p2 { margin-top: 14px; }
+  /* 30/11/2026: a lista das regras do «Renomear em lote» (a caixa 41): duas colunas no ecrã largo, uma no telemóvel. */
+  .feat ul.feat-list { margin: 10px 0 0; padding-left: 18px; columns: 2; column-gap: 34px; }
+  .feat ul.feat-list li { margin: 0 0 8px; break-inside: avoid; line-height: 1.5; }
+  [dir="rtl"] .feat ul.feat-list { padding-left: 0; padding-right: 18px; }
+  @media (max-width: 900px) { .feat ul.feat-list { columns: 1; } }
   .feat-note { margin-top: 16px; font-size: 12.5px; line-height: 1.55; color: var(--fg-2); }
   /* Nota de rodapé do cartão — deliberadamente discreta: quem chega aqui já desceu
      o cartão todo. Não trava ninguém à entrada. */
@@ -1881,10 +1887,12 @@
          segredos e as legendas foram escolhas do João a 24/11; o cofre é A novidade da versão 2), e o «Docs» também é ouvir. -->
     <!-- 28/11/2026: a 2.2.11. Entra o «My PC» (#feat40), à cabeça; sai a dos arquivos comprimidos (2.2.8), a mais antiga das que
          podem sair (os segredos e as legendas foram escolhas do João a 24/11; o cofre é A novidade da versão 2). -->
+    <!-- 30/11/2026: a 2.2.12. Entra o «Renomear em lote» (#feat41), à cabeça; sai a dos menus de contexto (a 2.2.8), a mais
+         antiga das que podem sair. -->
+    <a href="#feat41" data-i18n="wn_renomear">✏️ Im Stapel umbenennen</a>
     <a href="#feat40" data-i18n="wn_meupc">🖥 Mein PC</a>
     <a href="#feat39" data-i18n="wn_docs">📝 Docs</a>
     <a href="#feat38" data-i18n="wn_segredos">🗝 Meine Windows-Geheimnisse</a>
-    <a href="#feat37" data-i18n="wn_menus">🗂 Kontextmenüs</a>
     <a href="#ouvir" data-i18n="wn_legendas">🎬 Untertitel</a>
     <a href="#vault" data-i18n="wn_vault">🔒 Die Tresore</a>
   </nav>
@@ -2338,6 +2346,30 @@
     <p class="feat-p2" data-i18n-html="f40_p3"><strong>Zweige, die nicht antworten, bleiben sichtbar</strong>, ausgegraut und mit dem Grund: (Nicht verbunden), (Nicht gefunden), (Tresor gesperrt). Sie kommen von selbst zurück, sobald das Laufwerk wieder da ist, ohne F5.</p>
     <p class="feat-p2" data-i18n-html="f40_p4"><strong>Die Ansichten und ↻ im Rechtsklick</strong>, auf Wunsch eines Nutzers: An einer freien Stelle der Liste wechselt der Bereich „Ansicht“ zwischen Details, Kompaktansicht und den Symbolen, ohne Umweg über die Leiste, und das ↻ in der Ecke aktualisiert den Ordner, wie F5.</p>
     <div class="feat-mark" data-i18n="f40_mark">Mein Speicher · Mein Netzwerk · Filtern · Ansicht</div>
+  </div>
+
+  <!-- 30/11/2026: a 2.2.12, o «Renomear em lote» (PREMIUM, a família «Organizar»; o João: «uma lista intensiva daquilo que ele
+       faz»). Os factos são os da engenharia (ENG_EF-000655 a 665). -->
+  <div class="feat w12" id="feat41">
+    <div class="num"><span data-i18n="f41_num">41 — IM STAPEL UMBENENNEN</span><a class="badge-pro" href="#premium" data-i18n="badge_pro">PREMIUM</a></div>
+    <h3 data-i18n="f41_h">Viele Dateien auf einmal umbenennen und jeden neuen Namen vorher sehen.</h3>
+    <p data-i18n-html="f41_p">Markieren Sie zwei oder mehr Dateien: Ein Rechtsklick → „Organisieren“ → <strong>„Im Stapel umbenennen…“</strong> oder F2 öffnet das Fenster. Links stehen die aktuellen Namen, rechts die neuen, die sich ändern, während Sie die Regeln einstellen; was wegfällt, erscheint rot, was hinzukommt, grün.</p>
+    <p class="feat-p2" data-i18n-html="f41_p2">Die Regeln wirken zusammen, in der Reihenfolge, in der sie erscheinen:</p>
+    <ul class="feat-list">
+      <li data-i18n-html="f41_li1"><strong>Ein fester Name</strong> für alle oder gar keiner, mit Nummerierung: „Urlaub 001“, „Urlaub 002“…</li>
+      <li data-i18n-html="f41_li2"><strong>Ersetzen</strong>: einen Text durch einen anderen, nur beim ersten Vorkommen oder überall, auf Wunsch unter Beachtung der Groß- und Kleinschreibung, oder mit einem regulären Ausdruck.</li>
+      <li data-i18n-html="f41_li3"><strong>Groß- und Kleinschreibung:</strong> alles kleingeschrieben, ALLES GROSSGESCHRIEBEN, Jedes Wort Großgeschrieben, Nur der erste Buchstabe groß, mit Ausnahmen, die so bleiben, wie Sie sie schreiben (Abkürzungen, „am“, „PDF“).</li>
+      <li data-i18n-html="f41_li4"><strong>Entfernen</strong>: die ersten oder letzten Zeichen oder alles von einer Position bis zu einer anderen; alles vor oder nach einem Text; ausgewählte Wörter und Zeichen; Ziffern, Symbole, Akzente und überzählige Leerzeichen.</li>
+      <li data-i18n-html="f41_li5"><strong>Hinzufügen</strong>: Text am Anfang, am Ende oder an einer Position, und ein Leerzeichen vor jedem Großbuchstaben („MeinUrlaub“ → „Mein Urlaub“).</li>
+      <li data-i18n-html="f41_li6"><strong>Das Datum</strong> im Namen: das Änderungs- oder Erstelldatum, das heutige Datum oder das Aufnahmedatum des Fotos, im gewünschten Format; und die Uhrzeit von Fotos korrigieren, die mit falsch gestellter Kamerauhr aufgenommen wurden.</li>
+      <li data-i18n-html="f41_li7"><strong>Der Ordnername</strong>, davor oder dahinter.</li>
+      <li data-i18n-html="f41_li8"><strong>Nummerieren</strong> am Anfang, am Ende oder an einer Position: Startwert, Schrittweite, führende Nullen und Trennzeichen; mit Ziffern, Buchstaben (a b c, A B C), römischen Zahlen (i ii iii, I II III) oder hexadezimal; und die Zählung gruppenweise neu beginnen.</li>
+      <li data-i18n-html="f41_li9"><strong>Verschieben oder kopieren</strong>: Teile des Namens, also die ersten oder letzten Zeichen, an den Anfang, ans Ende oder an eine Position („2026-11-30 Strand“ → „Strand - 2026-11-30“).</li>
+      <li data-i18n-html="f41_li10"><strong>Nur ein Teil des Namens:</strong> Die Regeln ändern nur die ausgewählten Zeichen, der Rest bleibt, wie er ist.</li>
+      <li data-i18n-html="f41_li11"><strong>Die Erweiterung:</strong> in Kleinbuchstaben, in Großbuchstaben oder durch eine andere ersetzt.</li>
+    </ul>
+    <p class="feat-p2" data-i18n-html="f41_p3">Vor dem Umbenennen zeigt das Fenster, wie viele Dateien sich ändern, und listet sie als „alt → neu“ auf. Doppelte oder ungültige Namen werden markiert, und nichts überschreibt eine andere Datei. Eine Datei, die in einem anderen Programm geöffnet ist, hält die übrigen nicht auf. Danach stellt <strong>„Letzte Umbenennung rückgängig“</strong> alles wieder her. Das funktioniert genauso in einem geöffneten Tresor, ohne außerhalb davon Spuren zu hinterlassen.</p>
+    <div class="feat-mark" data-i18n="f41_mark">11 Regeln · Vorschau vor dem Umbenennen · Rückgängig · Tresore</div>
   </div>
 
 </section>

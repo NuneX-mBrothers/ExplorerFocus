@@ -543,7 +543,7 @@ window.I18N.fr = {
   "wn_renomear": "✏️ Renommer par lot",
   "f41_num": "41 — RENOMMER PAR LOT",
   "f41_h": "Beaucoup de fichiers, de nouveaux noms d'un coup, vus avant de renommer.",
-  "f41_p": "Sélectionnez deux fichiers ou plus et ouvrez la fenêtre d'un clic droit → « Organiser » → <strong>« Renommer par lot… »</strong>, ou avec F2. À gauche les noms actuels, à droite les nouveaux, qui changent à mesure que vous ajustez les règles, avec ce qui part en rouge et ce qui arrive en vert.",
+  "f41_p": "Sélectionnez deux fichiers ou plus, et le bouton <strong>« Organiser »</strong> de la barre s'allume : <strong>« Renommer par lot… »</strong> ouvre la fenêtre. Il est aussi dans le clic droit → « Organiser » → « Renommer par lot… », ou avec Ctrl+F2. À gauche les noms actuels, à droite les nouveaux, qui changent à mesure que vous ajustez les règles, avec ce qui part en rouge et ce qui arrive en vert.",
   "f41_p2": "Les règles s'additionnent, dans l'ordre où elles apparaissent :",
   "f41_li1": "<strong>Un nom fixe</strong> pour tous, ou aucun, avec une numérotation : « Vacances 001 », « Vacances 002 »…",
   "f41_li2": "<strong>Remplacer</strong> un texte par un autre, la première occurrence seulement ou toutes, en respectant la casse, ou avec une expression régulière.",

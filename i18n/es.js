@@ -543,7 +543,7 @@ window.I18N.es = {
   "wn_renomear": "✏️ Renombrar por lotes",
   "f41_num": "41 — RENOMBRAR POR LOTES",
   "f41_h": "Muchos archivos, nombres nuevos de una vez, vistos antes de cambiar.",
-  "f41_p": "Selecciona dos o más archivos y abre la ventana con el clic derecho → «Organizar» → <strong>«Renombrar por lotes…»</strong>, o con F2. A la izquierda, los nombres actuales; a la derecha, los nuevos, que cambian mientras ajustas las reglas, con lo que sale en rojo y lo que entra en verde.",
+  "f41_p": "Selecciona dos o más archivos y el botón <strong>«Organizar»</strong> de la barra se ilumina: <strong>«Renombrar por lotes…»</strong> abre la ventana. También está en el clic derecho → «Organizar» → «Renombrar por lotes…», o con Ctrl+F2. A la izquierda, los nombres actuales; a la derecha, los nuevos, que cambian mientras ajustas las reglas, con lo que sale en rojo y lo que entra en verde.",
   "f41_p2": "Las reglas se suman, en el orden en que aparecen:",
   "f41_li1": "<strong>Un nombre fijo</strong> para todos, o ninguno, con numeración: «Vacaciones 001», «Vacaciones 002»…",
   "f41_li2": "<strong>Reemplazar</strong> un texto por otro, solo la primera vez o todas, distinguiendo mayúsculas y minúsculas, o con una expresión regular.",

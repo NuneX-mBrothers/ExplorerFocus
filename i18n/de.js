@@ -543,7 +543,7 @@ window.I18N.de = {
   "wn_renomear": "✏️ Im Stapel umbenennen",
   "f41_num": "41 — IM STAPEL UMBENENNEN",
   "f41_h": "Viele Dateien auf einmal umbenennen und jeden neuen Namen vorher sehen.",
-  "f41_p": "Markieren Sie zwei oder mehr Dateien: Ein Rechtsklick → „Organisieren“ → <strong>„Im Stapel umbenennen…“</strong> oder F2 öffnet das Fenster. Links stehen die aktuellen Namen, rechts die neuen, die sich ändern, während Sie die Regeln einstellen; was wegfällt, erscheint rot, was hinzukommt, grün.",
+  "f41_p": "Wählen Sie zwei oder mehr Dateien aus, und die Schaltfläche <strong>„Organisieren“</strong> in der Leiste leuchtet auf: <strong>„Im Stapel umbenennen…“</strong> öffnet das Fenster. Sie finden es auch im Rechtsklickmenü → „Organisieren“ → „Im Stapel umbenennen…“ oder mit Strg+F2. Links stehen die aktuellen Namen, rechts die neuen, die sich ändern, während Sie die Regeln einstellen; was wegfällt, erscheint rot, was hinzukommt, grün.",
   "f41_p2": "Die Regeln wirken zusammen, in der Reihenfolge, in der sie erscheinen:",
   "f41_li1": "<strong>Ein fester Name</strong> für alle oder gar keiner, mit Nummerierung: „Urlaub 001“, „Urlaub 002“…",
   "f41_li2": "<strong>Ersetzen</strong>: einen Text durch einen anderen, nur beim ersten Vorkommen oder überall, auf Wunsch unter Beachtung der Groß- und Kleinschreibung, oder mit einem regulären Ausdruck.",

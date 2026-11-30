@@ -543,7 +543,7 @@ window.I18N.it = {
   "wn_renomear": "✏️ Rinomina in blocco",
   "f41_num": "41 — RINOMINA IN BLOCCO",
   "f41_h": "Molti file, nomi nuovi in una volta sola, visti prima di cambiare.",
-  "f41_p": "Seleziona due o più file e apri la finestra con il clic destro → «Organizza» → <strong>«Rinomina in blocco…»</strong>, o con F2. A sinistra i nomi attuali, a destra quelli nuovi, che cambiano mentre modifichi le regole, con ciò che esce in rosso e ciò che entra in verde.",
+  "f41_p": "Seleziona due o più file e il pulsante <strong>«Organizza»</strong> della barra si accende: <strong>«Rinomina in blocco…»</strong> apre la finestra. È anche nel clic destro → «Organizza» → «Rinomina in blocco…», o con Ctrl+F2. A sinistra i nomi attuali, a destra quelli nuovi, che cambiano mentre modifichi le regole, con ciò che esce in rosso e ciò che entra in verde.",
   "f41_p2": "Le regole si sommano, nell'ordine in cui compaiono:",
   "f41_li1": "<strong>Un nome fisso</strong> per tutti, o nessuno, con numerazione: «Vacanze 001», «Vacanze 002»…",
   "f41_li2": "<strong>Sostituire</strong> un testo con un altro, solo la prima volta o tutte, distinguendo maiuscole e minuscole, o con un'espressione regolare.",

@@ -404,8 +404,9 @@
 
   /* Salto suave para o card + destaque breve ao clicar num pill */
   .feat, .premium { scroll-margin-top: 88px; }
-  /* 30/11, o João: o «Obter» e o «Preços» da barra caem na caixa dos preços com o título à vista, e não debaixo da barra fixa */
-  .prem-prices, .prem-empresas { scroll-margin-top: 88px; }
+  /* 30/11, o João: o «Obter» da barra cai nos botões de descarga, e o «Preços» na caixa dos preços com o título à vista,
+     e não debaixo da barra fixa */
+  .hero-cta, .prem-prices, .prem-empresas { scroll-margin-top: 88px; }
   .feat.flash { animation: featflash 1.8s ease-out; }
   @keyframes featflash {
     0%, 12% { box-shadow: 0 0 0 2px var(--accent), 0 0 26px -4px var(--accent); border-color: var(--accent); }
@@ -1524,7 +1525,7 @@
       <a href="#stack" data-i18n="nav_stack">Stack</a>
       <a href="#premium" data-i18n="nav_premium">Premium</a>
       <a href="#prices" data-i18n="nav_prices">Prices</a>
-      <a href="#prices" data-i18n="nav_download">Get it</a>
+      <a href="#download" data-i18n="nav_download">Get it</a>
       <span class="nav-version">v2.2.12</span>
     </nav>
   </div>
@@ -1536,7 +1537,8 @@
     <div class="hero-eyebrow" data-i18n="hero_eyebrow">A file explorer · WPF · .NET 10</div>
     <h1 data-i18n-html="hero_title">Windows Explorer,<br><em>without</em> the noise.</h1>
     <p class="hero-lede" data-i18n="hero_lede">ExplorerFocus is a Windows Explorer replacement for people who always work in the same folders. Configurable profiles, clean trees, a preview that opens almost anything — code, documents, books — and operations that actually tell you what's happening. Without the shell's noise.</p>
-    <div class="hero-cta">
+    <!-- 30/11, o João: o «Obter» da barra vem aqui, às descargas (o #download era o rodapé, e a página ficava no fim). -->
+    <div class="hero-cta" id="download">
       <a class="btn btn-primary" href="https://intrepidparallel.com/explorerfocus/descarregar/exe" rel="nofollow">
         <span aria-hidden="true">⬇</span> <span data-i18n="hero_dl_exe">Download · .exe</span>
       </a>
@@ -2914,7 +2916,7 @@
 </section>
 
 <!-- FOOTER -->
-<footer id="download">
+<footer>
   <div class="footer-inner">
     <div>
       <div class="footer-brand">

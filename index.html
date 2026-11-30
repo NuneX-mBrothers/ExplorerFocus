@@ -404,6 +404,8 @@
 
   /* Salto suave para o card + destaque breve ao clicar num pill */
   .feat, .premium { scroll-margin-top: 88px; }
+  /* 30/11, o João: o «Obter» e o «Preços» da barra caem na caixa dos preços com o título à vista, e não debaixo da barra fixa */
+  .prem-prices, .prem-empresas { scroll-margin-top: 88px; }
   .feat.flash { animation: featflash 1.8s ease-out; }
   @keyframes featflash {
     0%, 12% { box-shadow: 0 0 0 2px var(--accent), 0 0 26px -4px var(--accent); border-color: var(--accent); }
@@ -1522,7 +1524,7 @@
       <a href="#stack" data-i18n="nav_stack">Stack</a>
       <a href="#premium" data-i18n="nav_premium">Premium</a>
       <a href="#prices" data-i18n="nav_prices">Prices</a>
-      <a href="#download" data-i18n="nav_download">Get it</a>
+      <a href="#prices" data-i18n="nav_download">Get it</a>
       <span class="nav-version">v2.2.12</span>
     </nav>
   </div>

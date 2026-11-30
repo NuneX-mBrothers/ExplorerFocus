@@ -404,6 +404,9 @@
 
   /* Salto suave para o card + destaque breve ao clicar num pill */
   .feat, .premium { scroll-margin-top: 88px; }
+  /* 30/11, o João: o «Obter» da barra cai nos botões de descarga, e o «Preços» na caixa dos preços com o título à vista,
+     e não debaixo da barra fixa */
+  .hero-cta, .prem-prices, .prem-empresas { scroll-margin-top: 88px; }
   .feat.flash { animation: featflash 1.8s ease-out; }
   @keyframes featflash {
     0%, 12% { box-shadow: 0 0 0 2px var(--accent), 0 0 26px -4px var(--accent); border-color: var(--accent); }
@@ -1534,7 +1537,8 @@
     <div class="hero-eyebrow" data-i18n="hero_eyebrow">फ़ाइल एक्सप्लोरर · WPF · .NET 10</div>
     <h1 data-i18n-html="hero_title">विंडोज़ एक्सप्लोरर,<br>शोर के <em>बिना</em>।</h1>
     <p class="hero-lede" data-i18n="hero_lede">ExplorerFocus उन लोगों के लिए विंडोज़ एक्सप्लोरर की जगह लेता है जो हमेशा उन्हीं फ़ोल्डरों में काम करते हैं। अपनी पसंद की प्रोफ़ाइल, साफ़ ट्री, एक पूर्वावलोकन जो लगभग सब कुछ खोल देता है — कोड, दस्तावेज़, किताबें — और ऐसी क्रियाएँ जो सचमुच बताती हैं कि हो क्या रहा है। शेल के शोर के बिना।</p>
-    <div class="hero-cta">
+    <!-- 30/11, o João: o «Obter» da barra vem aqui, às descargas (o #download era o rodapé, e a página ficava no fim). -->
+    <div class="hero-cta" id="download">
       <a class="btn btn-primary" href="https://intrepidparallel.com/explorerfocus/descarregar/exe" rel="nofollow">
         <span aria-hidden="true">⬇</span> <span data-i18n="hero_dl_exe">डाउनलोड · .exe</span>
       </a>
@@ -2903,7 +2907,7 @@
 </section>
 
 <!-- FOOTER -->
-<footer id="download">
+<footer>
   <div class="footer-inner">
     <div>
       <div class="footer-brand">

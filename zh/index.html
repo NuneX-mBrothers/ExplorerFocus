@@ -404,6 +404,9 @@
 
   /* Salto suave para o card + destaque breve ao clicar num pill */
   .feat, .premium { scroll-margin-top: 88px; }
+  /* 30/11, o João: o «Obter» da barra cai nos botões de descarga, e o «Preços» na caixa dos preços com o título à vista,
+     e não debaixo da barra fixa */
+  .hero-cta, .prem-prices, .prem-empresas { scroll-margin-top: 88px; }
   .feat.flash { animation: featflash 1.8s ease-out; }
   @keyframes featflash {
     0%, 12% { box-shadow: 0 0 0 2px var(--accent), 0 0 26px -4px var(--accent); border-color: var(--accent); }
@@ -1534,7 +1537,8 @@
     <div class="hero-eyebrow" data-i18n="hero_eyebrow">文件管理器 · WPF · .NET 10</div>
     <h1 data-i18n-html="hero_title">Windows 资源管理器，<br><em>没有</em>喧嚣。</h1>
     <p class="hero-lede" data-i18n="hero_lede">ExplorerFocus 是 Windows 资源管理器的替代品，为那些总在相同文件夹中工作的人而设计。可配置的配置文件、整洁的目录树、几乎什么都能打开的预览 — 代码、文档、图书 — 以及能告诉你真实情况的文件操作。没有 Shell 的喧嚣。</p>
-    <div class="hero-cta">
+    <!-- 30/11, o João: o «Obter» da barra vem aqui, às descargas (o #download era o rodapé, e a página ficava no fim). -->
+    <div class="hero-cta" id="download">
       <a class="btn btn-primary" href="https://intrepidparallel.com/explorerfocus/descarregar/exe" rel="nofollow">
         <span aria-hidden="true">⬇</span> <span data-i18n="hero_dl_exe">下载 · .exe</span>
       </a>
@@ -2903,7 +2907,7 @@
 </section>
 
 <!-- FOOTER -->
-<footer id="download">
+<footer>
   <div class="footer-inner">
     <div>
       <div class="footer-brand">

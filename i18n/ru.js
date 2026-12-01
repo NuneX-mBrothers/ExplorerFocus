@@ -28,6 +28,8 @@ window.I18N.ru = {
   "hero_os_ask": "Всё равно скачать?",
   "hero_latest": "Последняя версия",
   "hero_history": "История версий",
+  "hero_reddit": "Новости и советы на Reddit",
+  "hero_reddit_title": "Наше сообщество на Reddit, на английском, в новой вкладке",
   "dl_firsttime": "Открываете впервые? Предупреждение Windows?",
   "sha_link": "Что такое SHA-256?",
   "sha_title": "Что такое SHA-256?",

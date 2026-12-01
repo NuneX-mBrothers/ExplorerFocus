@@ -32,6 +32,8 @@ window.I18N["zh-TW"] = {
   "hero_os_ask": "仍要下載嗎？",
   "hero_latest": "最新版本",
   "hero_history": "版本歷史",
+  "hero_reddit": "Reddit 上的動態與技巧",
+  "hero_reddit_title": "我們在 Reddit 上的英文社群，在新分頁中開啟",
   "dl_firsttime": "第一次開啟？Windows 跳出警告？",
   "sha_link": "SHA-256 是什麼？",
   "sha_title": "SHA-256 是什麼？",

@@ -28,6 +28,8 @@ window.I18N.ja = {
   "hero_os_ask": "それでもダウンロードしますか？",
   "hero_latest": "最新バージョン",
   "hero_history": "バージョン履歴",
+  "hero_reddit": "Reddit で最新情報とヒント",
+  "hero_reddit_title": "Reddit の英語のコミュニティ。新しいタブで開きます",
   "dl_firsttime": "初めて開きますか？ Windows の警告が出ましたか？",
   "sha_link": "SHA-256 とは？",
   "sha_title": "SHA-256 とは？",

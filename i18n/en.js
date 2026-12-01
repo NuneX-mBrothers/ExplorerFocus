@@ -28,6 +28,8 @@ window.I18N.en = {
   "hero_os_ask": "Download it anyway?",
   "hero_latest": "Latest version",
   "hero_history": "Version history",
+  "hero_reddit": "News and tips on Reddit",
+  "hero_reddit_title": "Our community on Reddit, in a new tab",
   "dl_firsttime": "First time opening it? Windows warning?",
   "sha_link": "What is SHA-256?",
   "sha_title": "What is SHA-256?",

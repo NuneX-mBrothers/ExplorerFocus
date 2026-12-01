@@ -30,6 +30,8 @@ window.I18N.hi = {
   "hero_os_ask": "फिर भी डाउनलोड करें?",
   "hero_latest": "नवीनतम संस्करण",
   "hero_history": "संस्करण इतिहास",
+  "hero_reddit": "Reddit पर समाचार और सुझाव",
+  "hero_reddit_title": "Reddit पर हमारा समुदाय, अंग्रेज़ी में, नए टैब में",
   "dl_firsttime": "पहली बार खोल रहे हैं? विंडोज़ की चेतावनी?",
   "sha_link": "SHA-256 क्या है?",
   "sha_title": "SHA-256 क्या है?",

@@ -28,6 +28,8 @@ window.I18N.ko = {
   "hero_os_ask": "그래도 다운로드하시겠습니까?",
   "hero_latest": "최신 버전",
   "hero_history": "버전 기록",
+  "hero_reddit": "Reddit에서 새 소식과 팁",
+  "hero_reddit_title": "Reddit의 영어 커뮤니티, 새 탭에서 열림",
   "dl_firsttime": "처음 여시나요? 윈도우 경고가 나왔나요?",
   "sha_link": "SHA-256이 뭔가요?",
   "sha_title": "SHA-256이 뭔가요?",

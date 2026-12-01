@@ -28,6 +28,8 @@ window.I18N.de = {
   "hero_os_ask": "Trotzdem herunterladen?",
   "hero_latest": "Neueste Version",
   "hero_history": "Versionsverlauf",
+  "hero_reddit": "Neuigkeiten und Tipps auf Reddit",
+  "hero_reddit_title": "Unsere Community auf Reddit, auf Englisch, in einem neuen Tab",
   "dl_firsttime": "Zum ersten Mal öffnen? Windows-Warnung?",
   "sha_link": "Was ist SHA-256?",
   "sha_title": "Was ist SHA-256?",

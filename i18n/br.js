@@ -32,6 +32,8 @@ window.I18N.br = {
   "hero_os_ask": "Baixar mesmo assim?",
   "hero_latest": "Versão mais recente",
   "hero_history": "Histórico de versões",
+  "hero_reddit": "Novidades e dicas no Reddit",
+  "hero_reddit_title": "Nossa comunidade no Reddit, em inglês, em uma nova aba",
   "dl_firsttime": "Primeira vez abrindo? Aviso do Windows?",
   "sha_link": "O que é o SHA-256?",
   "sha_title": "O que é o SHA-256?",

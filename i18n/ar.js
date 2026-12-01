@@ -32,6 +32,8 @@ window.I18N.ar = {
   "hero_os_ask": "هل تريد تنزيله على أي حال؟",
   "hero_latest": "أحدث إصدار",
   "hero_history": "سجل الإصدارات",
+  "hero_reddit": "الأخبار والنصائح على Reddit",
+  "hero_reddit_title": "مجتمعنا على Reddit، باللغة الإنجليزية، في علامة تبويب جديدة",
   "dl_firsttime": "أول مرة تفتحه؟ تحذير من ويندوز؟",
   "sha_link": "ما هو SHA-256؟",
   "sha_title": "ما هو SHA-256؟",

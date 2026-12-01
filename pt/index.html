@@ -363,6 +363,8 @@
   .hero-history-line { margin-top: 10px; font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.04em; }
   .hero-history { color: var(--accent); text-decoration: none; border-bottom: 1px dashed var(--accent-dim); }
   .hero-history:hover { border-bottom-style: solid; }
+  /* 01/12/2026: o Reddit ao lado do historico, discreto, o mesmo estilo (o Joao). */
+  .hero-sep { color: var(--fg-2); opacity: .6; margin: 0 8px; }
   /* As especificacoes debaixo do carrossel (01/11/2026): o mesmo afastamento da caixa dos diretorios. */
   /* uma por linha (01/11/2026): o Windows, o pacote e o tamanho, e o historico logo a seguir */
   .hero-preview .hero-meta { margin-top: 18px; flex-direction: column; align-items: flex-start; gap: 8px; letter-spacing: 0.1em; }
@@ -1850,7 +1852,7 @@
       </div>
       <!-- 01/11/2026: o historico das versoes, as Releases do GitHub, numa pagina nova, debaixo da linha
            do Windows. Sempre a vista: nao depende do version.json. -->
-      <p class="hero-history-line"><a class="hero-history" href="https://github.com/NuneX-mBrothers/ExplorerFocus/releases" target="_blank" rel="noopener"><span data-i18n="hero_history">Histórico das versões</span> <span aria-hidden="true">→</span></a></p>
+      <p class="hero-history-line"><a class="hero-history" href="https://github.com/NuneX-mBrothers/ExplorerFocus/releases" target="_blank" rel="noopener"><span data-i18n="hero_history">Histórico das versões</span> <span aria-hidden="true">→</span></a><span class="hero-sep" aria-hidden="true">·</span><a class="hero-history" href="https://www.reddit.com/r/ExplorerFocus/" target="_blank" rel="noopener" title="A nossa comunidade no Reddit, em inglês, num separador novo" data-i18n-attr="title:hero_reddit_title"><span data-i18n="hero_reddit">Novidades e dicas no Reddit</span> <span aria-hidden="true">→</span></a></p>
   </div>
 </section>
 
@@ -2950,6 +2952,7 @@
       <a href="#premium" data-i18n="nav_premium">Premium</a>
       <a href="#prices" data-i18n="nav_prices">Preços</a>
       <a href="../dropbox-flow.html" data-i18n="nav_guide">Como funciona</a>
+      <a href="https://www.reddit.com/r/ExplorerFocus/" target="_blank" rel="noopener">Reddit</a>
       <a href="../privacy.html" data-i18n="nav_privacy">Privacidade</a>
       <a href="../legal.html" data-i18n="nav_legal">Aviso legal</a>
       <a href="../terms.html" data-i18n="nav_terms">Termos de venda</a>

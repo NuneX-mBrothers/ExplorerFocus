@@ -64,7 +64,7 @@
     <svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg"><rect width="32" height="32" rx="6" fill="#16181B"/><path d="M16 4l12 12-12 12L4 16z" fill="#E0A458"/></svg>
     <h1>Privacy Policy</h1>
   </div>
-  <div class="updated">ExplorerFocus · Last updated: 28 November 2026</div>
+  <div class="updated">ExplorerFocus · Last updated: 1 December 2026</div>
 
   <p class="lead"><strong>Who we are.</strong> ExplorerFocus is made by Intrepid Parallel, Lda ("we", "us"), Av. Afonso
   Costa, 20, Galeria Esq., 1900-036 Lisboa, Portugal, single registration and tax number (NIPC) 519724976. mBrothers is
@@ -95,7 +95,7 @@
       <tr><td>The app checks for updates (you can turn this off)</td><td>a request for a small version file</td><td>GitHub Pages</td><td>nothing</td></tr>
       <tr><td>You accept an update</td><td>the download of the new version</td><td>GitHub</td><td>nothing</td></tr>
       <tr><td>The app starts (you can turn this off in <em>About → Send usage statistics</em>)</td><td>usage statistics: a random number of this installation (not the computer identifier), the app's version, edition and language</td><td>our server</td><td>see <em>Usage statistics</em></td></tr>
-      <tr><td>You download the voice, speech or translation models (the app asks first)</td><td>the download request</td><td>Hugging Face, GitHub, nuget.org</td><td>nothing</td></tr>
+      <tr><td>You download the voice, speech, translation or camera background models (the app asks first)</td><td>the download request</td><td>Hugging Face, GitHub, nuget.org</td><td>nothing</td></tr>
       <tr><td>You install the vault drive engine (Dokany)</td><td>the download request</td><td>GitHub</td><td>nothing</td></tr>
       <tr><td>You ask <em>My machine</em> for your public address</td><td>a request</td><td>ipify.org or Amazon</td><td>nothing</td></tr>
       <tr><td>You use <em>Show on map…</em> (the app asks first)</td><td>the photo's coordinates</td><td>OpenStreetMap</td><td>nothing</td></tr>
@@ -303,6 +303,11 @@
   from GitHub and nuget.org. The voices come from Hugging Face, and their English pronunciation from nuget.org. Each file is pinned to a version and checked after it is downloaded. As with any download,
   those sites see the request. After that, the sound, the text and the translations never leave your computer, and no
   internet is needed.</p>
+
+  <h3>Camera background</h3>
+  <p>To blur or replace the background when you record with the camera, the app uses a model that separates you from the
+  background. The first time you choose a background, it asks for permission and downloads the model once, from Hugging Face,
+  pinned to a version and checked. After that, the camera image never leaves your computer.</p>
 
   <h3>Software updates</h3>
   <p>The app can check for new versions by fetching a small <code>version.json</code> file hosted on GitHub Pages. This

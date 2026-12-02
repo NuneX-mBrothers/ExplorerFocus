@@ -313,6 +313,7 @@ window.I18N.ja = {
   "nav_terms": "販売条件",
   "ft_baseline": "日々の仕事のために設計",
   "mb_credit": "<a href=\"https://intrepidparallel.com/\" target=\"_blank\" rel=\"noopener\">mBrothers</a> の製品<span class=\"sep\" aria-hidden=\"true\"></span>developing practical solutions for small planetary systems",
+  "mb_credit2": "<a href=\"https://intrepidparallel.com/\" target=\"_blank\" rel=\"noopener\">Intrepid Parallel &amp; mBrothers</a><span class=\"sep\" aria-hidden=\"true\"></span>developing practical solutions for small planetary systems",
   "ft_company2": "Intrepid Parallel, Lda（ポルトガル・リスボン）の製品です。",
   "nav_vault": "金庫",
   "sh_label": "ひと目で",

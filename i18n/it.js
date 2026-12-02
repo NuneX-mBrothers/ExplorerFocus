@@ -313,6 +313,7 @@ window.I18N.it = {
   "nav_terms": "Condizioni di vendita",
   "ft_baseline": "pensato per il lavoro di ogni giorno",
   "mb_credit": "Un prodotto <a href=\"https://intrepidparallel.com/\" target=\"_blank\" rel=\"noopener\">mBrothers</a><span class=\"sep\" aria-hidden=\"true\"></span>developing practical solutions for small planetary systems",
+  "mb_credit2": "<a href=\"https://intrepidparallel.com/\" target=\"_blank\" rel=\"noopener\">Intrepid Parallel &amp; mBrothers</a><span class=\"sep\" aria-hidden=\"true\"></span>developing practical solutions for small planetary systems",
   "ft_company2": "Un prodotto di Intrepid Parallel, Lda, con sede a Lisbona, in Portogallo.",
   "nav_vault": "Cassaforte",
   "sh_label": "Uno sguardo veloce",

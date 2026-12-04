@@ -1941,7 +1941,8 @@
     <div class="num"><span data-i18n="f03_num">03 — 搜索</span><a class="badge-free" href="#free" data-i18n="badge_free">免费</a></div>
     <h3 data-i18n="f03_h">支持任意位置通配符的多模式搜索。</h3>
     <p data-i18n-html="f03_p">输入 <code style="font-family:var(--font-mono);background:var(--bg-2);padding:1px 6px;border-radius:2px;color:var(--accent);">*.cs *.json</code> 即获得 OR 语义。<em>?</em>onfig.json、Test*Run.cs — 全部可用。</p>
-    <div class="feat-mark" data-i18n="f03_mark">通配符 · 内部正则</div>
+    <p class="feat-p2" data-i18n-html="f03_p2">也会搜索远程文件夹（OneDrive、Dropbox、SFTP、FTP 和 WebDAV）和压缩文件内部（ZIP、RAR、7z…），边找边显示结果，一层一层往下搜；还有一个小按钮，可以只在打开的文件夹中搜索，瞬间完成。</p>
+    <div class="feat-mark" data-i18n="f03_mark2">通配符 · 内部正则 · 远程文件夹 · 压缩文件 · 仅此文件夹</div>
   </div>
 
   <div class="feat w6">
@@ -2351,7 +2352,8 @@
     <p class="feat-p2" data-i18n-html="f40_p5"><strong>网络中的每个设备都有自己的菜单</strong>，在树和表格中都有：“关于此设备…”会显示能了解到的关于它的一切（对于 Shelly，还有功率、能耗和温度），“打开设备页面”会打开路由器、打印机或 Shelly 的页面。在表格中，右键菜单和树中的相同。两个使用同一 IP 的设备会显示为红色，单击即可看到另一个。</p>
     <p class="feat-p2" data-i18n-html="f40_p3"><strong>没有响应的分支会留在原处</strong>，显示为灰色并注明原因：(未连接)、(未找到)、(保险库已锁定)。驱动器回来后它们会自己恢复，无需 F5。</p>
     <p class="feat-p2" data-i18n-html="f40_p4"><strong>右键菜单中的视图和 ↻</strong>，应一位用户的要求：在列表的空白处，“视图”部分可在详细信息、紧凑和图标之间切换，无需去工具栏；角落里的 ↻ 会刷新文件夹，和 F5 一样。</p>
-    <div class="feat-mark" data-i18n="f40_mark">我的存储 · 我的网络 · 筛选 · 视图</div>
+    <p class="feat-p2" data-i18n-html="f40_p6"><strong>“我的回收站”</strong>：每个磁盘的回收站中的内容，按从新到旧排列。可以还原到原来的位置、永久删除或清空，删除之前总会先问你。</p>
+    <div class="feat-mark" data-i18n="f40_mark2">我的存储 · 我的网络 · 我的回收站 · 筛选 · 视图</div>
   </div>
 
   <!-- 30/11/2026: a 2.2.12, o «Renomear em lote» (PREMIUM, a família «Organizar»; o João: «uma lista intensiva daquilo que ele
@@ -2373,9 +2375,21 @@
       <li data-i18n-html="f41_li9"><strong>移动或复制</strong>名称的一部分：把开头或末尾的若干字符放到开头、末尾或指定位置（“2026-11-30 海滩” → “海滩 - 2026-11-30”）。</li>
       <li data-i18n-html="f41_li10"><strong>只改名称的一部分：</strong>规则只作用于选定的字符，其余保持不变。</li>
       <li data-i18n-html="f41_li11"><strong>扩展名：</strong>改为小写、改为大写，或换成另一个。</li>
+      <li data-i18n-html="f41_li12"><strong>文件内部的信息：</strong>一个带字段的模板，例如 {艺术家} - {标题}、{相机} 或 {时长} {尺寸}，字段通过<em>插入字段</em>添加，可替代名称，也可放在名称前面或后面：适用于音乐、照片（包括 RAW 和 HEIC）和视频。缺少某个字段的文件会保持原样，并说明原因。</li>
     </ul>
     <p class="feat-p2" data-i18n-html="f41_p3">改名之前，会告诉你有多少个文件要改，并以“原名 → 新名”列出。重复或无效的名称会被标出，也不会覆盖任何其他文件。某个文件在其他程序中打开，也不影响其余文件。改完之后，<strong>“撤销上一批”</strong>可把一切恢复原样。在打开的保险库里也一样有效，不会在保险库外留下痕迹。</p>
-    <div class="feat-mark" data-i18n="f41_mark">11 条规则 · 改前预览 · 撤销 · 保险库</div>
+    <p class="feat-p2" data-i18n-html="f41_p4">每个文件都有一个复选框，可以把它排除在外：它仍留在列表中，保持原名，其他文件照常更改。在规则中，空格显示为 ␣，所以连续的两个空格也能看清楚再替换。</p>
+    <div class="feat-mark" data-i18n="f41_mark2">12 条规则 · 改前预览 · 排除文件 · 撤销 · 保险库</div>
+  </div>
+
+  <!-- 04/12/2026: a 2.2.14, o «Organizar fotografias e vídeos» (PREMIUM; o destaque da versão, o João a 03/12: «dar destaque à
+       organização das fotografias»). Os factos são os do cartão e das notas (Docs/site-2-2-14.md, o marketing). -->
+  <div class="feat w12" id="feat42">
+    <div class="num"><span data-i18n="f42_num">42 — 整理照片和视频</span><a class="badge-pro" href="#premium" data-i18n="badge_pro">PREMIUM</a></div>
+    <h3 data-i18n="f42_h">照片和视频，按拍摄日期整理好。</h3>
+    <p data-i18n-html="f42_p">打开照片和视频所在的文件夹，工具栏上的<strong>“整理”</strong>按钮就会亮起：<strong>“整理照片和视频…”</strong>按拍摄日期把它们整理到文件夹中 — <em>年\月</em>、<em>年\月\日</em>、<em>年</em>或每天一个文件夹 — 还可以按你的需要带上月份名称、为相机单独建一个文件夹，以及把照片和视频分开。</p>
+    <p class="feat-p2" data-i18n-html="f42_p2">在动任何东西之前，列表会显示每个文件要去哪里。可以<strong>移动或复制</strong>，放在原文件夹或其他文件夹，也可以放到其他磁盘上，或在打开的保险库内；不会覆盖任何文件，<strong>“撤销上一批”</strong>可撤销最后一批。实况照片会放在一起，.xmp 跟着它的 RAW 走，Google Takeout 的日期从每张照片旁边的 .json 中读取。窗口会记住你的选择。</p>
+    <div class="feat-mark" data-i18n="f42_mark">按日期 · 相机文件夹 · 照片和视频分开 · 移动或复制 · 撤销 · 保险库 · RAW · HEIC · Google Takeout</div>
   </div>
 
 </section>
@@ -2869,7 +2883,7 @@
     <div class="prem-card is-prem">
       <h4 data-i18n="pr_prem_h">PREMIUM</h4>
       <span class="prem-tag" data-i18n="pr_prem_tag2">在应用内</span>
-      <div class="prem-groups" data-i18n-html="pr_prem_groups3"><h5>保险库</h5><ul><li><strong>新建加密保险库</strong> — 文件名和内容都加密，每个保险库都有“Recycle Bin”（最多保留 30 天）。打开保险库免费</li></ul><h5>压缩文件</h5><ul><li>创建带密码的 ZIP 和 RAR 压缩文件 — RAR 还会锁住文件名。不加密码压缩是免费的</li></ul><h5>听写</h5><ul><li><strong>字幕</strong> — 生成（一个视频或整部剧集）、翻译，以及在视频播放时实时显示</li><li><strong>转写录音</strong> — 输出为文本、Word、PDF 或字幕 — 以及听写输出为 Word、PDF 或译成其他语言</li></ul><h5>远程访问</h5><ul><li>多个连接和所有操作，以及连接 WebDAV、Dropbox 和 OneDrive（免费版：一个 SFTP、FTP 或 FTPS 连接，仅可查看）</li></ul><h5>录制与扫描</h5><ul><li>录屏无水印、无 15 秒限制，带声音（麦克风 + 系统），并可加开场卡、结尾卡、文字横幅和音乐</li><li>为视频配旁白（配音），以及摄像头录制无水印</li><li>多页扫描，支持送稿器（ADF），且无水印</li></ul><h5>音频</h5><ul><li>音量、标准化、变速不变调、淡入淡出、去除静音和缩短停顿</li></ul><h5>视频</h5><ul><li>调整颜色、黑白、速度、淡入淡出和声音；裁剪、镜像和加水印</li><li>转换或缩小、制作 GIF、倒放、添加声音或转换为立体声</li></ul><h5>图片</h5><ul><li>遮盖隐私内容（人脸、电子邮件、电话号码、IBAN、税号和卡号）、复制文字、拼接或拆分图片、让背景变透明，以及增强图片（滤镜、色彩）</li></ul><h5>PDF（合并和拆分免费）</h5><ul><li><strong>整理页面</strong> — 选择、调整顺序、旋转和移除 — 并转成图片；加密码或移除密码</li><li>识别扫描 PDF 的文字，以及把图片和 Word 文件转换为 PDF</li><li>翻译整份 PDF，什么都不会离开电脑</li></ul><h5>图书</h5><ul><li><strong>完整阅读器</strong> — EPUB、MOBI、AZW、AZW3、PRC、FB2 和漫画（CBZ、CBR），含纸张和夜间纸张视图</li><li>在 EPUB、PDF 和 FB2 之间转换，把 MOBI、AZW、AZW3 和 PRC 转成 EPUB，以及把漫画转成 PDF、EPUB 或 CBZ</li><li>翻译整本书，什么都不会离开电脑</li><li>把英文电子书或 PDF 做成有声书——每章一个 MP3、一个 M4B，或内含语音的 EPUB——什么都不会离开电脑</li></ul></div>
+      <div class="prem-groups" data-i18n-html="pr_prem_groups4"><h5>保险库</h5><ul><li><strong>新建加密保险库</strong> — 文件名和内容都加密，每个保险库都有“Recycle Bin”（最多保留 30 天）。打开保险库免费</li></ul><h5>整理</h5><ul><li>按日期<strong>整理照片和视频</strong>，以及<strong>批量重命名</strong></li></ul><h5>压缩文件</h5><ul><li>创建带密码的 ZIP 和 RAR 压缩文件 — RAR 还会锁住文件名。不加密码压缩是免费的</li></ul><h5>听写</h5><ul><li><strong>字幕</strong> — 生成（一个视频或整部剧集）、翻译，以及在视频播放时实时显示</li><li><strong>转写录音</strong> — 输出为文本、Word、PDF 或字幕 — 以及听写输出为 Word、PDF 或译成其他语言</li></ul><h5>远程访问</h5><ul><li>多个连接和所有操作，以及连接 WebDAV、Dropbox 和 OneDrive（免费版：一个 SFTP、FTP 或 FTPS 连接，仅可查看）</li></ul><h5>录制与扫描</h5><ul><li>录屏无水印、无 15 秒限制，带声音（麦克风 + 系统），并可加开场卡、结尾卡、文字横幅和音乐</li><li>为视频配旁白（配音），以及摄像头录制无水印</li><li>多页扫描，支持送稿器（ADF），且无水印</li></ul><h5>音频</h5><ul><li>音量、标准化、变速不变调、淡入淡出、去除静音和缩短停顿</li></ul><h5>视频</h5><ul><li>调整颜色、黑白、速度、淡入淡出和声音；裁剪、镜像和加水印</li><li>转换或缩小、制作 GIF、倒放、添加声音或转换为立体声</li></ul><h5>图片</h5><ul><li>遮盖隐私内容（人脸、电子邮件、电话号码、IBAN、税号和卡号）、复制文字、拼接或拆分图片、让背景变透明，以及增强图片（滤镜、色彩）</li></ul><h5>PDF（合并和拆分免费）</h5><ul><li><strong>整理页面</strong> — 选择、调整顺序、旋转和移除 — 并转成图片；加密码或移除密码</li><li>识别扫描 PDF 的文字，以及把图片和 Word 文件转换为 PDF</li><li>翻译整份 PDF，什么都不会离开电脑</li></ul><h5>图书</h5><ul><li><strong>完整阅读器</strong> — EPUB、MOBI、AZW、AZW3、PRC、FB2 和漫画（CBZ、CBR），含纸张和夜间纸张视图</li><li>在 EPUB、PDF 和 FB2 之间转换，把 MOBI、AZW、AZW3 和 PRC 转成 EPUB，以及把漫画转成 PDF、EPUB 或 CBZ</li><li>翻译整本书，什么都不会离开电脑</li><li>把英文电子书或 PDF 做成有声书——每章一个 MP3、一个 M4B，或内含语音的 EPUB——什么都不会离开电脑</li></ul></div>
       <p class="prem-note" data-i18n-html="pr_vitrine">在音频、视频、图片和 PDF 里，PREMIUM 窗口对所有人开放：在拥有 PREMIUM 之前，你就能看到它们能做什么。</p>
 
       <!-- Como se obtém vive DENTRO do cartão do Premium: tudo o que é pago fica

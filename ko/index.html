@@ -1941,7 +1941,8 @@
     <div class="num"><span data-i18n="f03_num">03 — 검색</span><a class="badge-free" href="#free" data-i18n="badge_free">무료</a></div>
     <h3 data-i18n="f03_h">여러 패턴 검색, 와일드카드는 어디에나.</h3>
     <p data-i18n-html="f03_p"><code style="font-family:var(--font-mono);background:var(--bg-2);padding:1px 6px;border-radius:2px;color:var(--accent);">*.cs *.json</code>이라고 쓰면 OR로 동작합니다. <em>?</em>onfig.json, Test*Run.cs — 모두 됩니다.</p>
-    <div class="feat-mark" data-i18n="f03_mark">와일드카드 · 내부 정규식</div>
+    <p class="feat-p2" data-i18n-html="f03_p2">원격 폴더(OneDrive, Dropbox, SFTP, FTP, WebDAV)와 압축 파일(ZIP, RAR, 7z…) 안도 검색하며, 찾는 대로 한 단계씩 결과를 보여 줍니다. 작은 단추 하나로 열린 폴더에서만 순식간에 찾을 수도 있습니다.</p>
+    <div class="feat-mark" data-i18n="f03_mark2">와일드카드 · 내부 정규식 · 원격 폴더 · 압축 파일 · 이 폴더만</div>
   </div>
 
   <div class="feat w6">
@@ -2351,7 +2352,8 @@
     <p class="feat-p2" data-i18n-html="f40_p5"><strong>네트워크의 기기마다 자체 메뉴가 있습니다</strong>. 트리와 표 어디서나 “이 기기 정보…”를 선택하면 그 기기에 대해 알아낼 수 있는 모든 것이 표시되고(Shelly는 전력, 에너지, 온도까지), “기기 페이지 열기”를 선택하면 라우터, 프린터, Shelly의 페이지가 열립니다. 표의 오른쪽 클릭 메뉴는 트리와 같습니다. 같은 IP를 쓰는 기기 두 대는 빨간색으로 표시되고, 클릭하면 다른 쪽이 무엇인지 알 수 있습니다.</p>
     <p class="feat-p2" data-i18n-html="f40_p3"><strong>응답하지 않는 가지도 그대로 보입니다</strong>. 회색으로, 이유와 함께: (연결 안 됨), (찾을 수 없음), (금고 잠김). 드라이브가 돌아오면 F5 없이 저절로 돌아옵니다.</p>
     <p class="feat-p2" data-i18n-html="f40_p4"><strong>오른쪽 클릭으로 보기 전환과 ↻</strong>(사용자의 요청): 목록의 빈 곳에서 “보기” 영역으로 자세히, 간단히, 아이콘 사이를 바꿀 수 있습니다. 도구 모음으로 갈 필요가 없습니다. 모서리의 ↻는 F5처럼 폴더를 새로 고칩니다.</p>
-    <div class="feat-mark" data-i18n="f40_mark">내 저장소 · 내 네트워크 · 필터 · 보기</div>
+    <p class="feat-p2" data-i18n-html="f40_p6"><strong>“내 휴지통”</strong>: 드라이브별 휴지통에 있는 항목을 최신순으로 보여 줍니다. 원래 위치로 복원하거나, 영구 삭제하거나, 비울 수 있으며, 삭제하기 전에는 항상 묻습니다.</p>
+    <div class="feat-mark" data-i18n="f40_mark2">내 저장소 · 내 네트워크 · 내 휴지통 · 필터 · 보기</div>
   </div>
 
   <!-- 30/11/2026: a 2.2.12, o «Renomear em lote» (PREMIUM, a família «Organizar»; o João: «uma lista intensiva daquilo que ele
@@ -2373,9 +2375,21 @@
       <li data-i18n-html="f41_li9">이름의 일부를 <strong>옮기거나 복사</strong>: 처음 또는 마지막 문자를 처음, 끝 또는 원하는 위치로(“2026-11-30 해변” → “해변 - 2026-11-30”).</li>
       <li data-i18n-html="f41_li10"><strong>이름의 일부만:</strong> 규칙은 고른 문자에만 적용되고, 나머지는 그대로 남습니다.</li>
       <li data-i18n-html="f41_li11"><strong>확장자:</strong> 소문자로, 대문자로, 또는 다른 확장자로 바꾸기.</li>
+      <li data-i18n-html="f41_li12"><strong>파일 안에 있는 정보:</strong> {아티스트} - {제목}, {카메라} 또는 {길이} {치수}처럼 필드가 들어간 템플릿을 <em>필드 삽입</em>으로 만들어, 이름 대신 또는 이름 앞이나 뒤에 넣습니다. 음악, 사진(RAW와 HEIC 포함), 동영상에 쓸 수 있습니다. 필드가 빠진 파일은 그대로 두고, 그 이유를 보여 줍니다.</li>
     </ul>
     <p class="feat-p2" data-i18n-html="f41_p3">바꾸기 전에 몇 개의 파일이 바뀌는지 알려 주고 “바꾸기 전 → 바꾼 후”로 보여 줍니다. 중복되거나 쓸 수 없는 이름은 표시되며, 어떤 파일도 다른 파일을 덮어쓰지 않습니다. 다른 프로그램에서 열린 파일이 있어도 나머지는 멈추지 않습니다. 끝난 뒤에는 <strong>“마지막 일괄 작업 되돌리기”</strong>로 모두 되돌릴 수 있습니다. 열린 금고 안에서도 똑같이 작동하며, 금고 밖에 흔적을 남기지 않습니다.</p>
-    <div class="feat-mark" data-i18n="f41_mark">규칙 11개 · 바꾸기 전에 확인 · 되돌리기 · 금고</div>
+    <p class="feat-p2" data-i18n-html="f41_p4">파일마다 제외할 수 있는 상자가 있습니다. 제외한 파일은 지금 이름 그대로 목록에 남고, 나머지만 바뀝니다. 규칙에서는 공백이 ␣로 보이므로, 연속된 공백 두 개도 눈으로 확인하며 바꿀 수 있습니다.</p>
+    <div class="feat-mark" data-i18n="f41_mark2">규칙 12개 · 바꾸기 전에 확인 · 제외하기 · 되돌리기 · 금고</div>
+  </div>
+
+  <!-- 04/12/2026: a 2.2.14, o «Organizar fotografias e vídeos» (PREMIUM; o destaque da versão, o João a 03/12: «dar destaque à
+       organização das fotografias»). Os factos são os do cartão e das notas (Docs/site-2-2-14.md, o marketing). -->
+  <div class="feat w12" id="feat42">
+    <div class="num"><span data-i18n="f42_num">42 — 사진 및 동영상 정리</span><a class="badge-pro" href="#premium" data-i18n="badge_pro">PREMIUM</a></div>
+    <h3 data-i18n="f42_h">사진과 동영상을 찍은 날짜별로 정리.</h3>
+    <p data-i18n-html="f42_p">사진과 동영상이 있는 폴더를 열면 도구 모음의 <strong>“정리”</strong> 단추가 켜집니다. <strong>“사진 및 동영상 정리…”</strong>는 찍은 날짜에 따라 — <em>연도\월</em>, <em>연도\월\일</em>, <em>연도</em> 또는 하루에 폴더 하나 — 폴더로 정리합니다. 원하면 월 이름을 붙이고, 카메라 폴더를 만들고, 사진과 동영상을 나눌 수도 있습니다.</p>
+    <p class="feat-p2" data-i18n-html="f42_p2">무엇이든 옮기기 전에 각 파일이 어디로 가는지 목록에 표시됩니다. 같은 폴더나 다른 폴더, 다른 디스크나 열린 금고 안으로도 <strong>이동하거나 복사</strong>합니다. 아무것도 덮어쓰지 않으며, <strong>“마지막 정리 되돌리기”</strong>로 마지막 일괄 작업을 되돌립니다. Live Photo는 함께 묶이고, .xmp는 해당 RAW와 함께 가며, Google Takeout 날짜는 각 사진 옆의 .json에서 읽습니다. 창은 고른 설정을 기억합니다.</p>
+    <div class="feat-mark" data-i18n="f42_mark">날짜별 · 카메라 폴더 · 사진과 동영상 분리 · 이동 또는 복사 · 되돌리기 · 금고 · RAW · HEIC · Google Takeout</div>
   </div>
 
 </section>
@@ -2869,7 +2883,7 @@
     <div class="prem-card is-prem">
       <h4 data-i18n="pr_prem_h">Premium</h4>
       <span class="prem-tag" data-i18n="pr_prem_tag2">앱에서</span>
-      <div class="prem-groups" data-i18n-html="pr_prem_groups3"><h5>금고</h5><ul><li><strong>암호화 금고 만들기</strong> — 이름과 내용을 암호화, 금고마다 “Recycle Bin”(최대 30일). 금고를 여는 것은 무료</li></ul><h5>압축 파일</h5><ul><li>암호를 건 ZIP 및 RAR 압축 파일 만들기 — RAR 형식은 파일 이름까지 잠급니다. 암호 없는 압축은 무료</li></ul><h5>듣고 쓰기</h5><ul><li><strong>자막</strong> — 만들기(동영상 하나 또는 시리즈 전체), 번역, 재생 중 실시간 보기</li><li><strong>녹음 받아쓰기</strong> — 텍스트, Word, PDF 또는 자막으로 — 와 음성 입력을 Word나 PDF로 또는 번역해서</li></ul><h5>원격 접속</h5><ul><li>여러 연결과 모든 작업, 그리고 WebDAV, Dropbox, OneDrive 연결(무료: SFTP, FTP, FTPS 연결 하나, 보기만)</li></ul><h5>녹화와 스캔</h5><ul><li><strong>화면 녹화</strong> — 워터마크 없음, 15초 제한 없음, 소리 포함(마이크 + 시스템), 카드와 텍스트 띠, 음악까지</li><li>동영상 위 내레이션(보이스오버)과 워터마크 없는 카메라 녹화</li><li><strong>여러 쪽 스캔</strong> — 급지 장치(ADF), 워터마크 없음</li></ul><h5>오디오</h5><ul><li>볼륨, 정규화, 음높이를 바꾸지 않는 속도 조절, 페이드 인과 페이드 아웃, 무음 제거와 쉼 줄이기</li></ul><h5>동영상</h5><ul><li>색과 흑백, 속도, 페이드, 소리 조정, 자르기, 뒤집기, 워터마크 넣기</li><li>변환 또는 축소, GIF 만들기, 거꾸로 재생, 소리 추가 또는 스테레오로 변환</li></ul><h5>이미지</h5><ul><li>개인 정보 가리기(얼굴, 이메일, 전화번호, IBAN, 납세자 번호, 카드 번호), 텍스트 복사, 이미지 합치기나 나누기, 배경을 투명하게, 이미지 보정(필터, 색)</li></ul><h5>PDF(합치기와 나누기는 무료)</h5><ul><li><strong>페이지 정리</strong> — 고르기, 순서 바꾸기, 회전, 빼기 — 와 이미지로 바꾸기, 암호 걸기와 해제</li><li>스캔한 PDF의 텍스트 인식, 이미지와 Word 파일을 PDF로 변환</li><li><strong>PDF 전체 번역</strong> — 아무것도 컴퓨터 밖으로 나가지 않음</li></ul><h5>책</h5><ul><li><strong>책 읽기 전부</strong> — EPUB, MOBI, AZW, AZW3, PRC, FB2, 만화(CBZ, CBR), 종이와 밤의 종이 보기 포함</li><li>EPUB·PDF·FB2 간 변환, MOBI·AZW·AZW3·PRC를 EPUB로, 만화를 PDF·EPUB·CBZ로</li><li><strong>책 한 권 전체 번역</strong> — 아무것도 컴퓨터 밖으로 나가지 않음</li><li><strong>오디오북 만들기</strong> — 영어 전자책이나 PDF로 장별 MP3, M4B, 음성이 들어 있는 EPUB를 — 아무것도 컴퓨터 밖으로 나가지 않음</li></ul></div>
+      <div class="prem-groups" data-i18n-html="pr_prem_groups4"><h5>금고</h5><ul><li><strong>암호화 금고 만들기</strong> — 이름과 내용을 암호화, 금고마다 “Recycle Bin”(최대 30일). 금고를 여는 것은 무료</li></ul><h5>정리</h5><ul><li>날짜별 <strong>사진 및 동영상 정리</strong>와 <strong>일괄 이름 바꾸기</strong></li></ul><h5>압축 파일</h5><ul><li>암호를 건 ZIP 및 RAR 압축 파일 만들기 — RAR 형식은 파일 이름까지 잠급니다. 암호 없는 압축은 무료</li></ul><h5>듣고 쓰기</h5><ul><li><strong>자막</strong> — 만들기(동영상 하나 또는 시리즈 전체), 번역, 재생 중 실시간 보기</li><li><strong>녹음 받아쓰기</strong> — 텍스트, Word, PDF 또는 자막으로 — 와 음성 입력을 Word나 PDF로 또는 번역해서</li></ul><h5>원격 접속</h5><ul><li>여러 연결과 모든 작업, 그리고 WebDAV, Dropbox, OneDrive 연결(무료: SFTP, FTP, FTPS 연결 하나, 보기만)</li></ul><h5>녹화와 스캔</h5><ul><li><strong>화면 녹화</strong> — 워터마크 없음, 15초 제한 없음, 소리 포함(마이크 + 시스템), 카드와 텍스트 띠, 음악까지</li><li>동영상 위 내레이션(보이스오버)과 워터마크 없는 카메라 녹화</li><li><strong>여러 쪽 스캔</strong> — 급지 장치(ADF), 워터마크 없음</li></ul><h5>오디오</h5><ul><li>볼륨, 정규화, 음높이를 바꾸지 않는 속도 조절, 페이드 인과 페이드 아웃, 무음 제거와 쉼 줄이기</li></ul><h5>동영상</h5><ul><li>색과 흑백, 속도, 페이드, 소리 조정, 자르기, 뒤집기, 워터마크 넣기</li><li>변환 또는 축소, GIF 만들기, 거꾸로 재생, 소리 추가 또는 스테레오로 변환</li></ul><h5>이미지</h5><ul><li>개인 정보 가리기(얼굴, 이메일, 전화번호, IBAN, 납세자 번호, 카드 번호), 텍스트 복사, 이미지 합치기나 나누기, 배경을 투명하게, 이미지 보정(필터, 색)</li></ul><h5>PDF(합치기와 나누기는 무료)</h5><ul><li><strong>페이지 정리</strong> — 고르기, 순서 바꾸기, 회전, 빼기 — 와 이미지로 바꾸기, 암호 걸기와 해제</li><li>스캔한 PDF의 텍스트 인식, 이미지와 Word 파일을 PDF로 변환</li><li><strong>PDF 전체 번역</strong> — 아무것도 컴퓨터 밖으로 나가지 않음</li></ul><h5>책</h5><ul><li><strong>책 읽기 전부</strong> — EPUB, MOBI, AZW, AZW3, PRC, FB2, 만화(CBZ, CBR), 종이와 밤의 종이 보기 포함</li><li>EPUB·PDF·FB2 간 변환, MOBI·AZW·AZW3·PRC를 EPUB로, 만화를 PDF·EPUB·CBZ로</li><li><strong>책 한 권 전체 번역</strong> — 아무것도 컴퓨터 밖으로 나가지 않음</li><li><strong>오디오북 만들기</strong> — 영어 전자책이나 PDF로 장별 MP3, M4B, 음성이 들어 있는 EPUB를 — 아무것도 컴퓨터 밖으로 나가지 않음</li></ul></div>
       <p class="prem-note" data-i18n-html="pr_vitrine">오디오, 비디오, 이미지, PDF에서는 PREMIUM 창을 누구나 열 수 있습니다: PREMIUM을 갖기 전에 무엇을 하는지 볼 수 있습니다.</p>
 
       <!-- Como se obtém vive DENTRO do cartão do Premium: tudo o que é pago fica

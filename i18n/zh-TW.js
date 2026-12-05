@@ -578,5 +578,18 @@ window.I18N["zh-TW"] = {
   "f40_mark2": "我的儲存空間 · 我的網路 · 我的資源回收筒 · 篩選 · 檢視",
   "f03_p2": "也會搜尋遠端資料夾（OneDrive、Dropbox、SFTP、FTP 和 WebDAV）和壓縮檔內部（ZIP、RAR、7z…），邊找邊顯示結果，一層一層往下搜尋；還有一個小按鈕，可以只在開啟的資料夾中搜尋，瞬間完成。",
   "f03_mark2": "萬用字元 · 內部正規表示式 · 遠端資料夾 · 壓縮檔 · 僅此資料夾",
-  "pr_prem_groups4": "<h5>保險庫</h5><ul><li><strong>建立加密保險庫</strong> — 檔名和內容都加密，每個保險庫都有「Recycle Bin」（最多保留 30 天）。開啟保險庫免費</li></ul><h5>整理</h5><ul><li>依日期<strong>整理相片和影片</strong>，以及<strong>批次重新命名</strong></li></ul><h5>壓縮檔</h5><ul><li>建立帶密碼的 ZIP 和 RAR 壓縮檔 — RAR 還會鎖住檔名。不加密碼壓縮是免費的</li></ul><h5>聽寫</h5><ul><li><strong>字幕</strong> — 產生（一部影片或整部影集）、翻譯，以及在影片播放時即時顯示</li><li><strong>轉寫錄音</strong> — 輸出為文字、Word、PDF 或字幕 — 以及聽寫輸出為 Word、PDF 或譯成其他語言</li></ul><h5>遠端存取</h5><ul><li>多個連線和所有操作，以及連線到 WebDAV、Dropbox 和 OneDrive（免費版：一個 SFTP、FTP 或 FTPS 連線，僅能檢視）</li></ul><h5>錄製與掃描</h5><ul><li>螢幕錄製沒有浮水印、沒有 15 秒上限，而且有聲音（麥克風＋系統），並可加開場卡、結尾卡、文字橫幅和音樂</li><li>為影片錄旁白（voice over），以及攝影機錄影沒有浮水印</li><li>多頁掃描，支援自動送稿器（ADF），而且沒有浮水印</li></ul><h5>音訊</h5><ul><li>音量、標準化、變速不變調、淡入淡出、移除靜音和縮短停頓</li></ul><h5>影片</h5><ul><li>調整顏色、黑白、速度、淡入淡出和聲音；裁剪、鏡像和加上浮水印</li><li>轉換或縮小、製作 GIF、倒放、加入聲音或轉換為立體聲</li></ul><h5>圖片</h5><ul><li>遮蓋隱私內容（人臉、電子郵件、電話號碼、IBAN、稅號和卡號）、複製文字、拼接或拆分圖片、讓背景變透明，以及增強圖片（濾鏡、色彩）</li></ul><h5>PDF（合併和分割免費）</h5><ul><li><strong>整理頁面</strong> — 選取、調整順序、旋轉和移除 — 並轉成圖片；加密碼或移除密碼</li><li>辨識掃描 PDF 的文字，以及把圖片和 Word 檔案轉換為 PDF</li><li>翻譯整份 PDF，什麼都不會離開電腦</li></ul><h5>書籍</h5><ul><li><strong>完整的電子書閱讀器</strong> — EPUB、MOBI、AZW、AZW3、PRC、FB2 和漫畫（CBZ、CBR），含紙張和夜間紙張檢視</li><li>在 EPUB、PDF 和 FB2 之間轉換，把 MOBI、AZW、AZW3 和 PRC 轉成 EPUB，以及把漫畫轉成 PDF、EPUB 或 CBZ</li><li>翻譯整本書，什麼都不會離開電腦</li><li>把英文電子書或 PDF 做成有聲書——每章一個 MP3、一個 M4B，或內含語音的 EPUB——什麼都不會離開電腦</li></ul>"
+  "pr_prem_groups4": "<h5>保險庫</h5><ul><li><strong>建立加密保險庫</strong> — 檔名和內容都加密，每個保險庫都有「Recycle Bin」（最多保留 30 天）。開啟保險庫免費</li></ul><h5>整理</h5><ul><li>依日期<strong>整理相片和影片</strong>，以及<strong>批次重新命名</strong></li></ul><h5>壓縮檔</h5><ul><li>建立帶密碼的 ZIP 和 RAR 壓縮檔 — RAR 還會鎖住檔名。不加密碼壓縮是免費的</li></ul><h5>聽寫</h5><ul><li><strong>字幕</strong> — 產生（一部影片或整部影集）、翻譯，以及在影片播放時即時顯示</li><li><strong>轉寫錄音</strong> — 輸出為文字、Word、PDF 或字幕 — 以及聽寫輸出為 Word、PDF 或譯成其他語言</li></ul><h5>遠端存取</h5><ul><li>多個連線和所有操作，以及連線到 WebDAV、Dropbox 和 OneDrive（免費版：一個 SFTP、FTP 或 FTPS 連線，僅能檢視）</li></ul><h5>錄製與掃描</h5><ul><li>螢幕錄製沒有浮水印、沒有 15 秒上限，而且有聲音（麥克風＋系統），並可加開場卡、結尾卡、文字橫幅和音樂</li><li>為影片錄旁白（voice over），以及攝影機錄影沒有浮水印</li><li>多頁掃描，支援自動送稿器（ADF），而且沒有浮水印</li></ul><h5>音訊</h5><ul><li>音量、標準化、變速不變調、淡入淡出、移除靜音和縮短停頓</li></ul><h5>影片</h5><ul><li>調整顏色、黑白、速度、淡入淡出和聲音；裁剪、鏡像和加上浮水印</li><li>轉換或縮小、製作 GIF、倒放、加入聲音或轉換為立體聲</li></ul><h5>圖片</h5><ul><li>遮蓋隱私內容（人臉、電子郵件、電話號碼、IBAN、稅號和卡號）、複製文字、拼接或拆分圖片、讓背景變透明，以及增強圖片（濾鏡、色彩）</li></ul><h5>PDF（合併和分割免費）</h5><ul><li><strong>整理頁面</strong> — 選取、調整順序、旋轉和移除 — 並轉成圖片；加密碼或移除密碼</li><li>辨識掃描 PDF 的文字，以及把圖片和 Word 檔案轉換為 PDF</li><li>翻譯整份 PDF，什麼都不會離開電腦</li></ul><h5>書籍</h5><ul><li><strong>完整的電子書閱讀器</strong> — EPUB、MOBI、AZW、AZW3、PRC、FB2 和漫畫（CBZ、CBR），含紙張和夜間紙張檢視</li><li>在 EPUB、PDF 和 FB2 之間轉換，把 MOBI、AZW、AZW3 和 PRC 轉成 EPUB，以及把漫畫轉成 PDF、EPUB 或 CBZ</li><li>翻譯整本書，什麼都不會離開電腦</li><li>把英文電子書或 PDF 做成有聲書——每章一個 MP3、一個 M4B，或內含語音的 EPUB——什麼都不會離開電腦</li></ul>",
+  // 05/12/2026: os contactos (o menu, a secção § 08 com o Support e o Sales, o crash.log, o botão de copiar)
+  "nav_contact": "聯絡我們",
+  "ct_num": "§ 08 · 聯絡我們",
+  "ct_h": "<em>聯絡我們</em>",
+  "ct_intro": "遇到問題，或有疑問？請先寫信給我們：每封郵件我們都會回覆。",
+  "ct_sup_h": "技術支援",
+  "ct_sup_p": "有功能不正常，或對 ExplorerFocus 有疑問？請告訴我們版本（在程式底部）以及發生了什麼事。",
+  "ct_sup_file": "<strong>對我們最有幫助的檔案：crash.log。</strong>將 <code>%LOCALAPPDATA%\\ExplorerFocus</code> 貼到檔案總管的網址列，再把 <code>crash.log</code> 附加到郵件中。",
+  "ct_sup_hang": "ExplorerFocus 沒有關閉，而是停止回應了？程式底部列的「發生了什麼事？」會顯示這個情況：把它的報告貼到郵件中即可。",
+  "ct_copy": "複製",
+  "ct_copied": "已複製",
+  "ct_sales_h": "銷售",
+  "ct_sales_p": "價格、企業授權、報價與發票。"
 };

@@ -574,5 +574,18 @@ window.I18N.zh = {
   "f40_mark2": "我的存储 · 我的网络 · 我的回收站 · 筛选 · 视图",
   "f03_p2": "也会搜索远程文件夹（OneDrive、Dropbox、SFTP、FTP 和 WebDAV）和压缩文件内部（ZIP、RAR、7z…），边找边显示结果，一层一层往下搜；还有一个小按钮，可以只在打开的文件夹中搜索，瞬间完成。",
   "f03_mark2": "通配符 · 内部正则 · 远程文件夹 · 压缩文件 · 仅此文件夹",
-  "pr_prem_groups4": "<h5>保险库</h5><ul><li><strong>新建加密保险库</strong> — 文件名和内容都加密，每个保险库都有“Recycle Bin”（最多保留 30 天）。打开保险库免费</li></ul><h5>整理</h5><ul><li>按日期<strong>整理照片和视频</strong>，以及<strong>批量重命名</strong></li></ul><h5>压缩文件</h5><ul><li>创建带密码的 ZIP 和 RAR 压缩文件 — RAR 还会锁住文件名。不加密码压缩是免费的</li></ul><h5>听写</h5><ul><li><strong>字幕</strong> — 生成（一个视频或整部剧集）、翻译，以及在视频播放时实时显示</li><li><strong>转写录音</strong> — 输出为文本、Word、PDF 或字幕 — 以及听写输出为 Word、PDF 或译成其他语言</li></ul><h5>远程访问</h5><ul><li>多个连接和所有操作，以及连接 WebDAV、Dropbox 和 OneDrive（免费版：一个 SFTP、FTP 或 FTPS 连接，仅可查看）</li></ul><h5>录制与扫描</h5><ul><li>录屏无水印、无 15 秒限制，带声音（麦克风 + 系统），并可加开场卡、结尾卡、文字横幅和音乐</li><li>为视频配旁白（配音），以及摄像头录制无水印</li><li>多页扫描，支持送稿器（ADF），且无水印</li></ul><h5>音频</h5><ul><li>音量、标准化、变速不变调、淡入淡出、去除静音和缩短停顿</li></ul><h5>视频</h5><ul><li>调整颜色、黑白、速度、淡入淡出和声音；裁剪、镜像和加水印</li><li>转换或缩小、制作 GIF、倒放、添加声音或转换为立体声</li></ul><h5>图片</h5><ul><li>遮盖隐私内容（人脸、电子邮件、电话号码、IBAN、税号和卡号）、复制文字、拼接或拆分图片、让背景变透明，以及增强图片（滤镜、色彩）</li></ul><h5>PDF（合并和拆分免费）</h5><ul><li><strong>整理页面</strong> — 选择、调整顺序、旋转和移除 — 并转成图片；加密码或移除密码</li><li>识别扫描 PDF 的文字，以及把图片和 Word 文件转换为 PDF</li><li>翻译整份 PDF，什么都不会离开电脑</li></ul><h5>图书</h5><ul><li><strong>完整阅读器</strong> — EPUB、MOBI、AZW、AZW3、PRC、FB2 和漫画（CBZ、CBR），含纸张和夜间纸张视图</li><li>在 EPUB、PDF 和 FB2 之间转换，把 MOBI、AZW、AZW3 和 PRC 转成 EPUB，以及把漫画转成 PDF、EPUB 或 CBZ</li><li>翻译整本书，什么都不会离开电脑</li><li>把英文电子书或 PDF 做成有声书——每章一个 MP3、一个 M4B，或内含语音的 EPUB——什么都不会离开电脑</li></ul>"
+  "pr_prem_groups4": "<h5>保险库</h5><ul><li><strong>新建加密保险库</strong> — 文件名和内容都加密，每个保险库都有“Recycle Bin”（最多保留 30 天）。打开保险库免费</li></ul><h5>整理</h5><ul><li>按日期<strong>整理照片和视频</strong>，以及<strong>批量重命名</strong></li></ul><h5>压缩文件</h5><ul><li>创建带密码的 ZIP 和 RAR 压缩文件 — RAR 还会锁住文件名。不加密码压缩是免费的</li></ul><h5>听写</h5><ul><li><strong>字幕</strong> — 生成（一个视频或整部剧集）、翻译，以及在视频播放时实时显示</li><li><strong>转写录音</strong> — 输出为文本、Word、PDF 或字幕 — 以及听写输出为 Word、PDF 或译成其他语言</li></ul><h5>远程访问</h5><ul><li>多个连接和所有操作，以及连接 WebDAV、Dropbox 和 OneDrive（免费版：一个 SFTP、FTP 或 FTPS 连接，仅可查看）</li></ul><h5>录制与扫描</h5><ul><li>录屏无水印、无 15 秒限制，带声音（麦克风 + 系统），并可加开场卡、结尾卡、文字横幅和音乐</li><li>为视频配旁白（配音），以及摄像头录制无水印</li><li>多页扫描，支持送稿器（ADF），且无水印</li></ul><h5>音频</h5><ul><li>音量、标准化、变速不变调、淡入淡出、去除静音和缩短停顿</li></ul><h5>视频</h5><ul><li>调整颜色、黑白、速度、淡入淡出和声音；裁剪、镜像和加水印</li><li>转换或缩小、制作 GIF、倒放、添加声音或转换为立体声</li></ul><h5>图片</h5><ul><li>遮盖隐私内容（人脸、电子邮件、电话号码、IBAN、税号和卡号）、复制文字、拼接或拆分图片、让背景变透明，以及增强图片（滤镜、色彩）</li></ul><h5>PDF（合并和拆分免费）</h5><ul><li><strong>整理页面</strong> — 选择、调整顺序、旋转和移除 — 并转成图片；加密码或移除密码</li><li>识别扫描 PDF 的文字，以及把图片和 Word 文件转换为 PDF</li><li>翻译整份 PDF，什么都不会离开电脑</li></ul><h5>图书</h5><ul><li><strong>完整阅读器</strong> — EPUB、MOBI、AZW、AZW3、PRC、FB2 和漫画（CBZ、CBR），含纸张和夜间纸张视图</li><li>在 EPUB、PDF 和 FB2 之间转换，把 MOBI、AZW、AZW3 和 PRC 转成 EPUB，以及把漫画转成 PDF、EPUB 或 CBZ</li><li>翻译整本书，什么都不会离开电脑</li><li>把英文电子书或 PDF 做成有声书——每章一个 MP3、一个 M4B，或内含语音的 EPUB——什么都不会离开电脑</li></ul>",
+  // 05/12/2026: os contactos (o menu, a secção § 08 com o Support e o Sales, o crash.log, o botão de copiar)
+  "nav_contact": "联系我们",
+  "ct_num": "§ 08 · 联系我们",
+  "ct_h": "<em>联系我们</em>",
+  "ct_intro": "遇到问题，或有疑问？请先给我们发邮件：每封邮件我们都会回复。",
+  "ct_sup_h": "技术支持",
+  "ct_sup_p": "有功能不正常，或对 ExplorerFocus 有疑问？请告诉我们版本号（在应用底部）以及发生了什么。",
+  "ct_sup_file": "<strong>对我们最有帮助的文件：crash.log。</strong>把 <code>%LOCALAPPDATA%\\ExplorerFocus</code> 粘贴到文件资源管理器的地址栏，然后把 <code>crash.log</code> 作为附件添加到邮件中。",
+  "ct_sup_hang": "ExplorerFocus 没有关闭，而是停止响应了？应用底部栏的“发生了什么？”会显示这一情况：把它的报告粘贴到邮件中即可。",
+  "ct_copy": "复制",
+  "ct_copied": "已复制",
+  "ct_sales_h": "销售",
+  "ct_sales_p": "价格、企业许可证、报价和发票。"
 };

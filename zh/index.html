@@ -1169,14 +1169,20 @@
     .vault-head { flex-direction: column; align-items: flex-start; gap: 32px; }
     .vault-lock { width: 150px; align-self: center; }
     .footer-inner { grid-template-columns: 1fr; gap: 40px; }
-    .topbar-inner { padding: 12px 150px 12px 20px; }
+    .topbar-inner { padding: 12px 185px 12px 20px; }   /* 05/12/2026: era 150; o seletor «English (GB)» tapava o último link */
     .nav { gap: 14px; }
     .nav-version { display: none; }
     /* Com o «Preços», o menu deixou de caber entre os 620 e os 900 px: saem os dois que menos se procuram. */
-    .nav a[href="#stack"], .nav a[href="#shortcuts"] { display: none; }
+    /* 05/12/2026: com o «Contact», sai também o «Vault» (a 898 px o «Contact» tocava nas línguas). */
+    .nav a[href="#stack"], .nav a[href="#shortcuts"], .nav a[href="#vault"] { display: none; }
     .lang-switch { top: 10px; right: 12px; padding: 3px; }
     .lang-flag { width: 26px; height: 18px; }
     .lang-flag + .lang-flag { margin-left: 3px; }
+  }
+
+  /* 05/12/2026: entre os 621 e os 760 px os cinco links não cabiam entre o logótipo e as línguas: sai o «Features». */
+  @media (max-width: 760px) {
+    .nav a[href="#features"] { display: none; }
   }
 
   @media (max-width: 620px) {
@@ -1330,6 +1336,35 @@
   }
   .prem-idea strong { color: var(--accent); font-weight: 600; }
   .prem-idea a { border-bottom: 1px dashed var(--accent-dim); }
+
+  /* CONTACT (05/12/2026): os dois cartões como os do Free/Premium; o caminho do crash.log com o botão de copiar. */
+  .contact { max-width: 1280px; margin: 0 auto; padding: 20px 32px 90px; scroll-margin-top: 88px; }
+  .contact h2 { font-family: var(--font-display); font-weight: 500; font-size: 48px; line-height: 1;
+    letter-spacing: -0.02em; margin: 0 0 14px; }
+  .contact h2 em { color: var(--accent); font-style: italic; }
+  .contact > p.contact-blurb { color: var(--fg-1); margin: 0 0 34px; max-width: 620px; line-height: 1.7; }
+  .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--border-1);
+    border: 1px solid var(--border-1); }
+  .contact-card { background: var(--bg-0); padding: 30px 28px; scroll-margin-top: 88px; }
+  .contact-card h4 { font-family: var(--font-display); font-weight: 500; font-size: 24px; margin: 0 0 10px; color: var(--fg-0); }
+  .contact-card p { margin: 0 0 10px; font-size: 14.5px; line-height: 1.65; color: var(--fg-1); }
+  .contact-mail { font-family: var(--font-mono); font-size: 14px; }
+  .contact-mail a { color: var(--accent); border-bottom: 1px dashed var(--accent-dim); }
+  .contact-file { margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--border-1); }
+  .contact-file p { font-size: 13.5px; color: var(--fg-2); }
+  .contact-file p strong { color: var(--fg-1); font-weight: 600; }
+  .contact-file code { font-family: var(--font-mono); font-size: 12.5px; color: var(--fg-1); }
+  .contact-path { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin: 2px 0 14px; padding: 10px 12px;
+    background: var(--bg-2); border: 1px solid var(--border-1); border-radius: 8px; }
+  .contact-path code { flex: 1 1 auto; word-break: break-all; }
+  .contact-copy { font-family: var(--font-mono); font-size: 12px; color: var(--accent); background: transparent;
+    border: 1px solid var(--accent-dim); border-radius: 6px; padding: 4px 10px; cursor: pointer; }
+  .contact-copy:hover { background: rgba(224,164,88,.1); }
+  @media (max-width: 900px) {
+    .contact { padding: 10px 24px 70px; }
+    .contact-grid { grid-template-columns: 1fr; }
+    .contact h2 { font-size: 38px; }
+  }
 
   @media (max-width: 900px) {
     .premium { padding: 10px 24px 70px; }
@@ -1528,6 +1563,7 @@
       <a href="#premium" data-i18n="nav_premium">高级版</a>
       <a href="#prices" data-i18n="nav_prices">价格</a>
       <a href="#download" data-i18n="nav_download">下载</a>
+      <a href="#contact" data-i18n="nav_contact">联系我们</a>
       <span class="nav-version">v2.2.14</span>
     </nav>
   </div>
@@ -2915,11 +2951,38 @@
       <h4 data-i18n="pr_emp_h">🏢 带有贵公司品牌的 ExplorerFocus</h4>
       <p data-i18n="pr_emp_p">对于拥有 50 台或更多电脑的公司，ExplorerFocus 可以成为公司自己的文件资源管理器：公司的标志将取代“ExplorerFocus 2”。 程序的其余部分保持不变：同样的功能，同样的更新。许可按电脑数量计算，且不是在线购买。</p>
       <p data-i18n="pr_emp_fecho">请为贵公司向我们索取报价，并注明您希望在多少台电脑上使用 ExplorerFocus，我们会通过电子邮件发送专属报价。</p>
-      <p class="prem-emp-mail"><a href="mailto:explorerfocus@intrepidparallel.com?subject=ExplorerFocus%3A%20your%20brand%20on%20it%20(site)">explorerfocus@intrepidparallel.com</a></p>
+      <p class="prem-emp-mail"><a href="mailto:sales@intrepidparallel.com?subject=ExplorerFocus%3A%20your%20brand%20on%20it%20(site)">sales@intrepidparallel.com</a></p>
     </div>
   </div>
 
   <p class="prem-idea" data-i18n-html="pr_idea3"><strong>有好想法吗？</strong>请写信至 <a href="mailto:explorerfocus@intrepidparallel.com">explorerfocus@intrepidparallel.com</a>。</p>
+</section>
+
+<!-- 05/12/2026, o João: os contactos à vista, para quem tiver um problema escrever antes de se queixar nas redes («a outra pessoa
+     teve dificuldade em encontrar os nossos contactos»). Support e Sales; o ficheiro que nos ajuda é o crash.log; um bloqueio não
+     o escreve, e por isso o «What happened?». A app ganha a mesma caixa (MKT_EF-000902). -->
+<section class="contact" id="contact">
+  <div class="section-num" data-i18n="ct_num">§ 08 · 联系我们</div>
+  <h2 data-i18n-html="ct_h"><em>联系我们</em></h2>
+  <p class="contact-blurb" data-i18n="ct_intro">遇到问题，或有疑问？请先给我们发邮件：每封邮件我们都会回复。</p>
+  <div class="contact-grid">
+    <div class="contact-card" id="support">
+      <h4 data-i18n="ct_sup_h">技术支持</h4>
+      <p data-i18n="ct_sup_p">有功能不正常，或对 ExplorerFocus 有疑问？请告诉我们版本号（在应用底部）以及发生了什么。</p>
+      <p class="contact-mail"><a href="mailto:support@intrepidparallel.com?subject=ExplorerFocus%20%E2%80%94%20Support%20(site)">support@intrepidparallel.com</a></p>
+      <div class="contact-file">
+        <p data-i18n-html="ct_sup_file"><strong>对我们最有帮助的文件：crash.log。</strong>把 <code>%LOCALAPPDATA%\ExplorerFocus</code> 粘贴到文件资源管理器的地址栏，然后把 <code>crash.log</code> 作为附件添加到邮件中。</p>
+        <div class="contact-path"><code>%LOCALAPPDATA%\ExplorerFocus</code><button type="button" class="contact-copy" data-copy="%LOCALAPPDATA%\ExplorerFocus" data-i18n="ct_copy">复制</button></div>
+        <p data-i18n="ct_sup_hang">ExplorerFocus 没有关闭，而是停止响应了？应用底部栏的“发生了什么？”会显示这一情况：把它的报告粘贴到邮件中即可。</p>
+        <span hidden data-i18n="ct_copied">已复制</span>
+      </div>
+    </div>
+    <div class="contact-card" id="sales">
+      <h4 data-i18n="ct_sales_h">销售</h4>
+      <p data-i18n="ct_sales_p">价格、企业许可证、报价和发票。</p>
+      <p class="contact-mail"><a href="mailto:sales@intrepidparallel.com?subject=ExplorerFocus%20%E2%80%94%20Sales%20(site)">sales@intrepidparallel.com</a></p>
+    </div>
+  </div>
 </section>
 
 <!-- FOOTER -->
@@ -2965,6 +3028,7 @@
       <a href="#stack" data-i18n="nav_stack">技术栈</a>
       <a href="#premium" data-i18n="nav_premium">高级版</a>
       <a href="#prices" data-i18n="nav_prices">价格</a>
+      <a href="#contact" data-i18n="nav_contact">联系我们</a>
       <a href="../dropbox-flow.html" data-i18n="nav_guide">操作演示</a>
       <a href="https://www.reddit.com/r/ExplorerFocus/" target="_blank" rel="noopener">Reddit</a>
       <a href="https://www.youtube.com/@IntrepidParallel" target="_blank" rel="noopener">YouTube</a>
@@ -3437,6 +3501,36 @@
           if (!ok) { window.prompt(txt('sh_copy'), texto); return; }
           a.textContent = txt('sh_copied');
           setTimeout(function () { a.textContent = txt('sh_copy'); }, 2000);
+        });
+      });
+    });
+  })();
+</script>
+
+<script>
+  /* «Contact» (05/12/2026): o botão copia o caminho da pasta do crash.log. Se copiar falhar, mostra-o para copiar à mão:
+     nunca fica calado (como o «Envie a um amigo»). */
+  (function () {
+    var box = document.querySelector('.contact');
+    if (!box) return;
+    function txt(k) { var el = box.querySelector('[data-i18n="' + k + '"]'); return el ? el.textContent.trim() : ''; }
+    box.querySelectorAll('.contact-copy').forEach(function (b) {
+      var original = b.textContent;
+      b.addEventListener('click', function () {
+        var texto = b.getAttribute('data-copy');
+        function antigo() {
+          var ta = document.createElement('textarea'); ta.value = texto; ta.setAttribute('readonly', '');
+          ta.style.position = 'fixed'; ta.style.opacity = '0'; document.body.appendChild(ta); ta.select();
+          var ok = false; try { ok = document.execCommand('copy'); } catch (err) {}
+          document.body.removeChild(ta); return ok;
+        }
+        var copia = (navigator.clipboard && navigator.clipboard.writeText)
+          ? navigator.clipboard.writeText(texto).then(function () { return true; }, antigo)
+          : Promise.resolve(antigo());
+        copia.then(function (ok) {
+          if (!ok) { window.prompt(original, texto); return; }
+          b.textContent = txt('ct_copied') || original;
+          setTimeout(function () { b.textContent = original; }, 2000);
         });
       });
     });

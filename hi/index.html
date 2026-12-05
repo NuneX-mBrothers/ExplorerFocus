@@ -1170,6 +1170,7 @@
     .vault-lock { width: 150px; align-self: center; }
     .footer-inner { grid-template-columns: 1fr; gap: 40px; }
     .topbar-inner { padding: 12px 185px 12px 20px; }   /* 05/12/2026: era 150; o seletor «English (GB)» tapava o último link */
+    [dir="rtl"] .topbar-inner { padding: 12px 20px 12px 185px; }
     .nav { gap: 14px; }
     .nav-version { display: none; }
     /* Com o «Preços», o menu deixou de caber entre os 620 e os 900 px: saem os dois que menos se procuram. */
@@ -1188,6 +1189,7 @@
   @media (max-width: 620px) {
     .nav { display: none; }
     .topbar-inner { padding: 12px 130px 12px 16px; }
+    [dir="rtl"] .topbar-inner { padding: 12px 16px 12px 130px; }
     .lang-flag { width: 22px; height: 15px; }
   }
 
@@ -1357,9 +1359,13 @@
   .contact-path { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin: 2px 0 14px; padding: 10px 12px;
     background: var(--bg-2); border: 1px solid var(--border-1); border-radius: 8px; }
   .contact-path code { flex: 1 1 auto; word-break: break-all; }
+  /* no árabe (rtl), o «%» do início juntava-se ao texto e o caminho aparecia trocado: o código vai sempre da esquerda para a direita */
+  .contact-file code { direction: ltr; unicode-bidi: isolate; }
   .contact-copy { font-family: var(--font-mono); font-size: 12px; color: var(--accent); background: transparent;
     border: 1px solid var(--accent-dim); border-radius: 6px; padding: 4px 10px; cursor: pointer; }
   .contact-copy:hover { background: rgba(224,164,88,.1); }
+  .contact-file kbd { font-family: var(--font-mono); font-size: 11.5px; color: var(--fg-1); background: var(--bg-3);
+    border: 1px solid var(--border-2); border-radius: 4px; padding: 0 5px; }
   @media (max-width: 900px) {
     .contact { padding: 10px 24px 70px; }
     .contact-grid { grid-template-columns: 1fr; }
@@ -1435,6 +1441,8 @@
 
   [dir="rtl"] .lang-picker { right: auto; left: 22px; }
   [dir="rtl"] .lang-list { right: auto; left: 0; }
+  /* 05/12/2026: no árabe o seletor das línguas fica à esquerda, e o espaço reservado para ele também tem de ir para a esquerda. */
+  [dir="rtl"] .topbar-inner { padding: 14px 32px 14px 180px; }
   [dir="rtl"] .nav-version { padding-left: 0; padding-right: 28px;
     border-left: 0; border-right: 1px solid var(--border-2); }
   [dir="rtl"] .ef-card-x { right: auto; left: 14px; }
@@ -2968,10 +2976,10 @@
   <div class="contact-grid">
     <div class="contact-card" id="support">
       <h4 data-i18n="ct_sup_h">सहायता</h4>
-      <p data-i18n="ct_sup_p">कुछ काम नहीं कर रहा, या ExplorerFocus के बारे में कोई सवाल है? हमें संस्करण (ऐप में नीचे) और जो हुआ, वह बताएँ।</p>
+      <p data-i18n="ct_sup_p">कुछ काम नहीं कर रहा, या ExplorerFocus के बारे में कोई सवाल है? हमें संस्करण (जो विंडो के निचले दाएँ कोने में हमेशा दिखता है) और जो हुआ, वह बताएँ।</p>
       <p class="contact-mail"><a href="mailto:support@intrepidparallel.com?subject=ExplorerFocus%20%E2%80%94%20Support%20(site)">support@intrepidparallel.com</a></p>
       <div class="contact-file">
-        <p data-i18n-html="ct_sup_file"><strong>हमारे लिए सबसे मददगार फ़ाइल: crash.log।</strong> फ़ाइल एक्सप्लोरर के एड्रेस बार में <code>%LOCALAPPDATA%\ExplorerFocus</code> पेस्ट करें, और <code>crash.log</code> को अपने ईमेल के साथ अटैच करें।</p>
+        <p data-i18n-html="ct_sup_file"><strong>हमारे लिए सबसे मददगार फ़ाइल: crash.log।</strong> <kbd>Windows</kbd>+<kbd>R</kbd> दबाएँ, <code>%LOCALAPPDATA%\ExplorerFocus</code> पेस्ट करें और <kbd>Enter</kbd> दबाएँ: फ़ोल्डर खुल जाएगा, और <code>crash.log</code> वहीं होगी। उसे अपने ईमेल के साथ अटैच करें।</p>
         <div class="contact-path"><code>%LOCALAPPDATA%\ExplorerFocus</code><button type="button" class="contact-copy" data-copy="%LOCALAPPDATA%\ExplorerFocus" data-i18n="ct_copy">कॉपी करें</button></div>
         <p data-i18n="ct_sup_hang">ExplorerFocus बंद होने के बजाय अटक गया? ऐप के नीचे वाले बार में “क्या हुआ?” यह दिखाता है: उसकी रिपोर्ट ईमेल में पेस्ट करें।</p>
         <span hidden data-i18n="ct_copied">कॉपी हो गया</span>

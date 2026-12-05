@@ -587,5 +587,13 @@ window.I18N.ko = {
   "ct_copy": "복사",
   "ct_copied": "복사됨",
   "ct_sales_h": "영업",
-  "ct_sales_p": "가격, 기업용 라이선스, 견적, 인보이스."
+  "ct_sales_p": "가격, 기업용 라이선스, 견적, 인보이스.",
+  // 05/12/2026: a 2.3.0 (o 3D, a caixa 43; a pill do 3D; a lista do PREMIUM com o 3D sem marca de água)
+  "f43_num": "43 — 3D 보기",
+  "f43_h": "상상해 본 적 없는 컴퓨터의 모습: 폴더 목록이 아니라 정보로 이루어진 행성계입니다.",
+  "f43_p": "PREMIUM 옆의 <strong>3D</strong> 단추를 누르면 <em>내 PC</em>가 태양 자리에 놓이고, 그 주위를 드라이브, 바탕 화면, 프로필, 클라우드 폴더, 휴지통, 네트워크가 돕니다. 끌어서 회전하고 마우스 휠로 확대/축소하며, 클릭하면 행성이 열리고, 두 번 클릭하면 그 폴더에 착륙해 ExplorerFocus에서 열립니다.",
+  "f43_p2": "폴더를 클릭하면 그 주위에 파일이 부채꼴로 펼쳐집니다. 사진은 미리 보기 그림으로, 책은 표지로, 동영상은 각각 한 장면으로 나타나며, 동영상을 구체 안에서 재생할 수도 있습니다. <strong>우주에서 찾으면</strong> 맞지 않는 것은 서서히 사라집니다. 장면을 <strong>이미지로 저장</strong>하거나 소리와 함께 <strong>영상으로 녹화</strong>해 공유할 수 있습니다. 무료 버전에는 <em>MADE WITH ExplorerFocus</em> 띠가 들어가고, PREMIUM이면 들어가지 않습니다. 클라우드에만 있는 것은 절대 다운로드하지 않습니다.",
+  "f43_mark": "무료 · 행성계 · 안에 있는 것 · 검색 · 이미지 저장 · 영상 녹화",
+  "wn_3d": "🌍 3D",
+  "pr_prem_groups5": "<h5>금고</h5><ul><li><strong>암호화 금고 만들기</strong> — 이름과 내용을 암호화, 금고마다 “Recycle Bin”(최대 30일). 금고를 여는 것은 무료</li></ul><h5>정리</h5><ul><li>날짜별 <strong>사진 및 동영상 정리</strong>와 <strong>일괄 이름 바꾸기</strong></li></ul><h5>3D</h5><ul><li>워터마크 없는 <strong>3D 보기</strong> 이미지와 동영상</li></ul><h5>압축 파일</h5><ul><li>암호를 건 ZIP 및 RAR 압축 파일 만들기 — RAR 형식은 파일 이름까지 잠급니다. 암호 없는 압축은 무료</li></ul><h5>듣고 쓰기</h5><ul><li><strong>자막</strong> — 만들기(동영상 하나 또는 시리즈 전체), 번역, 재생 중 실시간 보기</li><li><strong>녹음 받아쓰기</strong> — 텍스트, Word, PDF 또는 자막으로 — 와 음성 입력을 Word나 PDF로 또는 번역해서</li></ul><h5>원격 접속</h5><ul><li>여러 연결과 모든 작업, 그리고 WebDAV, Dropbox, OneDrive 연결(무료: SFTP, FTP, FTPS 연결 하나, 보기만)</li></ul><h5>녹화와 스캔</h5><ul><li><strong>화면 녹화</strong> — 워터마크 없음, 15초 제한 없음, 소리 포함(마이크 + 시스템), 카드와 텍스트 띠, 음악까지</li><li>동영상 위 내레이션(보이스오버)과 워터마크 없는 카메라 녹화</li><li><strong>여러 쪽 스캔</strong> — 급지 장치(ADF), 워터마크 없음</li></ul><h5>오디오</h5><ul><li>볼륨, 정규화, 음높이를 바꾸지 않는 속도 조절, 페이드 인과 페이드 아웃, 무음 제거와 쉼 줄이기</li></ul><h5>동영상</h5><ul><li>색과 흑백, 속도, 페이드, 소리 조정, 자르기, 뒤집기, 워터마크 넣기</li><li>변환 또는 축소, GIF 만들기, 거꾸로 재생, 소리 추가 또는 스테레오로 변환</li></ul><h5>이미지</h5><ul><li>개인 정보 가리기(얼굴, 이메일, 전화번호, IBAN, 납세자 번호, 카드 번호), 텍스트 복사, 이미지 합치기나 나누기, 배경을 투명하게, 이미지 보정(필터, 색)</li></ul><h5>PDF(합치기와 나누기는 무료)</h5><ul><li><strong>페이지 정리</strong> — 고르기, 순서 바꾸기, 회전, 빼기 — 와 이미지로 바꾸기, 암호 걸기와 해제</li><li>스캔한 PDF의 텍스트 인식, 이미지와 Word 파일을 PDF로 변환</li><li><strong>PDF 전체 번역</strong> — 아무것도 컴퓨터 밖으로 나가지 않음</li></ul><h5>책</h5><ul><li><strong>책 읽기 전부</strong> — EPUB, MOBI, AZW, AZW3, PRC, FB2, 만화(CBZ, CBR), 종이와 밤의 종이 보기 포함</li><li>EPUB·PDF·FB2 간 변환, MOBI·AZW·AZW3·PRC를 EPUB로, 만화를 PDF·EPUB·CBZ로</li><li><strong>책 한 권 전체 번역</strong> — 아무것도 컴퓨터 밖으로 나가지 않음</li><li><strong>오디오북 만들기</strong> — 영어 전자책이나 PDF로 장별 MP3, M4B, 음성이 들어 있는 EPUB를 — 아무것도 컴퓨터 밖으로 나가지 않음</li></ul>"
 };

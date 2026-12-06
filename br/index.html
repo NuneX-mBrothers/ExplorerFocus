@@ -791,6 +791,10 @@
     font-family: var(--font-mono); font-size: 10px;
     color: var(--accent); letter-spacing: 0.12em; text-transform: uppercase;
   }
+  /* 06/12/2026: o vídeo do 3D na caixa 43 (servido pelo site; preload none) e a linha das ligações */
+  .feat-video { margin: 18px 0 8px; }
+  .feat-video video { display: block; width: 100%; max-width: 960px; height: auto; border-radius: 8px; border: 1px solid var(--border-1); background: #000; }
+  .feat-ver a { color: var(--accent); }
   /* O selo do topo e a palavra PREMIUM na nota são a MESMA etiqueta: preto sobre
      amarelo, mesmo tamanho, e ambas saltam para o §04. Assim ninguém confunde o
      que é grátis com o que é pago. */
@@ -2445,6 +2449,11 @@
     <h3 data-i18n="f43_h">Seu computador como você nunca imaginou: não uma lista de pastas, mas um sistema planetário de informação.</h3>
     <p data-i18n-html="f43_p">O botão <strong>3D</strong>, ao lado do PREMIUM, coloca <em>Este Computador</em> no lugar do sol, com as unidades, a área de trabalho, os perfis, as pastas da nuvem, a Lixeira e a rede em órbita ao redor. Arraste para girar, a rodinha do mouse aproxima, um clique abre um planeta e um clique duplo faz você pousar nessa pasta, no ExplorerFocus.</p>
     <p class="feat-p2" data-i18n-html="f43_p2">Um clique em uma pasta e os arquivos dela se abrem em leque ao redor: as fotos em miniatura, as capas dos livros, uma imagem de cada vídeo, e um vídeo pode tocar dentro da bola. <strong>Procure no universo</strong>, e o que não corresponde esmaece. <strong>Salve uma imagem</strong> ou <strong>grave um vídeo</strong> da cena, com o som, para compartilhar: na versão grátis, eles levam uma faixa <em>MADE WITH ExplorerFocus</em>, e com PREMIUM, não. O que está só na nuvem nunca é baixado.</p>
+    <figure class="feat-video">
+      <video controls muted loop playsinline preload="none" poster="../shots/3d/mundo-3d-poster.jpg" width="1280" height="930"
+             aria-label="A visualização 3D do ExplorerFocus 2.3, em 33 segundos" data-i18n-attr="aria-label:f43_video"><source src="../shots/3d/mundo-3d.mp4" type="video/mp4"></video>
+    </figure>
+    <p class="feat-p2 feat-ver"><span data-i18n="f43_ver">Veja funcionando:</span> <a href="https://www.reddit.com/r/ExplorerFocus/" target="_blank" rel="noopener">Reddit</a> · <a href="https://www.youtube.com/@IntrepidParallel" target="_blank" rel="noopener">YouTube</a> · <a href="https://www.instagram.com/intrepidparallel/" target="_blank" rel="noopener">Instagram</a></p>
     <div class="feat-mark" data-i18n="f43_mark">Grátis · Sistema planetário · O que há dentro · Pesquisa · Salvar a imagem · Gravar vídeo</div>
   </div>
 

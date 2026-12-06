@@ -791,6 +791,10 @@
     font-family: var(--font-mono); font-size: 10px;
     color: var(--accent); letter-spacing: 0.12em; text-transform: uppercase;
   }
+  /* 06/12/2026: o vídeo do 3D na caixa 43 (servido pelo site; preload none) e a linha das ligações */
+  .feat-video { margin: 18px 0 8px; }
+  .feat-video video { display: block; width: 100%; max-width: 960px; height: auto; border-radius: 8px; border: 1px solid var(--border-1); background: #000; }
+  .feat-ver a { color: var(--accent); }
   /* O selo do topo e a palavra PREMIUM na nota são a MESMA etiqueta: preto sobre
      amarelo, mesmo tamanho, e ambas saltam para o §04. Assim ninguém confunde o
      que é grátis com o que é pago. */
@@ -2445,6 +2449,11 @@
     <h3 data-i18n="f43_h">Your computer as you've never imagined it: not a list of folders, but a planetary system of information.</h3>
     <p data-i18n-html="f43_p">The <strong>3D</strong> button, next to PREMIUM, makes <em>This PC</em> the sun, with the drives, the desktop, the profiles, the cloud folders, the Recycle Bin and the network in orbit around it. Drag to turn, scroll to zoom, click a planet to open it, and double-click to land in that folder in ExplorerFocus.</p>
     <p class="feat-p2" data-i18n-html="f43_p2">Click a folder and its files fan out around it: photos as thumbnails, book covers, a frame of each video, and a video can play inside the orb. <strong>Search the universe</strong>, and what doesn't match fades out. <strong>Save an image</strong> or <strong>record a video</strong> of the scene, with the sound, to share it: in the free version they carry a <em>MADE WITH ExplorerFocus</em> band, and with PREMIUM they don't. Files that are only in the cloud are never downloaded.</p>
+    <figure class="feat-video">
+      <video controls muted loop playsinline preload="none" poster="shots/3d/mundo-3d-poster.jpg" width="1280" height="930"
+             aria-label="The 3D view of ExplorerFocus 2.3, in 33 seconds" data-i18n-attr="aria-label:f43_video"><source src="shots/3d/mundo-3d.mp4" type="video/mp4"></video>
+    </figure>
+    <p class="feat-p2 feat-ver"><span data-i18n="f43_ver">See it in action:</span> <a href="https://www.reddit.com/r/ExplorerFocus/" target="_blank" rel="noopener">Reddit</a> · <a href="https://www.youtube.com/@IntrepidParallel" target="_blank" rel="noopener">YouTube</a> · <a href="https://www.instagram.com/intrepidparallel/" target="_blank" rel="noopener">Instagram</a></p>
     <div class="feat-mark" data-i18n="f43_mark">Free · Planetary system · What's inside · Search · Save image · Record video</div>
   </div>
 

@@ -791,6 +791,10 @@
     font-family: var(--font-mono); font-size: 10px;
     color: var(--accent); letter-spacing: 0.12em; text-transform: uppercase;
   }
+  /* 06/12/2026: o vídeo do 3D na caixa 43 (servido pelo site; preload none) e a linha das ligações */
+  .feat-video { margin: 18px 0 8px; }
+  .feat-video video { display: block; width: 100%; max-width: 960px; height: auto; border-radius: 8px; border: 1px solid var(--border-1); background: #000; }
+  .feat-ver a { color: var(--accent); }
   /* O selo do topo e a palavra PREMIUM na nota são a MESMA etiqueta: preto sobre
      amarelo, mesmo tamanho, e ambas saltam para o §04. Assim ninguém confunde o
      que é grátis com o que é pago. */
@@ -2445,6 +2449,11 @@
     <h3 data-i18n="f43_h">你从未想象过的电脑：不是文件夹列表，而是一个由信息组成的行星系统。</h3>
     <p data-i18n-html="f43_p">PREMIUM 旁边的 <strong>3D</strong> 按钮把<em>此电脑</em>放在太阳的位置，磁盘、桌面、配置、云文件夹、回收站和网络都围绕它运行。拖动可旋转，滚动鼠标滚轮可缩放，单击会打开一颗行星，双击则直接降落到那个文件夹，在 ExplorerFocus 中打开。</p>
     <p class="feat-p2" data-i18n-html="f43_p2">单击一个文件夹，它的文件就会在周围呈扇形展开：照片显示为缩略图，书籍显示封面，每个视频显示一帧画面，视频还能在球体内播放。<strong>在宇宙中搜索</strong>，不符合的内容会淡出。把场景<strong>保存为图片</strong>，或连同声音<strong>录制成视频</strong>，拿去分享：免费版带有 <em>MADE WITH ExplorerFocus</em> 横幅，PREMIUM 版则没有。只在云端的文件永远不会被下载。</p>
+    <figure class="feat-video">
+      <video controls muted loop playsinline preload="none" poster="../shots/3d/mundo-3d-poster.jpg" width="1280" height="930"
+             aria-label="ExplorerFocus 2.3 的 3D 视图，33 秒演示" data-i18n-attr="aria-label:f43_video"><source src="../shots/3d/mundo-3d.mp4" type="video/mp4"></video>
+    </figure>
+    <p class="feat-p2 feat-ver"><span data-i18n="f43_ver">看看实际效果：</span> <a href="https://www.reddit.com/r/ExplorerFocus/" target="_blank" rel="noopener">Reddit</a> · <a href="https://www.youtube.com/@IntrepidParallel" target="_blank" rel="noopener">YouTube</a> · <a href="https://www.instagram.com/intrepidparallel/" target="_blank" rel="noopener">Instagram</a></p>
     <div class="feat-mark" data-i18n="f43_mark">免费 · 行星系统 · 里面有什么 · 搜索 · 保存图片 · 录制视频</div>
   </div>
 

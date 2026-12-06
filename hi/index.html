@@ -791,6 +791,10 @@
     font-family: var(--font-mono); font-size: 10px;
     color: var(--accent); letter-spacing: 0.12em; text-transform: uppercase;
   }
+  /* 06/12/2026: o vídeo do 3D na caixa 43 (servido pelo site; preload none) e a linha das ligações */
+  .feat-video { margin: 18px 0 8px; }
+  .feat-video video { display: block; width: 100%; max-width: 960px; height: auto; border-radius: 8px; border: 1px solid var(--border-1); background: #000; }
+  .feat-ver a { color: var(--accent); }
   /* O selo do topo e a palavra PREMIUM na nota são a MESMA etiqueta: preto sobre
      amarelo, mesmo tamanho, e ambas saltam para o §04. Assim ninguém confunde o
      que é grátis com o que é pago. */
@@ -2445,6 +2449,11 @@
     <h3 data-i18n="f43_h">आपका कंप्यूटर, जैसा आपने कभी सोचा भी नहीं होगा: फ़ोल्डरों की सूची नहीं, बल्कि जानकारी का एक ग्रह-मंडल।</h3>
     <p data-i18n-html="f43_p">PREMIUM के बगल में <strong>3D</strong> बटन <em>यह पीसी</em> को सूरज की जगह रखता है, और उसके चारों ओर ड्राइव, डेस्कटॉप, प्रोफ़ाइलें, क्लाउड फ़ोल्डर, रीसायकल बिन और नेटवर्क चक्कर लगाते हैं। घुमाने के लिए खींचें, माउस व्हील ज़ूम करता है, एक क्लिक किसी ग्रह को खोलता है, और डबल-क्लिक आपको ExplorerFocus में उसी फ़ोल्डर में उतार देता है।</p>
     <p class="feat-p2" data-i18n-html="f43_p2">किसी फ़ोल्डर पर क्लिक करें, और उसकी फ़ाइलें उसके चारों ओर पंखे की तरह फैल जाती हैं: फ़ोटो थंबनेल के रूप में, किताबों के कवर, हर वीडियो की एक तस्वीर, और कोई वीडियो गोले के अंदर भी चल सकता है। <strong>ब्रह्मांड में खोजें</strong>, और जो मेल नहीं खाता वह धीरे-धीरे ग़ायब हो जाता है। साझा करने के लिए दृश्य की <strong>छवि सहेजें</strong> या आवाज़ के साथ उसका <strong>वीडियो रिकॉर्ड करें</strong>: मुफ़्त संस्करण में उन पर <em>MADE WITH ExplorerFocus</em> की पट्टी होती है, और PREMIUM के साथ नहीं। जो सिर्फ़ क्लाउड में है, वह कभी डाउनलोड नहीं होता।</p>
+    <figure class="feat-video">
+      <video controls muted loop playsinline preload="none" poster="../shots/3d/mundo-3d-poster.jpg" width="1280" height="930"
+             aria-label="ExplorerFocus 2.3 का 3D व्यू, 33 सेकंड में" data-i18n-attr="aria-label:f43_video"><source src="../shots/3d/mundo-3d.mp4" type="video/mp4"></video>
+    </figure>
+    <p class="feat-p2 feat-ver"><span data-i18n="f43_ver">इसे काम करते हुए देखें:</span> <a href="https://www.reddit.com/r/ExplorerFocus/" target="_blank" rel="noopener">Reddit</a> · <a href="https://www.youtube.com/@IntrepidParallel" target="_blank" rel="noopener">YouTube</a> · <a href="https://www.instagram.com/intrepidparallel/" target="_blank" rel="noopener">Instagram</a></p>
     <div class="feat-mark" data-i18n="f43_mark">मुफ़्त · ग्रह-मंडल · अंदर क्या है · खोज · छवि सहेजें · वीडियो रिकॉर्ड करें</div>
   </div>
 

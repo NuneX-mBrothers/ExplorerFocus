@@ -791,6 +791,10 @@
     font-family: var(--font-mono); font-size: 10px;
     color: var(--accent); letter-spacing: 0.12em; text-transform: uppercase;
   }
+  /* 06/12/2026: o vídeo do 3D na caixa 43 (servido pelo site; preload none) e a linha das ligações */
+  .feat-video { margin: 18px 0 8px; }
+  .feat-video video { display: block; width: 100%; max-width: 960px; height: auto; border-radius: 8px; border: 1px solid var(--border-1); background: #000; }
+  .feat-ver a { color: var(--accent); }
   /* O selo do topo e a palavra PREMIUM na nota são a MESMA etiqueta: preto sobre
      amarelo, mesmo tamanho, e ambas saltam para o §04. Assim ninguém confunde o
      que é grátis com o que é pago. */
@@ -2445,6 +2449,11 @@
     <h3 data-i18n="f43_h">想像もしなかったコンピューターの姿：フォルダーの一覧ではなく、情報でできた惑星系です。</h3>
     <p data-i18n-html="f43_p">PREMIUM の隣の <strong>3D</strong> ボタンで、<em>PC</em> が太陽の位置に置かれ、その周りをドライブ、デスクトップ、プロファイル、クラウドのフォルダー、ごみ箱、ネットワークが回ります。ドラッグで回転、マウスホイールでズーム、クリックで惑星が開き、ダブルクリックでそのフォルダーに着地して、ExplorerFocus で開きます。</p>
     <p class="feat-p2" data-i18n-html="f43_p2">フォルダーをクリックすると、その周りにファイルが扇状に広がります。写真はサムネイル、本は表紙、動画はそれぞれのひとコマで表示され、動画を球体の中で再生することもできます。<strong>宇宙を検索</strong>すると、合わないものは薄れて消えます。シーンを<strong>画像で保存</strong>したり、音声付きで<strong>動画を録画</strong>したりして、共有できます。無料版には <em>MADE WITH ExplorerFocus</em> の帯が付き、PREMIUM なら付きません。クラウドにしかないものは、決してダウンロードされません。</p>
+    <figure class="feat-video">
+      <video controls muted loop playsinline preload="none" poster="../shots/3d/mundo-3d-poster.jpg" width="1280" height="930"
+             aria-label="ExplorerFocus 2.3 の 3D ビュー（33 秒）" data-i18n-attr="aria-label:f43_video"><source src="../shots/3d/mundo-3d.mp4" type="video/mp4"></video>
+    </figure>
+    <p class="feat-p2 feat-ver"><span data-i18n="f43_ver">実際の動きはこちら：</span> <a href="https://www.reddit.com/r/ExplorerFocus/" target="_blank" rel="noopener">Reddit</a> · <a href="https://www.youtube.com/@IntrepidParallel" target="_blank" rel="noopener">YouTube</a> · <a href="https://www.instagram.com/intrepidparallel/" target="_blank" rel="noopener">Instagram</a></p>
     <div class="feat-mark" data-i18n="f43_mark">無料 · 惑星系 · 中にあるもの · 検索 · 画像を保存 · 動画を録画</div>
   </div>
 

@@ -791,6 +791,10 @@
     font-family: var(--font-mono); font-size: 10px;
     color: var(--accent); letter-spacing: 0.12em; text-transform: uppercase;
   }
+  /* 06/12/2026: o vídeo do 3D na caixa 43 (servido pelo site; preload none) e a linha das ligações */
+  .feat-video { margin: 18px 0 8px; }
+  .feat-video video { display: block; width: 100%; max-width: 960px; height: auto; border-radius: 8px; border: 1px solid var(--border-1); background: #000; }
+  .feat-ver a { color: var(--accent); }
   /* O selo do topo e a palavra PREMIUM na nota são a MESMA etiqueta: preto sobre
      amarelo, mesmo tamanho, e ambas saltam para o §04. Assim ninguém confunde o
      que é grátis com o que é pago. */
@@ -2445,6 +2449,11 @@
     <h3 data-i18n="f43_h">Votre ordinateur comme vous ne l'avez jamais imaginé : non pas une liste de dossiers, mais un système planétaire d'informations.</h3>
     <p data-i18n-html="f43_p">Le bouton <strong>3D</strong>, à côté de PREMIUM, fait de <em>Ce PC</em> le soleil, avec les lecteurs, le Bureau, les profils, les dossiers cloud, la Corbeille et le réseau en orbite autour de lui. Faites glisser pour faire pivoter, la molette de la souris zoome, un clic ouvre une planète et un double-clic vous fait atterrir dans ce dossier, dans ExplorerFocus.</p>
     <p class="feat-p2" data-i18n-html="f43_p2">Un clic sur un dossier, et ses fichiers se déploient en éventail autour de lui : les photos en miniature, les couvertures des livres, une image de chaque vidéo, et une vidéo peut se lire dans la boule. <strong>Recherchez dans l'univers</strong>, et ce qui ne correspond pas s'estompe. <strong>Enregistrez une image</strong> ou <strong>une vidéo</strong> de la scène, avec le son, à partager : dans la version gratuite, elles portent une bande <em>MADE WITH ExplorerFocus</em>, et avec PREMIUM, non. Ce qui n'est que dans le cloud n'est jamais téléchargé.</p>
+    <figure class="feat-video">
+      <video controls muted loop playsinline preload="none" poster="../shots/3d/mundo-3d-poster.jpg" width="1280" height="930"
+             aria-label="La vue 3D d&#x27;ExplorerFocus 2.3, en 33 secondes" data-i18n-attr="aria-label:f43_video"><source src="../shots/3d/mundo-3d.mp4" type="video/mp4"></video>
+    </figure>
+    <p class="feat-p2 feat-ver"><span data-i18n="f43_ver">Voyez-la en action :</span> <a href="https://www.reddit.com/r/ExplorerFocus/" target="_blank" rel="noopener">Reddit</a> · <a href="https://www.youtube.com/@IntrepidParallel" target="_blank" rel="noopener">YouTube</a> · <a href="https://www.instagram.com/intrepidparallel/" target="_blank" rel="noopener">Instagram</a></p>
     <div class="feat-mark" data-i18n="f43_mark">Gratuit · Système planétaire · Ce qu'il y a à l'intérieur · Recherche · Enregistrer l'image · Enregistrer une vidéo</div>
   </div>
 

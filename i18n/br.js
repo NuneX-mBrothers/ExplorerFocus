@@ -551,6 +551,7 @@ window.I18N.br = {
   "f41_num": "41 — RENOMEAR EM LOTE",
   "f41_h": "Muitos arquivos, nomes novos de uma vez, vistos antes de mudar.",
   "f41_p": "Selecione dois ou mais arquivos e o botão <strong>«Organizar»</strong> da barra se acende: <strong>«Renomear em lote…»</strong> abre a janela. Também está no clique direito → «Organizar» → «Renomear em lote…», ou no Ctrl+F2. À esquerda, os nomes atuais; à direita, os novos, que mudam enquanto você mexe nas regras, com o que sai em vermelho e o que entra em verde.",
+  "f41_p5": "Marque dois ou mais arquivos e o botão <strong>«Organizar»</strong> da barra se acende: <strong>«Renomear em lote…»</strong> abre a janela. Também está no clique direito → «Organizar» → «Renomear em lote…», ou no Ctrl+F2. À esquerda, os nomes atuais; à direita, os novos, que mudam enquanto você mexe nas regras, com o que sai em vermelho e o que entra em verde.",
   "f41_p2": "As regras se somam, na ordem em que aparecem:",
   "f41_li1": "<strong>Um nome fixo</strong> para todos, ou nenhum, com numeração: «Férias 001», «Férias 002»…",
   "f41_li2": "<strong>Substituir</strong> um texto por outro, só na primeira vez ou em todas, diferenciando maiúsculas de minúsculas, ou com uma expressão regular.",

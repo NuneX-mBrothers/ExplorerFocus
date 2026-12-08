@@ -547,6 +547,7 @@ window.I18N.pl = {
   "f41_num": "41 — ZMIEŃ NAZWY HURTOWO",
   "f41_h": "Wiele plików, nowe nazwy za jednym razem, widoczne przed zmianą.",
   "f41_p": "Zaznacz dwa lub więcej plików, a przycisk <strong>„Porządkuj”</strong> na pasku się podświetli: <strong>„Zmień nazwy hurtowo…”</strong> otwiera okno. Jest też w menu prawego przycisku → „Porządkuj” → „Zmień nazwy hurtowo…” albo pod Ctrl+F2. Po lewej obecne nazwy, po prawej nowe, które zmieniają się na bieżąco, gdy ustawiasz reguły; to, co znika, jest na czerwono, a to, co dochodzi, na zielono.",
+  "f41_p5": "Zaznacz dwa lub więcej plików, a przycisk <strong>„Porządkuj”</strong> na pasku się podświetli: <strong>„Zmień nazwy hurtowo…”</strong> otwiera okno. Jest też w menu prawego przycisku → „Porządkuj” → „Zmień nazwy hurtowo…” albo pod Ctrl+F2. Po lewej obecne nazwy, po prawej nowe, które zmieniają się na bieżąco, gdy ustawiasz reguły; to, co znika, jest na czerwono, a to, co dochodzi, na zielono.",
   "f41_p2": "Reguły łączą się ze sobą, w kolejności, w jakiej się pojawiają:",
   "f41_li1": "<strong>Stała nazwa</strong> dla wszystkich albo żadna, z numeracją: „Wakacje 001”, „Wakacje 002”…",
   "f41_li2": "<strong>Zamiana</strong> jednego tekstu na inny: tylko pierwsze wystąpienie albo wszystkie, z rozróżnianiem wielkości liter lub za pomocą wyrażenia regularnego.",

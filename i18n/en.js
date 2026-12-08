@@ -547,6 +547,7 @@ window.I18N.en = {
   "f41_num": "41 — BULK RENAME",
   "f41_h": "Rename many files at once, and see every new name first.",
   "f41_p": "Select two or more files, and the <strong>“Organise”</strong> button on the toolbar lights up: <strong>“Bulk rename…”</strong> opens the window. It's also on the right-click menu → “Organise” → “Bulk rename…”, or press Ctrl+F2. Today's names are on the left and the new ones on the right, changing as you set the rules, with what goes out in red and what comes in in green.",
+  "f41_p5": "Mark two or more files, and the <strong>“Organise”</strong> button on the toolbar lights up: <strong>“Bulk rename…”</strong> opens the window. It's also on the right-click menu → “Organise” → “Bulk rename…”, or press Ctrl+F2. Today's names are on the left and the new ones on the right, changing as you set the rules, with what goes out in red and what comes in in green.",
   "f41_p2": "The rules add up, in this order:",
   "f41_li1": "<strong>A fixed name</strong> for all of them, or none, with numbering: “Holidays 001”, “Holidays 002”…",
   "f41_li2": "<strong>Replace</strong> one text with another, the first time only or every time, matching case or not, or with a regular expression.",

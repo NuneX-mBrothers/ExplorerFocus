@@ -547,6 +547,7 @@ window.I18N.pt = {
   "f41_num": "41 — RENOMEAR EM LOTE",
   "f41_h": "Muitos ficheiros, nomes novos de uma vez, vistos antes de mudar.",
   "f41_p": "Selecionam-se dois ou mais ficheiros e o botão <strong>«Organizar»</strong> da barra acende-se: <strong>«Renomear em lote…»</strong> abre a janela. Também está no clique direito → «Organizar» → «Renomear em lote…», ou no Ctrl+F2. À esquerda os nomes de hoje, à direita os novos, que mudam enquanto se mexe nas regras, com o que sai a vermelho e o que entra a verde.",
+  "f41_p5": "Marcam-se dois ou mais ficheiros e o botão <strong>«Organizar»</strong> da barra acende-se: <strong>«Renomear em lote…»</strong> abre a janela. Também está no clique direito → «Organizar» → «Renomear em lote…», ou no Ctrl+F2. À esquerda os nomes de hoje, à direita os novos, que mudam enquanto se mexe nas regras, com o que sai a vermelho e o que entra a verde.",
   "f41_p2": "As regras somam-se, pela ordem em que aparecem:",
   "f41_li1": "<strong>Um nome fixo</strong> para todos, ou nenhum, com numeração: «Férias 001», «Férias 002»…",
   "f41_li2": "<strong>Trocar</strong> um texto por outro, só a primeira vez ou todas, distinguindo maiúsculas, ou com uma expressão regular.",

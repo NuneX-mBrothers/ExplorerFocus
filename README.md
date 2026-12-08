@@ -9,7 +9,7 @@ A focused file explorer with profiles, rich preview, honest file operations, enc
 
 [**⬇ Download (.exe)**](https://github.com/NuneX-mBrothers/ExplorerFocus/releases/latest/download/ExplorerFocus.exe) · [**Download (.zip)**](https://github.com/NuneX-mBrothers/ExplorerFocus/releases/latest/download/ExplorerFocus.zip) · [**Website**](https://intrepidparallel.com/explorerfocus/) · [**Releases**](https://github.com/NuneX-mBrothers/ExplorerFocus/releases/latest)
 
-Single `.exe` · no installer · no runtime to install · digitally signed · 16 languages
+Single `.exe` · no installer · no runtime to install · digitally signed · 20 languages
 
 <img src="shots/01-perfis.webp" width="820" alt="ExplorerFocus with 22 profile tabs across the top and a folder of photos in icon view">
 
@@ -44,7 +44,7 @@ want to reach them fast — and to see what's inside a file without opening it.
 ## Free vs Premium
 
 **The free version is the complete product for virtually everyone** — all the file management,
-profiles, preview, operations, terminals, dark theme, the 16 languages. Nothing expires, nothing
+profiles, preview, operations, terminals, dark theme, the 20 languages. Nothing expires, nothing
 nags.
 
 Premium unlocks a defined set of extras: creating encrypted vaults, full remote access (multiple

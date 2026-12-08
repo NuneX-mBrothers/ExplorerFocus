@@ -770,11 +770,15 @@
   /* 8 / 4 / 2 -- e nao auto-fill. As tres contagens DIVIDEM 16 certo, portanto
      nao ha orfa em largura nenhuma; o auto-fill dava 5 ou 9 colunas conforme a
      janela e sobrava sempre uma sozinha na ultima linha. */
+  /* 08/12/2026: 20 línguas → 5 / 4 / 2 colunas (as três dividem 20 certo; 3 linhas de 7 deixavam um buraco), e as
+     bandeiras maiores (o João). */
   .lang-grid {
-    margin-top: 18px;
-    display: grid; grid-template-columns: repeat(8, minmax(0, 1fr));
-    gap: 10px 14px;
+    margin-top: 20px;
+    display: grid; grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 14px 18px;
   }
+  .lang-grid .lang-chip { font-size: 12.5px; gap: 10px; }
+  .lang-grid .lang-fl { width: 30px; height: 21px; border-radius: 2px; }
   @media (max-width: 1100px) { .lang-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
   @media (max-width: 560px)  { .lang-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   .lang-chip {
@@ -1402,23 +1406,31 @@
   .lang-cur::-webkit-details-marker { display: none; }
   .lang-cur::after { content: '\25BE'; color: var(--text-3); }
   .lang-cur:hover, .lang-picker[open] .lang-cur { border-color: var(--accent); color: #fff; }
+  /* 08/12/2026: as 20 línguas, como a caixa da app (o João): uma grelha de 5 × 4, e em cada célula a bandeira, o nome na
+     própria língua e, por baixo, o inglês entre parênteses. 4 colunas no tablet e 2 no telefone: as três dividem 20 certo. */
   .lang-list {
     position: absolute; right: 0; top: calc(100% + 8px);
-    display: grid; grid-template-columns: 1fr 1fr; gap: 2px;
-    min-width: 268px; padding: 6px;
+    display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 3px;
+    width: min(700px, calc(100vw - 44px)); padding: 7px;
+    max-height: calc(100vh - 80px); overflow-y: auto;
     background: #0d0e10; border: 1px solid var(--border-2);
     border-radius: 10px; box-shadow: 0 18px 40px -12px #000;
   }
   .lang-btn {
-    display: flex; align-items: center; gap: 8px;
-    font-size: .78rem; font-weight: 600; color: var(--text-2);
-    text-decoration: none; padding: 7px 10px; border-radius: 7px;
-    white-space: nowrap; transition: color .15s, background .15s;
+    display: flex; flex-direction: column; align-items: center; gap: 3px;
+    font-size: .78rem; font-weight: 600; color: var(--text-2); text-align: center;
+    text-decoration: none; padding: 9px 5px 8px; border-radius: 7px;
+    transition: color .15s, background .15s;
   }
+  .lang-btn .lang-fl { width: 30px; height: 21px; margin-bottom: 3px; }
+  .lang-nat { font-weight: 700; line-height: 1.15; }
+  .lang-en { font-size: .64rem; font-weight: 500; line-height: 1.2; color: var(--text-3); }
+  .lang-btn[aria-current="true"] .lang-en { color: #1a1205; }
+  @media (max-width: 760px) { .lang-list { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
   .lang-btn:hover { color: var(--text-1); background: rgba(255,255,255,.06); }
   .lang-btn[aria-current="true"] { color: #1a1205; background: var(--accent); font-weight: 800; }
   @media (max-width: 560px) {
-    .lang-list { grid-template-columns: 1fr; min-width: 176px; }
+    .lang-list { grid-template-columns: repeat(2, minmax(0, 1fr)); width: calc(100vw - 24px); }
     .lang-picker { top: 10px; right: 12px; }
   }
 
@@ -1492,6 +1504,10 @@
 <symbol id="fl-tw" viewBox="0 0 20 14"><rect width="20" height="14" fill="#FE0000"/><rect width="10" height="7" fill="#000095"/><circle cx="5" cy="3.5" r="2.1" fill="#FFFFFF"/><circle cx="5" cy="3.5" r="1.4" fill="#000095"/><circle cx="5" cy="3.5" r="1" fill="#FFFFFF"/></symbol>
 <symbol id="fl-jp" viewBox="0 0 20 14"><rect width="20" height="14" fill="#FFFFFF"/><circle cx="10" cy="7" r="4.2" fill="#BC002D"/></symbol>
 <symbol id="fl-kr" viewBox="0 0 20 14"><rect width="20" height="14" fill="#FFFFFF"/><circle cx="10" cy="7" r="3" fill="#CD2E3A"/><path d="M7 7a1.5 1.5 0 0 1 3 0 1.5 1.5 0 0 0 3 0 3 3 0 0 1-6 0z" fill="#0047A0"/></symbol>
+<symbol id="fl-gr" viewBox="0 0 20 14"><rect width="20" height="14" fill="#0D5EAF"/><g fill="#FFFFFF"><rect y="1.556" width="20" height="1.556"/><rect y="4.667" width="20" height="1.556"/><rect y="7.778" width="20" height="1.556"/><rect y="10.889" width="20" height="1.556"/></g><rect width="7.778" height="7.778" fill="#0D5EAF"/><g fill="#FFFFFF"><rect y="3.111" width="7.778" height="1.556"/><rect x="3.111" width="1.556" height="7.778"/></g></symbol>
+<symbol id="fl-tr" viewBox="0 0 20 14"><rect width="20" height="14" fill="#E30A17"/><circle cx="7.4" cy="7" r="3.5" fill="#FFFFFF"/><circle cx="8.3" cy="7" r="2.8" fill="#E30A17"/><polygon points="10.25,7.00 11.18,6.69 11.18,5.72 11.76,6.51 12.69,6.21 12.12,7.00 12.69,7.79 11.76,7.49 11.18,8.28 11.18,7.31" fill="#FFFFFF"/></symbol>
+<symbol id="fl-ua" viewBox="0 0 20 14"><rect width="20" height="7" fill="#0057B7"/><rect y="7" width="20" height="7" fill="#FFD700"/></symbol>
+<symbol id="fl-il" viewBox="0 0 20 14"><rect width="20" height="14" fill="#FFFFFF"/><rect y="1.3" width="20" height="1.6" fill="#0038B8"/><rect y="11.1" width="20" height="1.6" fill="#0038B8"/><g fill="none" stroke="#0038B8" stroke-width=".5"><polygon points="10,4.3 12.34,8.35 7.66,8.35"/><polygon points="10,9.7 12.34,5.65 7.66,5.65"/></g></symbol>
 </defs></svg>
 
 <!-- LANGUAGE SWITCHER
@@ -1502,22 +1518,26 @@
       <details class="lang-picker">
         <summary class="lang-cur" title="Language"><svg class="lang-fl" viewBox="0 0 20 14" aria-hidden="true"><use href="#fl-sa"/></svg><span>العربية</span></summary>
         <div class="lang-list">
-          <a class="lang-btn" href="../pt/" lang="pt"><svg class="lang-fl" viewBox="0 0 20 14" aria-hidden="true"><use href="#fl-pt"/></svg><span>Português</span></a>
-          <a class="lang-btn" href="../br/" lang="pt-BR"><svg class="lang-fl" viewBox="0 0 20 14" aria-hidden="true"><use href="#fl-br"/></svg><span>Português (BR)</span></a>
-          <a class="lang-btn" href="../" lang="en"><svg class="lang-fl" viewBox="0 0 20 14" aria-hidden="true"><use href="#fl-gb"/></svg><span>English (GB)</span></a>
-          <a class="lang-btn" href="../" lang="en"><svg class="lang-fl" viewBox="0 0 20 14" aria-hidden="true"><use href="#fl-us"/></svg><span>English (US)</span></a>
-          <a class="lang-btn" href="../es/" lang="es"><svg class="lang-fl" viewBox="0 0 20 14" aria-hidden="true"><use href="#fl-es"/></svg><span>Español</span></a>
-          <a class="lang-btn" href="../fr/" lang="fr"><svg class="lang-fl" viewBox="0 0 20 14" aria-hidden="true"><use href="#fl-fr"/></svg><span>Français</span></a>
-          <a class="lang-btn" href="../it/" lang="it"><svg class="lang-fl" viewBox="0 0 20 14" aria-hidden="true"><use href="#fl-it"/></svg><span>Italiano</span></a>
-          <a class="lang-btn" href="../de/" lang="de"><svg class="lang-fl" viewBox="0 0 20 14" aria-hidden="true"><use href="#fl-de"/></svg><span>Deutsch</span></a>
-          <a class="lang-btn" href="../pl/" lang="pl"><svg class="lang-fl" viewBox="0 0 20 14" aria-hidden="true"><use href="#fl-pl"/></svg><span>Polski</span></a>
-          <a class="lang-btn" href="../ru/" lang="ru"><svg class="lang-fl" viewBox="0 0 20 14" aria-hidden="true"><use href="#fl-ru"/></svg><span>Русский</span></a>
-          <a class="lang-btn" href="../ar/" lang="ar" aria-current="true"><svg class="lang-fl" viewBox="0 0 20 14" aria-hidden="true"><use href="#fl-sa"/></svg><span>العربية</span></a>
-          <a class="lang-btn" href="../hi/" lang="hi"><svg class="lang-fl" viewBox="0 0 20 14" aria-hidden="true"><use href="#fl-in"/></svg><span>हिन्दी</span></a>
-          <a class="lang-btn" href="../zh/" lang="zh-Hans"><svg class="lang-fl" viewBox="0 0 20 14" aria-hidden="true"><use href="#fl-cn"/></svg><span>中文 (简体)</span></a>
-          <a class="lang-btn" href="../zh-tw/" lang="zh-Hant"><svg class="lang-fl" viewBox="0 0 20 14" aria-hidden="true"><use href="#fl-tw"/></svg><span>中文 (繁體)</span></a>
-          <a class="lang-btn" href="../ja/" lang="ja"><svg class="lang-fl" viewBox="0 0 20 14" aria-hidden="true"><use href="#fl-jp"/></svg><span>日本語</span></a>
-          <a class="lang-btn" href="../ko/" lang="ko"><svg class="lang-fl" viewBox="0 0 20 14" aria-hidden="true"><use href="#fl-kr"/></svg><span>한국어</span></a>
+          <a class="lang-btn" href="../pt/" lang="pt"><svg class="lang-fl" viewBox="0 0 20 14" aria-hidden="true"><use href="#fl-pt"/></svg><span class="lang-nat">Português</span><span class="lang-en" lang="en">(Portuguese)</span></a>
+          <a class="lang-btn" href="../br/" lang="pt-BR"><svg class="lang-fl" viewBox="0 0 20 14" aria-hidden="true"><use href="#fl-br"/></svg><span class="lang-nat">Português (BR)</span><span class="lang-en" lang="en">(Brazilian Portuguese)</span></a>
+          <a class="lang-btn" href="../" lang="en"><svg class="lang-fl" viewBox="0 0 20 14" aria-hidden="true"><use href="#fl-gb"/></svg><span class="lang-nat">English (GB)</span><span class="lang-en" lang="en">(British English)</span></a>
+          <a class="lang-btn" href="../" lang="en"><svg class="lang-fl" viewBox="0 0 20 14" aria-hidden="true"><use href="#fl-us"/></svg><span class="lang-nat">English (US)</span><span class="lang-en" lang="en">(American English)</span></a>
+          <a class="lang-btn" href="../es/" lang="es"><svg class="lang-fl" viewBox="0 0 20 14" aria-hidden="true"><use href="#fl-es"/></svg><span class="lang-nat">Español</span><span class="lang-en" lang="en">(Spanish)</span></a>
+          <a class="lang-btn" href="../fr/" lang="fr"><svg class="lang-fl" viewBox="0 0 20 14" aria-hidden="true"><use href="#fl-fr"/></svg><span class="lang-nat">Français</span><span class="lang-en" lang="en">(French)</span></a>
+          <a class="lang-btn" href="../it/" lang="it"><svg class="lang-fl" viewBox="0 0 20 14" aria-hidden="true"><use href="#fl-it"/></svg><span class="lang-nat">Italiano</span><span class="lang-en" lang="en">(Italian)</span></a>
+          <a class="lang-btn" href="../de/" lang="de"><svg class="lang-fl" viewBox="0 0 20 14" aria-hidden="true"><use href="#fl-de"/></svg><span class="lang-nat">Deutsch</span><span class="lang-en" lang="en">(German)</span></a>
+          <a class="lang-btn" href="../" lang="en"><svg class="lang-fl" viewBox="0 0 20 14" aria-hidden="true"><use href="#fl-gr"/></svg><span class="lang-nat">Ελληνικά</span><span class="lang-en" lang="en">(Greek)</span></a>
+          <a class="lang-btn" href="../" lang="en"><svg class="lang-fl" viewBox="0 0 20 14" aria-hidden="true"><use href="#fl-tr"/></svg><span class="lang-nat">Türkçe</span><span class="lang-en" lang="en">(Turkish)</span></a>
+          <a class="lang-btn" href="../pl/" lang="pl"><svg class="lang-fl" viewBox="0 0 20 14" aria-hidden="true"><use href="#fl-pl"/></svg><span class="lang-nat">Polski</span><span class="lang-en" lang="en">(Polish)</span></a>
+          <a class="lang-btn" href="../" lang="en"><svg class="lang-fl" viewBox="0 0 20 14" aria-hidden="true"><use href="#fl-ua"/></svg><span class="lang-nat">Українська</span><span class="lang-en" lang="en">(Ukrainian)</span></a>
+          <a class="lang-btn" href="../" lang="en"><svg class="lang-fl" viewBox="0 0 20 14" aria-hidden="true"><use href="#fl-il"/></svg><span class="lang-nat">עברית</span><span class="lang-en" lang="en">(Hebrew)</span></a>
+          <a class="lang-btn" href="../ru/" lang="ru"><svg class="lang-fl" viewBox="0 0 20 14" aria-hidden="true"><use href="#fl-ru"/></svg><span class="lang-nat">Русский</span><span class="lang-en" lang="en">(Russian)</span></a>
+          <a class="lang-btn" href="../ar/" lang="ar" aria-current="true"><svg class="lang-fl" viewBox="0 0 20 14" aria-hidden="true"><use href="#fl-sa"/></svg><span class="lang-nat">العربية</span><span class="lang-en" lang="en">(Arabic)</span></a>
+          <a class="lang-btn" href="../hi/" lang="hi"><svg class="lang-fl" viewBox="0 0 20 14" aria-hidden="true"><use href="#fl-in"/></svg><span class="lang-nat">हिन्दी</span><span class="lang-en" lang="en">(Hindi)</span></a>
+          <a class="lang-btn" href="../zh/" lang="zh-Hans"><svg class="lang-fl" viewBox="0 0 20 14" aria-hidden="true"><use href="#fl-cn"/></svg><span class="lang-nat">中文 (简体)</span><span class="lang-en" lang="en">(Simplified Chinese)</span></a>
+          <a class="lang-btn" href="../zh-tw/" lang="zh-Hant"><svg class="lang-fl" viewBox="0 0 20 14" aria-hidden="true"><use href="#fl-tw"/></svg><span class="lang-nat">中文 (繁體，台灣)</span><span class="lang-en" lang="en">(Traditional Chinese, Taiwan)</span></a>
+          <a class="lang-btn" href="../ja/" lang="ja"><svg class="lang-fl" viewBox="0 0 20 14" aria-hidden="true"><use href="#fl-jp"/></svg><span class="lang-nat">日本語</span><span class="lang-en" lang="en">(Japanese)</span></a>
+          <a class="lang-btn" href="../ko/" lang="ko"><svg class="lang-fl" viewBox="0 0 20 14" aria-hidden="true"><use href="#fl-kr"/></svg><span class="lang-nat">한국어</span><span class="lang-en" lang="en">(Korean)</span></a>
         </div>
       </details>
 
@@ -2118,8 +2138,8 @@
        levanta PropertyChanged em todas as strings, e cada {loc:T …} reavalia
        na hora (está escrito no cabeçalho do próprio ficheiro). -->
   <div class="feat w12" id="feat18">
-    <div class="num"><span data-i18n="f18_num">18 — 16 لغة</span><a class="badge-free" href="#free" data-i18n="badge_free">مجاني</a></div>
-    <h3 data-i18n-html="f18_h">التطبيق كله، بـ<em>ست عشرة</em> لغة.</h3>
+    <div class="num"><span data-i18n="f18_num">18 — 20 لغة</span><a class="badge-free" href="#free" data-i18n="badge_free">مجاني</a></div>
+    <h3 data-i18n-html="f18_h">التطبيق كله، بـ<em>عشرين</em> لغة.</h3>
     <p data-i18n-html="f18_p">ليست القوائم وحدها — كل نافذة، وكل رسالة، وكل تلميح. تختار واحدة فتتغيّر الواجهة <em>في مكانها</em>: لا شيء يُعاد تشغيله، ولا شيء يُعاد تثبيته.</p>
     <!-- As 16 da barra da app, pela ordem dela. Os nomes estao no PROPRIO
          idioma (endonimos): sao iguais nas 7 linguas do site, portanto NAO
@@ -2142,12 +2162,16 @@
       <span class="lang-chip"><svg class="lang-fl" viewBox="0 0 20 14" aria-hidden="true"><use href="#fl-fr"/></svg>Français</span>
       <span class="lang-chip"><svg class="lang-fl" viewBox="0 0 20 14" aria-hidden="true"><use href="#fl-it"/></svg>Italiano</span>
       <span class="lang-chip"><svg class="lang-fl" viewBox="0 0 20 14" aria-hidden="true"><use href="#fl-de"/></svg>Deutsch</span>
+      <span class="lang-chip"><svg class="lang-fl" viewBox="0 0 20 14" aria-hidden="true"><use href="#fl-gr"/></svg>Ελληνικά</span>
+      <span class="lang-chip"><svg class="lang-fl" viewBox="0 0 20 14" aria-hidden="true"><use href="#fl-tr"/></svg>Türkçe</span>
       <span class="lang-chip"><svg class="lang-fl" viewBox="0 0 20 14" aria-hidden="true"><use href="#fl-pl"/></svg>Polski</span>
+      <span class="lang-chip"><svg class="lang-fl" viewBox="0 0 20 14" aria-hidden="true"><use href="#fl-ua"/></svg>Українська</span>
+      <span class="lang-chip"><svg class="lang-fl" viewBox="0 0 20 14" aria-hidden="true"><use href="#fl-il"/></svg>עברית</span>
       <span class="lang-chip"><svg class="lang-fl" viewBox="0 0 20 14" aria-hidden="true"><use href="#fl-ru"/></svg>Русский</span>
       <span class="lang-chip"><svg class="lang-fl" viewBox="0 0 20 14" aria-hidden="true"><use href="#fl-sa"/></svg>العربية</span>
       <span class="lang-chip"><svg class="lang-fl" viewBox="0 0 20 14" aria-hidden="true"><use href="#fl-in"/></svg>हिन्दी</span>
       <span class="lang-chip"><svg class="lang-fl" viewBox="0 0 20 14" aria-hidden="true"><use href="#fl-cn"/></svg>中文 (简体)</span>
-      <span class="lang-chip"><svg class="lang-fl" viewBox="0 0 20 14" aria-hidden="true"><use href="#fl-tw"/></svg>中文 (繁體)</span>
+      <span class="lang-chip"><svg class="lang-fl" viewBox="0 0 20 14" aria-hidden="true"><use href="#fl-tw"/></svg>中文 (繁體，台灣)</span>
       <span class="lang-chip"><svg class="lang-fl" viewBox="0 0 20 14" aria-hidden="true"><use href="#fl-jp"/></svg>日本語</span>
       <span class="lang-chip"><svg class="lang-fl" viewBox="0 0 20 14" aria-hidden="true"><use href="#fl-kr"/></svg>한국어</span>
     </div>

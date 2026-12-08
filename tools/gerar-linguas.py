@@ -56,12 +56,16 @@ LINGUAS = [
     ("fr", "fr", "Français",       "fr",      "fr_FR", "fr"),
     ("it", "it", "Italiano",       "it",      "it_IT", "it"),
     ("de", "de", "Deutsch",        "de",      "de_DE", "de"),
+    ("el", "el", "Ελληνικά",       "el",      "el_GR", "gr"),
+    ("tr", "tr", "Türkçe",         "tr",      "tr_TR", "tr"),
     ("pl", "pl", "Polski",         "pl",      "pl_PL", "pl"),
+    ("uk", "uk", "Українська",     "uk",      "uk_UA", "ua"),
+    ("he", "he", "עברית",          "he",      "he_IL", "il"),
     ("ru", "ru", "Русский",        "ru",      "ru_RU", "ru"),
     ("ar", "ar", "العربية",         "ar",      "ar_AR", "sa"),
     ("hi", "hi", "हिन्दी",           "hi",      "hi_IN", "in"),
     ("zh",    "zh",    "中文 (简体)",  "zh-Hans", "zh_CN", "cn"),
-    ("zh-TW", "zh-tw", "中文 (繁體)",  "zh-Hant", "zh_TW", "tw"),
+    ("zh-TW", "zh-tw", "中文 (繁體，台灣)", "zh-Hant", "zh_TW", "tw"),
     ("ja", "ja", "日本語",          "ja",      "ja_JP", "jp"),
     ("ko", "ko", "한국어",          "ko",      "ko_KR", "kr"),
 ]
@@ -69,26 +73,33 @@ LINGUAS = [
 # A barra de línguas da APP, espelhada: as 16, pela ordem dela, mesmo que
 # algumas levem à mesma página enquanto não tiverem dicionário. É a mesma
 # ordem e as mesmas etiquetas do LogViewer e do mBrothers.
+# 08/12/2026: as 20 da caixa da app, pela ordem dela (ENG_EF-000850, a ordem do João: o grego e o turco a seguir ao
+# alemão, o ucraniano e o hebraico entre o polaco e o russo), com o nome inglês por baixo do nativo, como na app.
+# ⚠ Só no site do EF (o João, 08/12); o LogViewer e o mBrothers ficam com as 16 até à fase deles.
 BARRA_DA_APP = [
-    ("pt", "Português",      "pt"),
-    ("br", "Português (BR)", "br"),
-    ("gb", "English (GB)",   "en"),
-    ("us", "English (US)",   "en"),
-    ("es", "Español",        "es"),
-    ("fr", "Français",       "fr"),
-    ("it", "Italiano",       "it"),
-    ("de", "Deutsch",        "de"),
-    ("pl", "Polski",         "pl"),
-    ("ru", "Русский",        "ru"),
-    ("sa", "العربية",         "ar"),
-    ("in", "हिन्दी",           "hi"),
-    ("cn", "中文 (简体)",      "zh"),
-    ("tw", "中文 (繁體)",      "zh-TW"),
-    ("jp", "日本語",          "ja"),
-    ("kr", "한국어",           "ko"),
+    ('pt', 'Português', 'pt', 'Portuguese'),
+    ('br', 'Português (BR)', 'br', 'Brazilian Portuguese'),
+    ('gb', 'English (GB)', 'en', 'British English'),
+    ('us', 'English (US)', 'en', 'American English'),
+    ('es', 'Español', 'es', 'Spanish'),
+    ('fr', 'Français', 'fr', 'French'),
+    ('it', 'Italiano', 'it', 'Italian'),
+    ('de', 'Deutsch', 'de', 'German'),
+    ('gr', 'Ελληνικά', 'el', 'Greek'),
+    ('tr', 'Türkçe', 'tr', 'Turkish'),
+    ('pl', 'Polski', 'pl', 'Polish'),
+    ('ua', 'Українська', 'uk', 'Ukrainian'),
+    ('il', 'עברית', 'he', 'Hebrew'),
+    ('ru', 'Русский', 'ru', 'Russian'),
+    ('sa', 'العربية', 'ar', 'Arabic'),
+    ('in', 'हिन्दी', 'hi', 'Hindi'),
+    ('cn', '中文 (简体)', 'zh', 'Simplified Chinese'),
+    ('tw', '中文 (繁體，台灣)', 'zh-TW', 'Traditional Chinese, Taiwan'),
+    ('jp', '日本語', 'ja', 'Japanese'),
+    ('kr', '한국어', 'ko', 'Korean'),
 ]
 
-RTL = {"ar"}
+RTL = {"ar", "he"}
 
 # páginas soltas que não são traduzidas mas têm de continuar no sitemap
 SOLTAS = ["privacy.html", "dropbox-flow.html", "legal.html", "terms.html"]
@@ -193,15 +204,16 @@ def selector(activas, pasta_actual):
     etiqueta_de = {c: h for c, _p, _r, h, _l, _f in activas}
     para = lambda p: (("../" + p + "/") if p else "../") if pasta_actual else ((p + "/") if p else "./")
     cod_actual = next(c for c, p, *_ in activas if p == pasta_actual)
-    fl_actual, rot_actual = next(((fl, r) for fl, r, c in BARRA_DA_APP if c == cod_actual),
+    fl_actual, rot_actual = next(((fl, r) for fl, r, c, _i in BARRA_DA_APP if c == cod_actual),
                                  ("us", "English (US)"))
     itens = []
-    for fl, rot, cod in BARRA_DA_APP:
+    for fl, rot, cod, ingles in BARRA_DA_APP:
         if cod not in pasta_de:          # sem dicionário ainda → o inglês
             cod = "en"
         marca = ' aria-current="true"' if cod == cod_actual and fl == fl_actual else ""
-        itens.append('          <a class="lang-btn" href="%s" lang="%s"%s>%s<span>%s</span></a>'
-                     % (para(pasta_de[cod]), etiqueta_de[cod], marca, bandeira(fl), rot))
+        itens.append('          <a class="lang-btn" href="%s" lang="%s"%s>%s<span class="lang-nat">%s</span>'
+                     '<span class="lang-en" lang="en">(%s)</span></a>'
+                     % (para(pasta_de[cod]), etiqueta_de[cod], marca, bandeira(fl), rot, H.escape(ingles)))
     return ('      <details class="lang-picker">\n'
             '        <summary class="lang-cur" title="Language">%s<span>%s</span></summary>\n'
             '        <div class="lang-list">\n%s\n        </div>\n'

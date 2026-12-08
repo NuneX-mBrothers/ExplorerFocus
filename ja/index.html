@@ -1465,6 +1465,11 @@
 
   [dir="rtl"] .lang-picker { right: auto; left: 22px; }
   [dir="rtl"] .lang-list { right: auto; left: 0; }
+  /* 08/12/2026: as bandeiras vão pela MESMA ordem em todas as línguas: Portugal SEMPRE a primeira, em cima à esquerda, e o
+     Brasil a seguir (o João: «A bandeira português de Portugal é sempre a primeira, sempre. E a seguir o Brasil.»). Em RTL
+     (o árabe e o hebraico) a grelha do cartão 18 e a caixa de cima NÃO espelham. */
+  [dir="rtl"] .lang-grid,
+  [dir="rtl"] .lang-list { direction: ltr; }
   /* 05/12/2026: no árabe o seletor das línguas fica à esquerda, e o espaço reservado para ele também tem de ir para a esquerda. */
   [dir="rtl"] .topbar-inner { padding: 14px 32px 14px 180px; }
   [dir="rtl"] .nav-version { padding-left: 0; padding-right: 28px;

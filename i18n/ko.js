@@ -600,5 +600,13 @@ window.I18N.ko = {
   "pr_prem_groups5": "<h5>금고</h5><ul><li><strong>암호화 금고 만들기</strong> — 이름과 내용을 암호화, 금고마다 “Recycle Bin”(최대 30일). 금고를 여는 것은 무료</li></ul><h5>정리</h5><ul><li>날짜별 <strong>사진 및 동영상 정리</strong>와 <strong>일괄 이름 바꾸기</strong></li></ul><h5>3D</h5><ul><li>워터마크 없는 <strong>3D 보기</strong> 이미지와 동영상</li></ul><h5>압축 파일</h5><ul><li>암호를 건 ZIP 및 RAR 압축 파일 만들기 — RAR 형식은 파일 이름까지 잠급니다. 암호 없는 압축은 무료</li></ul><h5>듣고 쓰기</h5><ul><li><strong>자막</strong> — 만들기(동영상 하나 또는 시리즈 전체), 번역, 재생 중 실시간 보기</li><li><strong>녹음 받아쓰기</strong> — 텍스트, Word, PDF 또는 자막으로 — 와 음성 입력을 Word나 PDF로 또는 번역해서</li></ul><h5>원격 접속</h5><ul><li>여러 연결과 모든 작업, 그리고 WebDAV, Dropbox, OneDrive 연결(무료: SFTP, FTP, FTPS 연결 하나, 보기만)</li></ul><h5>녹화와 스캔</h5><ul><li><strong>화면 녹화</strong> — 워터마크 없음, 15초 제한 없음, 소리 포함(마이크 + 시스템), 카드와 텍스트 띠, 음악까지</li><li>동영상 위 내레이션(보이스오버)과 워터마크 없는 카메라 녹화</li><li><strong>여러 쪽 스캔</strong> — 급지 장치(ADF), 워터마크 없음</li></ul><h5>오디오</h5><ul><li>볼륨, 정규화, 음높이를 바꾸지 않는 속도 조절, 페이드 인과 페이드 아웃, 무음 제거와 쉼 줄이기</li></ul><h5>동영상</h5><ul><li>색과 흑백, 속도, 페이드, 소리 조정, 자르기, 뒤집기, 워터마크 넣기</li><li>변환 또는 축소, GIF 만들기, 거꾸로 재생, 소리 추가 또는 스테레오로 변환</li></ul><h5>이미지</h5><ul><li>개인 정보 가리기(얼굴, 이메일, 전화번호, IBAN, 납세자 번호, 카드 번호), 텍스트 복사, 이미지 합치기나 나누기, 배경을 투명하게, 이미지 보정(필터, 색)</li></ul><h5>PDF(합치기와 나누기는 무료)</h5><ul><li><strong>페이지 정리</strong> — 고르기, 순서 바꾸기, 회전, 빼기 — 와 이미지로 바꾸기, 암호 걸기와 해제</li><li>스캔한 PDF의 텍스트 인식, 이미지와 Word 파일을 PDF로 변환</li><li><strong>PDF 전체 번역</strong> — 아무것도 컴퓨터 밖으로 나가지 않음</li></ul><h5>책</h5><ul><li><strong>책 읽기 전부</strong> — EPUB, MOBI, AZW, AZW3, PRC, FB2, 만화(CBZ, CBR), 종이와 밤의 종이 보기 포함</li><li>EPUB·PDF·FB2 간 변환, MOBI·AZW·AZW3·PRC를 EPUB로, 만화를 PDF·EPUB·CBZ로</li><li><strong>책 한 권 전체 번역</strong> — 아무것도 컴퓨터 밖으로 나가지 않음</li><li><strong>오디오북 만들기</strong> — 영어 전자책이나 PDF로 장별 MP3, M4B, 음성이 들어 있는 EPUB를 — 아무것도 컴퓨터 밖으로 나가지 않음</li></ul>",
   // 06/12/2026: a caixa 43 com o vídeo do 3D e as ligações
   "f43_ver": "실제 모습 보기:",
-  "f43_video": "ExplorerFocus 2.3의 3D 보기, 33초 영상"
+  "f43_video": "ExplorerFocus 2.3의 3D 보기, 33초 영상",
+  // 11/12/2026: a 2.3.2: o botão e a caixa 44 dos ícones, e os ficheiros grandes na caixa 23
+  "wn_icones": "🎨 나만의 아이콘",
+  "f44_num": "44 — 아이콘",
+  "f44_h": "폴더, 파일, 드라이브마다 원하는 아이콘을 지정해 한눈에 찾으세요.",
+  "f44_p": "마우스 오른쪽 단추를 누르고 <em>아이콘 변경…</em>을 선택하세요. 사용하는 언어로 이름을 검색하거나 범주를 고르면 됩니다. 아이콘은 모든 프로필에서 같고, 이름을 바꾸거나 옮겨도 폴더나 파일을 따라갑니다. <em>원래 아이콘으로 되돌리기</em>로 없앨 수 있습니다.",
+  "f44_p2": "열린 금고 안에서는 아이콘이 금고 자체에 암호화되어 저장됩니다.",
+  "f44_mark": "무료 · 폴더 · 파일 · 드라이브 · 모든 프로필",
+  "f23_p2": "<strong>큰 파일</strong>은 파일당 최대 250GB까지 나누어 업로드합니다. 연결이 잠깐 끊겨도 멈춘 곳부터 이어서 올리고, 취소하면 클라우드에 아무것도 남지 않습니다."
 };

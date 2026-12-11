@@ -604,5 +604,13 @@ window.I18N["zh-TW"] = {
   "pr_prem_groups5": "<h5>保險庫</h5><ul><li><strong>建立加密保險庫</strong> — 檔名和內容都加密，每個保險庫都有「Recycle Bin」（最多保留 30 天）。開啟保險庫免費</li></ul><h5>整理</h5><ul><li>依日期<strong>整理相片和影片</strong>，以及<strong>批次重新命名</strong></li></ul><h5>3D</h5><ul><li><strong>3D 檢視</strong>的圖片和影片，沒有浮水印</li></ul><h5>壓縮檔</h5><ul><li>建立帶密碼的 ZIP 和 RAR 壓縮檔 — RAR 還會鎖住檔名。不加密碼壓縮是免費的</li></ul><h5>聽寫</h5><ul><li><strong>字幕</strong> — 產生（一部影片或整部影集）、翻譯，以及在影片播放時即時顯示</li><li><strong>轉寫錄音</strong> — 輸出為文字、Word、PDF 或字幕 — 以及聽寫輸出為 Word、PDF 或譯成其他語言</li></ul><h5>遠端存取</h5><ul><li>多個連線和所有操作，以及連線到 WebDAV、Dropbox 和 OneDrive（免費版：一個 SFTP、FTP 或 FTPS 連線，僅能檢視）</li></ul><h5>錄製與掃描</h5><ul><li>螢幕錄製沒有浮水印、沒有 15 秒上限，而且有聲音（麥克風＋系統），並可加開場卡、結尾卡、文字橫幅和音樂</li><li>為影片錄旁白（voice over），以及攝影機錄影沒有浮水印</li><li>多頁掃描，支援自動送稿器（ADF），而且沒有浮水印</li></ul><h5>音訊</h5><ul><li>音量、標準化、變速不變調、淡入淡出、移除靜音和縮短停頓</li></ul><h5>影片</h5><ul><li>調整顏色、黑白、速度、淡入淡出和聲音；裁剪、鏡像和加上浮水印</li><li>轉換或縮小、製作 GIF、倒放、加入聲音或轉換為立體聲</li></ul><h5>圖片</h5><ul><li>遮蓋隱私內容（人臉、電子郵件、電話號碼、IBAN、稅號和卡號）、複製文字、拼接或拆分圖片、讓背景變透明，以及增強圖片（濾鏡、色彩）</li></ul><h5>PDF（合併和分割免費）</h5><ul><li><strong>整理頁面</strong> — 選取、調整順序、旋轉和移除 — 並轉成圖片；加密碼或移除密碼</li><li>辨識掃描 PDF 的文字，以及把圖片和 Word 檔案轉換為 PDF</li><li>翻譯整份 PDF，什麼都不會離開電腦</li></ul><h5>書籍</h5><ul><li><strong>完整的電子書閱讀器</strong> — EPUB、MOBI、AZW、AZW3、PRC、FB2 和漫畫（CBZ、CBR），含紙張和夜間紙張檢視</li><li>在 EPUB、PDF 和 FB2 之間轉換，把 MOBI、AZW、AZW3 和 PRC 轉成 EPUB，以及把漫畫轉成 PDF、EPUB 或 CBZ</li><li>翻譯整本書，什麼都不會離開電腦</li><li>把英文電子書或 PDF 做成有聲書——每章一個 MP3、一個 M4B，或內含語音的 EPUB——什麼都不會離開電腦</li></ul>",
   // 06/12/2026: a caixa 43 com o vídeo do 3D e as ligações
   "f43_ver": "看看實際效果：",
-  "f43_video": "ExplorerFocus 2.3 的 3D 檢視，33 秒示範"
+  "f43_video": "ExplorerFocus 2.3 的 3D 檢視，33 秒示範",
+  // 11/12/2026: a 2.3.2: o botão e a caixa 44 dos ícones, e os ficheiros grandes na caixa 23
+  "wn_icones": "🎨 自訂圖示",
+  "f44_num": "44 — 圖示",
+  "f44_h": "為任何資料夾、檔案或磁碟設定專屬圖示，一眼就能找到。",
+  "f44_p": "按右鍵並選擇<em>變更圖示…</em>：用你的語言依名稱搜尋，或選擇一個類別。圖示在所有設定檔中都相同，資料夾或檔案重新命名或移動時也會跟著走。<em>還原原本的圖示</em>即可移除。",
+  "f44_p2": "在開啟的保險庫中，圖示保存在保險庫本身裡，並經過加密。",
+  "f44_mark": "免費 · 資料夾 · 檔案 · 磁碟 · 所有設定檔",
+  "f23_p2": "<strong>大型檔案</strong>（每個最大 250 GB）分段上傳：連線短暫中斷時，上傳會從中斷處繼續；取消後雲端不會留下任何內容。"
 };

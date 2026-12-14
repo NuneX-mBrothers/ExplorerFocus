@@ -1491,15 +1491,16 @@
   @media (max-width: 560px) {
     [dir="rtl"] .lang-picker { right: auto; left: 12px; }
   }
-  /* 14/12/2026, o João: «os cartões […] já são 40 e tal […] tornam o site muito comprido». Ficam inteiros, à cabeça, só os
-     quatro em destaque (data-destaque: as 20 línguas, o 3D, a pré-visualização e o Renomear em lote, por esta ordem). Os
-     outros ficam COMPACTOS (o número, os selos, a frase principal e a linha das specs) e o resto abre numa janelinha por
+  /* 14/12/2026, o João: «os cartões […] já são 40 e tal […] tornam o site muito comprido». A ordem (14/12, ~10:00, o João):
+     primeiro os cartões 01 a 06 (data-topo), compactos; depois, inteiros, as 20 línguas e, lado a lado no ecrã largo, o 3D
+     e o Renomear em lote (data-destaque); depois o resto. Os compactos (o número, os selos, a frase principal e a linha das specs) e o resto abre numa janelinha por
      cima: ao passar o rato, ou com o botão «+» (no telefone, com um toque). A classe `compacto` e a `.feat-det` são postas
      pelo script; sem JS a página fica como era. Os textos não mudam: nenhuma chave nova nas 20 línguas. */
-  .features .feat[data-destaque="1"] { order: -4; }
-  .features .feat[data-destaque="2"] { order: -3; }
-  .features .feat[data-destaque="3"] { order: -2; }
-  .features .feat[data-destaque="4"] { order: -1; }
+  .features .feat[data-topo] { order: -4; }
+  .features .feat[data-destaque="1"] { order: -3; }
+  .features .feat[data-destaque="2"] { order: -2; }
+  .features .feat[data-destaque="3"] { order: -1; }
+  @media (min-width: 1101px) { .features #feat43, .features #feat41 { grid-column: span 6; } }
   .features .feat.compacto { grid-column: span 4; padding: 24px 26px 26px; overflow: visible; cursor: pointer; }
   .features .feat.compacto .pad { padding: 0; }
   .features .feat.compacto .num { margin-bottom: 12px; padding-inline-end: 34px; }
@@ -1517,7 +1518,27 @@
   /* Aberta só por passar o rato, a caixa deixa o rato passar para o cartão de baixo (fecha-se ao sair deste); um clique
      ou o «+» fixam-na, e aí já se rola e se clica lá dentro. */
   .features .feat.compacto.aberto:not(.fixo) > .feat-det { pointer-events: none; }
-  .features .feat.compacto .feat-det .visual { margin: 16px -26px -22px; border-radius: 0 0 10px 10px; }
+  .features .feat.compacto .feat-det .visual,
+  .features .feat.compacto .feat-det .preview-demo { margin: 16px -26px -22px; border-radius: 0 0 10px 10px; }
+  /* O Renomear em lote ao lado do 3D (só no ecrã largo, classe `resumido`, posta pelo script): mostra o que cabe na altura
+     do 3D e desvanece; ao passar o rato, ou com o «+», abre por cima dos dois o cartão inteiro, tal como era. */
+  .features .feat.resumido { cursor: pointer; }
+  .features .feat.resumido > .feat-corpo {
+    position: absolute; inset: 32px; overflow: hidden;
+    -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 110px), transparent);
+            mask-image: linear-gradient(to bottom, #000 calc(100% - 110px), transparent);
+  }
+  .features .feat.resumido .num { padding-inline-end: 34px; }
+  .features .feat.resumido.aberto { z-index: 40; }
+  .features .feat.resumido.aberto > .feat-corpo {
+    inset: auto; top: -1px; inset-inline-end: -1px; width: calc(200% + 2px); z-index: 41; cursor: auto;
+    overflow: visible; -webkit-mask-image: none; mask-image: none;
+    padding: 32px; background: var(--bg-1); border: 1px solid var(--accent-soft); border-radius: 10px;
+    box-shadow: 0 22px 60px -14px rgba(0,0,0,.65);
+  }
+  .features .feat.resumido.aberto:not(.fixo) > .feat-corpo { pointer-events: none; }
+  .features .feat.resumido > .feat-mais { z-index: 42; }
+  .features .feat:not(.compacto):not(.resumido) > .feat-mais { display: none; }
   .features .feat-mais {
     position: absolute; top: 18px; inset-inline-end: 18px; width: 26px; height: 26px; padding: 0;
     display: grid; place-items: center; border-radius: 6px; cursor: pointer;
@@ -1963,7 +1984,7 @@
 
 <section class="features">
 
-  <div class="feat hero-card w8">
+  <div class="feat hero-card w8" data-topo>
     <div class="pad">
       <div class="num"><span data-i18n="f01_num">01 — प्रोफ़ाइल</span><a class="badge-free" href="#free" data-i18n="badge_free">मुफ़्त</a></div>
       <h3 data-i18n="f01_h">संदर्भ के हिसाब से कई टैब। हर प्रोफ़ाइल अपना ही दृश्य है, अपने ट्री, अपने फ़िल्टर और अपनी स्थिति के साथ।</h3>
@@ -1976,14 +1997,14 @@
     </div>
   </div>
 
-  <div class="feat w4">
+  <div class="feat w4" data-topo>
     <div class="num"><span data-i18n="f02_num">02 — ट्री</span><a class="badge-free" href="#free" data-i18n="badge_free">मुफ़्त</a></div>
     <h3 data-i18n="f02_h">अपनी पसंद के ट्री।</h3>
     <p data-i18n-html="f02_p">कौन-सी जड़ें देखनी हैं, यह आप ख़ुद तय करते हैं। फ़ाइल सिस्टम और <em>रजिस्ट्री</em> साथ-साथ। ऐसी कोई साइडबार नहीं जो उन चीज़ों से भरी हो जिन्हें आप कभी नहीं खोलते।</p>
     <div class="feat-mark" data-i18n="f02_mark">फ़ोल्डर + रजिस्ट्री</div>
   </div>
 
-  <div class="feat w6">
+  <div class="feat w6" data-topo>
     <div class="num"><span data-i18n="f03_num">03 — खोज</span><a class="badge-free" href="#free" data-i18n="badge_free">मुफ़्त</a></div>
     <h3 data-i18n="f03_h">कई पैटर्न की खोज, वाइल्डकार्ड कहीं भी।</h3>
     <p data-i18n-html="f03_p"><code style="font-family:var(--font-mono);background:var(--bg-2);padding:1px 6px;border-radius:2px;color:var(--accent);">*.cs *.json</code> लिखिए और OR का मतलब मिलेगा। <em>?</em>onfig.json, Test*Run.cs — सब चलता है।</p>
@@ -1991,14 +2012,14 @@
     <div class="feat-mark" data-i18n="f03_mark2">वाइल्डकार्ड · भीतरी regex · रिमोट फ़ोल्डर · आर्काइव · केवल इसी फ़ोल्डर में</div>
   </div>
 
-  <div class="feat w6">
+  <div class="feat w6" data-topo>
     <div class="num"><span data-i18n="f04_num">04 — वैश्विक खोज</span><a class="badge-free" href="#free" data-i18n="badge_free">मुफ़्त</a></div>
     <h3 data-i18n="f04_h">प्रोफ़ाइलों के आर-पार खोज, पर आपकी साफ़ सहमति से।</h3>
     <p data-i18n="f04_p2">टैब पर राइट-क्लिक → “वैश्विक खोज में शामिल करें”। बिंदु (●/○) बताता है कौन अंदर है। नतीजे सीधे ExplorerFocus में ही खुलते हैं — इसी खिड़की में या नई में, चुनी हुई फ़ाइल पर।</p>
     <div class="feat-mark" data-i18n="f04_mark2">सहमति से · यहीं या नई खिड़की में खुलता है</div>
   </div>
 
-  <div class="feat hero-card w12" data-destaque="3">
+  <div class="feat hero-card w12" data-topo data-janela="larga">
     <div class="pad">
       <div class="num"><span data-i18n="f05_num">05 — पूर्वावलोकन</span><a class="badge-free" href="#free" data-i18n="badge_free">मुफ़्त</a></div>
       <h3 data-i18n="f05_h">भरपूर पूर्वावलोकन पैनल। हर तरह की फ़ाइल अपने सबसे अच्छे रूप में।</h3>
@@ -2032,7 +2053,7 @@
     </div>
   </div>
 
-  <div class="feat w6">
+  <div class="feat w6" data-topo>
     <div class="num"><span data-i18n="f06_num">06 — फ़ाइल क्रियाएँ</span><a class="badge-free" href="#free" data-i18n="badge_free">मुफ़्त</a></div>
     <h3 data-i18n="f06_h">कॉपी, स्थानांतरण, हटाना — असली जानकारी के साथ।</h3>
     <p data-i18n-html="f06_p">एक तैरती खिड़की <em>हर फ़ाइल का मीटर</em>, असली गति, बचा समय और कुल गिनती दिखाती है। रोकिए, फिर चलाइए, रद्द कीजिए। एक साथ 6 क्रियाएँ तक। यह चलता रहे, आप अपना जीवन जिएँ।</p>
@@ -2409,7 +2430,7 @@
 
   <!-- 30/11/2026: a 2.2.12, o «Renomear em lote» (PREMIUM, a família «Organizar»; o João: «uma lista intensiva daquilo que ele
        faz»). Os factos são os da engenharia (ENG_EF-000655 a 665). -->
-  <div class="feat w12" id="feat41" data-destaque="4">
+  <div class="feat w12" id="feat41" data-destaque="3" data-resumo>
     <div class="num"><span data-i18n="f41_num">41 — बैच में नाम बदलें</span><a class="badge-pro" href="#premium" data-i18n="badge_pro">PREMIUM</a></div>
     <h3 data-i18n="f41_h">कई फ़ाइलें, एक साथ नए नाम, बदलने से पहले ही सामने।</h3>
     <p data-i18n-html="f41_p5">दो या ज़्यादा फ़ाइलें चिह्नित करें, और बार का <strong>“व्यवस्थित करें”</strong> बटन जल उठता है: <strong>“बैच में नाम बदलें…”</strong> विंडो खोलता है। यह राइट-क्लिक → “व्यवस्थित करें” → “बैच में नाम बदलें…” में भी है, या Ctrl+F2 दबाएँ। बाईं ओर मौजूदा नाम, दाईं ओर नए नाम, जो नियम बदलने के साथ-साथ बदलते जाते हैं; जो हटता है वह लाल में, और जो जुड़ता है वह हरे में।</p>
@@ -3533,6 +3554,35 @@
     cartoes.push(f);
   });
   if (!cartoes.length) return;
+  var topo = cartoes.filter(function (f) { return f.hasAttribute('data-topo'); });
+  var resto = cartoes.filter(function (f) { return !f.hasAttribute('data-topo'); });
+
+  /* O Renomear em lote (data-resumo): o conteúdo vai para uma .feat-corpo; só no ecrã largo, onde fica ao lado do 3D, o
+     cartão ganha a classe `resumido` (o CSS corta-o à altura do 3D e abre-o inteiro por cima). Fora disso fica como era. */
+  var largo = window.matchMedia('(min-width: 1101px)'), medio = window.matchMedia('(min-width: 641px)');
+  var resumos = [];
+  Array.prototype.forEach.call(sec.querySelectorAll(':scope > .feat[data-resumo]'), function (f) {
+    var corpo = document.createElement('div');
+    corpo.className = 'feat-corpo';
+    while (f.firstChild) corpo.appendChild(f.firstChild);
+    f.appendChild(corpo);
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'feat-mais';
+    b.textContent = '+';
+    var h = f.querySelector('h3');
+    b.setAttribute('aria-label', h ? h.textContent.trim() : '+');
+    b.setAttribute('aria-expanded', 'false');
+    f.insertBefore(b, f.firstChild);
+    resumos.push(f);
+  });
+  function acertarResumos() {
+    resumos.forEach(function (f) {
+      if (aberto === f) fechar();
+      f.classList.toggle('resumido', largo.matches);
+    });
+  }
+  function ativo(f) { return f.classList.contains('compacto') || f.classList.contains('resumido'); }
 
   var aberto = null, temporizador = null;
   function fechar() {
@@ -3551,6 +3601,13 @@
     var vw = document.documentElement.clientWidth, vh = window.innerHeight, r = f.getBoundingClientRect();
     var w = Math.min(680, vw - 24);
     var x = rtl ? r.right - w : r.left;
+    /* A pré-visualização (data-janela="larga") abre com a largura da grelha toda, como era o cartão inteiro. */
+    if (f.getAttribute('data-janela') === 'larga') {
+      var sr = sec.getBoundingClientRect(), cs = getComputedStyle(sec);
+      var gl = sr.left + parseFloat(cs.paddingLeft), gw = sr.width - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+      w = Math.min(gw, vw - 24);
+      x = gl;
+    }
     x = Math.max(12, Math.min(x, vw - 12 - w));
     det.style.width = w + 'px';
     det.style.left = (x - r.left) + 'px';
@@ -3566,9 +3623,10 @@
       return;
     }
     fechar();
-    var det = f.querySelector(':scope > .feat-det');
+    if (!ativo(f)) return;
+    var det = f.querySelector(':scope > .feat-det, :scope > .feat-corpo');
     if (!det) return;
-    posicionar(f);
+    if (f.classList.contains('compacto')) posicionar(f);
     f.classList.add('aberto');
     if (fixo) f.classList.add('fixo');
     var b = f.querySelector('.feat-mais');
@@ -3577,9 +3635,10 @@
     aberto = f;
   }
 
-  cartoes.forEach(function (f) {
+  cartoes.concat(resumos).forEach(function (f) {
     if (temRato) {
       f.addEventListener('mouseenter', function () {
+        if (!ativo(f)) return;
         clearTimeout(temporizador);
         temporizador = setTimeout(function () { abrir(f); }, 220);
       });
@@ -3589,8 +3648,9 @@
       });
     }
     f.addEventListener('click', function (e) {
+      if (!ativo(f)) return;
       if (e.target.closest('a')) return;
-      if (e.target.closest('.feat-det')) return;
+      if (e.target.closest('.feat-det') || (aberto === f && e.target.closest('.feat-corpo'))) return;
       clearTimeout(temporizador);
       var fixo = f.classList.contains('fixo');
       if (aberto === f && fixo && (!temRato || e.target.closest('.feat-mais'))) fechar(); else abrir(f, true);
@@ -3614,23 +3674,27 @@
   /* No telefone a barra do endereço aparece e some ao rolar, e isso também é um «resize»: só a largura fecha a caixa. */
   var largura = window.innerWidth;
   window.addEventListener('resize', function () {
-    if (window.innerWidth !== largura) { largura = window.innerWidth; fechar(); } else if (aberto) posicionar(aberto);
+    if (window.innerWidth !== largura) { largura = window.innerWidth; fechar(); }
+    else if (aberto && aberto.classList.contains('compacto')) posicionar(aberto);
   });
   var pedido = false;
   window.addEventListener('scroll', function () {
     if (!aberto || pedido) return;
     pedido = true;
-    requestAnimationFrame(function () { pedido = false; if (aberto) posicionar(aberto); });
+    requestAnimationFrame(function () { pedido = false; if (aberto && aberto.classList.contains('compacto')) posicionar(aberto); });
   }, { passive: true });
 
-  /* Sem buracos na grelha: a última fila dos compactos estica o último cartão até ao fim (3 colunas no ecrã largo, 2 no
-     médio, 1 no telefone; as mesmas fronteiras do CSS). */
-  var largo = window.matchMedia('(min-width: 1101px)'), medio = window.matchMedia('(min-width: 641px)');
+  /* Sem buracos na grelha: a última fila de cada grupo de compactos (os de cima, 01 a 06, e os de baixo) estica o último
+     cartão até ao fim (3 colunas no ecrã largo, 2 no médio, 1 no telefone; as mesmas fronteiras do CSS). */
   function acertarFim() {
     var col = largo.matches ? 3 : (medio.matches ? 2 : 1);
-    var ultimo = cartoes[cartoes.length - 1];
-    var resto = cartoes.length % col;
-    ultimo.style.gridColumn = resto ? 'span ' + (12 - (resto - 1) * (12 / col)) : '';
+    [topo, resto].forEach(function (g) {
+      if (!g.length) return;
+      var ultimo = g[g.length - 1];
+      var sobra = g.length % col;
+      ultimo.style.gridColumn = sobra ? 'span ' + (12 - (sobra - 1) * (12 / col)) : '';
+    });
+    acertarResumos();
   }
   acertarFim();
   [largo, medio].forEach(function (m) {
@@ -3641,7 +3705,7 @@
   function abrirPorHash(hash, espera) {
     if (!hash || hash.indexOf('#feat') !== 0) return;
     var f = document.getElementById(hash.slice(1));
-    if (!f || !f.classList.contains('compacto')) return;
+    if (!f || !ativo(f)) return;
     setTimeout(function () { abrir(f, true); }, espera);
   }
   document.addEventListener('click', function (e) {

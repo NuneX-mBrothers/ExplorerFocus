@@ -327,6 +327,7 @@ window.I18N.en = {
   "wn_vault": "🔒 The vaults",
   "vt_num": "§ 02 · The vault",
   "vt_title": "Encrypted, and still just <em>folders</em>.",
+  "vt_teaser": "Turn your Windows folders into <em>encrypted</em> information that only your password can open.",
   "vt_blurb": "A vault is a set of encrypted files on disk — file names, folder names and contents, all of it. Open it with your password and the tree, the preview, the search and the file operations work exactly as they always did, over content decrypted on the fly. Close it, and what is left on the disk is <strong>unreadable names and bytes without meaning</strong>.",
   "vt_fed_ic": "ONE, OR A THOUSAND",
   "vt_fed_h": "Vaults are objects",
@@ -445,6 +446,7 @@ window.I18N.en = {
   "ou_sub_ic": "SUBTITLES",
   "ou_tiers": "<a class=\"free-word\" href=\"#free\">Free</a>: dictating to .txt, on the 🎤. <a class=\"prem-word\" href=\"#premium\">PREMIUM</a>: subtitles, live subtitles, the batch, transcribing to Word, PDF and subtitles, and every translation.",
   "ou_title": "One translator for <em>everything</em>.",
+  "ou_teaser": "Subtitles in another language, even while the film plays; recordings turned into text; whole books translated. All on the computer itself.",
   "ou_trn": "The text of a recording, as text, Word, PDF or subtitles — even when more than one language is spoken. And on the 🎤, <em>Record and transcribe</em> writes down what is said, as you speak.",
   "ou_trn_h": "From sound to text.",
   "ou_trn_ic": "TRANSCRIBE AND DICTATE",
@@ -463,6 +465,7 @@ window.I18N.en = {
   // 17/11/2026: a versão dos audiolivros (a secção nova, a faixa, a descrição, as listas, a Stack)
   "au_num": "§ 01 · Audiobooks",
   "au_title": "Turn your e-books into <em>audiobooks</em>.",
+  "au_teaser": "English e-books and PDFs read aloud for free, with 28 natural voices, and audiobooks for the phone and the car.",
   "au_blurb": "Listen wherever you like: in the car, on your phone, at home or at your computer. ExplorerFocus reads English e-books and PDFs aloud with 28 natural voices, right on your PC, and your books are never uploaded.",
   "au_now_ic": "LISTEN NOW",
   "au_now_h": "In a few seconds, free.",

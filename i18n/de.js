@@ -327,6 +327,7 @@ window.I18N.de = {
   "wn_vault": "🔒 Die Tresore",
   "vt_num": "§ 02 · Der Tresor",
   "vt_title": "Verschlüsselt, und trotzdem nur <em>Ordner</em>.",
+  "vt_teaser": "Verwandle deine Windows-Ordner in <em>verschlüsselte</em> Daten, die nur dein Passwort öffnen kann.",
   "vt_blurb": "Ein Tresor ist eine Menge verschlüsselter Dateien auf der Platte — Dateinamen, Ordnernamen und Inhalte, alles davon. Öffne ihn mit deinem Passwort, und der Baum, die Vorschau, die Suche und die Dateioperationen arbeiten genau wie immer, über Inhalte, die im Vorbeigehen entschlüsselt werden. Schließe ihn, und auf der Platte bleiben <strong>unlesbare Namen und Bytes ohne Bedeutung</strong>.",
   "vt_fed_ic": "EINER, ODER TAUSEND",
   "vt_fed_h": "Tresore sind Objekte",
@@ -445,6 +446,7 @@ window.I18N.de = {
   "ou_sub_ic": "UNTERTITEL",
   "ou_tiers": "<a class=\"free-word\" href=\"#free\">Kostenlos</a>: Diktieren in .txt, am 🎤. <a class=\"prem-word\" href=\"#premium\">PREMIUM</a>: die Untertitel, die Live-Untertitel, der Stapel, Transkribieren in Word, PDF und Untertitel, und alle Übersetzungen.",
   "ou_title": "Ein Übersetzer für <em>alles</em>.",
+  "ou_teaser": "Untertitel in einer anderen Sprache, sogar während der Film läuft; Aufnahmen als Text; ganze Bücher übersetzt. Alles auf dem Computer selbst.",
   "ou_trn": "Der Text einer Aufnahme, als Text, Word, PDF oder Untertitel — auch wenn mehr als eine Sprache gesprochen wird. Und am 🎤 schreibt <em>Aufnehmen und transkribieren</em> auf, was gesagt wird, während gesprochen wird.",
   "ou_trn_h": "Vom Ton zum Text.",
   "ou_trn_ic": "TRANSKRIBIEREN UND DIKTIEREN",
@@ -463,6 +465,7 @@ window.I18N.de = {
   // 17/11/2026: a versão dos audiolivros (a secção nova, a faixa, a descrição, as listas, a Stack)
   "au_num": "§ 01 · Hörbücher",
   "au_title": "Ihre E-Books als <em>Hörbücher</em>.",
+  "au_teaser": "Englische E-Books und PDFs kostenlos vorgelesen, mit 28 natürlichen Stimmen, und Hörbücher fürs Handy und fürs Auto.",
   "au_blurb": "Hören Sie, wo Sie wollen: im Auto, auf dem Handy, zu Hause oder am Computer. ExplorerFocus liest englische E-Books und PDFs mit 28 natürlichen Stimmen vor, direkt auf Ihrem PC, und Ihre Bücher werden nie hochgeladen.",
   "au_now_ic": "SOFORT HÖREN",
   "au_now_h": "In wenigen Sekunden, kostenlos.",

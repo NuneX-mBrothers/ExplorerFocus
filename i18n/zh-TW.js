@@ -331,6 +331,7 @@ window.I18N["zh-TW"] = {
   "wn_vault": "🔒 保險庫",
   "vt_num": "§ 02 · 保險庫",
   "vt_title": "經過加密，卻依然只是<em>資料夾</em>。",
+  "vt_teaser": "把你的 Windows 資料夾變成<em>加密</em>的資訊，只有你的密碼才能打開。",
   "vt_blurb": "保險庫是磁碟上一組加密的檔案 — 檔名、資料夾名稱和內容，全都在內。用密碼打開它，樹狀清單、預覽、搜尋和檔案操作就和以往完全一樣，作用在即時解密的內容上。關上它，磁碟上剩下的是<strong>讀不懂的名稱和沒有意義的位元組</strong>。",
   "vt_fed_ic": "一個，或一千個",
   "vt_fed_h": "保險庫就是物件",
@@ -449,6 +450,7 @@ window.I18N["zh-TW"] = {
   "ou_sub_ic": "字幕",
   "ou_tiers": "<a class=\"free-word\" href=\"#free\">免費</a>：在 🎤 中口述成 .txt。<a class=\"prem-word\" href=\"#premium\">PREMIUM</a>：字幕、即時字幕、批次、轉寫為 Word、PDF 和字幕，以及所有翻譯。",
   "ou_title": "一個翻譯器，翻譯<em>一切</em>。",
+  "ou_teaser": "其他語言的字幕，電影播放時也可以；錄音變成文字；整本書翻譯。全部在電腦本機上完成。",
   "ou_trn": "把錄音轉成文字、Word、PDF 或字幕——即使說了不只一種語言。在 🎤 中，<em>錄音並轉寫</em> 會邊說邊把話寫下來。",
   "ou_trn_h": "從聲音到文字。",
   "ou_trn_ic": "轉寫和聽寫",
@@ -467,6 +469,7 @@ window.I18N["zh-TW"] = {
   // 17/11/2026: a versão dos audiolivros (a secção nova, a faixa, a descrição, as listas, a Stack)
   "au_num": "§ 01 · 有聲書",
   "au_title": "把你的電子書變成<em>有聲書</em>。",
+  "au_teaser": "英文電子書和 PDF 免費朗讀，28 種自然語音，還能做成有聲書，帶到手機上、車裡聽。",
   "au_blurb": "隨處聆聽：在車上、在手機上、在家裡或在電腦前。ExplorerFocus 用 28 種自然的語音朗讀英文電子書和 PDF，就在你自己的電腦上，你的書永遠不會被上傳。",
   "au_now_ic": "立即聆聽",
   "au_now_h": "幾秒內開始，免費。",

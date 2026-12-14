@@ -331,6 +331,7 @@ window.I18N.br = {
   "wn_vault": "🔒 Os cofres",
   "vt_num": "§ 02 · O cofre",
   "vt_title": "Cifrado, e mesmo assim só <em>pastas</em>.",
+  "vt_teaser": "Transforme suas pastas do Windows em informação <em>cifrada</em>, que só a sua senha abre.",
   "vt_blurb": "Um cofre é um conjunto de arquivos cifrados no disco — nomes de arquivos, nomes de pastas e conteúdos, tudo. Abra-o com a sua senha e a árvore, a pré-visualização, a busca e as operações com arquivos funcionam exatamente como sempre, sobre conteúdo decifrado na hora. Feche-o, e o que fica no disco são <strong>nomes ilegíveis e bytes sem significado</strong>.",
   "vt_fed_ic": "UM, OU MIL",
   "vt_fed_h": "Cofres são objetos",
@@ -449,6 +450,7 @@ window.I18N.br = {
   "ou_sub_ic": "LEGENDAS",
   "ou_tiers": "<a class=\"free-word\" href=\"#free\">Grátis</a>: ditar para .txt, no 🎤. <a class=\"prem-word\" href=\"#premium\">PREMIUM</a>: as legendas, as legendas ao vivo, o lote, transcrever para Word, PDF e legendas, e todas as traduções.",
   "ou_title": "Um só tradutor para <em>tudo</em>.",
+  "ou_teaser": "Legendas em outro idioma, até com o filme rodando; gravações transformadas em texto; livros inteiros traduzidos. Tudo no próprio computador.",
   "ou_trn": "O texto de uma gravação, em texto, Word, PDF ou legendas, mesmo quando se fala mais de um idioma. E no 🎤, <em>Gravar e transcrever</em> escreve o que é dito, enquanto você fala.",
   "ou_trn_h": "Do áudio ao texto.",
   "ou_trn_ic": "TRANSCREVER E DITAR",
@@ -467,6 +469,7 @@ window.I18N.br = {
   // 17/11/2026: a versão dos audiolivros (a secção nova, a faixa, a descrição, as listas, a Stack)
   "au_num": "§ 01 · Audiolivros",
   "au_title": "Seus e-books viram <em>audiolivros</em>.",
+  "au_teaser": "E-books e PDFs em inglês lidos em voz alta, de graça, com 28 vozes naturais, e audiolivros para o celular e o carro.",
   "au_blurb": "Ouça onde quiser: no carro, no celular, em casa ou no computador. O ExplorerFocus lê em voz alta e-books e PDFs em inglês, com 28 vozes naturais, no seu próprio PC, e seus livros nunca são enviados para lugar nenhum.",
   "au_now_ic": "OUVIR AGORA",
   "au_now_h": "Em poucos segundos, grátis.",

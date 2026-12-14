@@ -327,6 +327,7 @@ window.I18N.es = {
   "wn_vault": "🔒 Las bóvedas",
   "vt_num": "§ 02 · La bóveda",
   "vt_title": "Cifrada, y aun así solo <em>carpetas</em>.",
+  "vt_teaser": "Convierte tus carpetas de Windows en información <em>cifrada</em> que solo tu contraseña puede abrir.",
   "vt_blurb": "Una bóveda es un conjunto de archivos cifrados en el disco — nombres de archivo, nombres de carpeta y contenidos, todo ello. Se abre con tu contraseña y el árbol, la vista previa, la búsqueda y las operaciones con archivos funcionan exactamente como siempre, sobre contenido descifrado al vuelo. Se cierra, y lo que queda en el disco son <strong>nombres ilegibles y bytes sin significado</strong>.",
   "vt_fed_ic": "UNA, O MIL",
   "vt_fed_h": "Las bóvedas son objetos",
@@ -445,6 +446,7 @@ window.I18N.es = {
   "ou_sub_ic": "SUBTÍTULOS",
   "ou_tiers": "<a class=\"free-word\" href=\"#free\">Gratis</a>: dictar a .txt, en el 🎤. <a class=\"prem-word\" href=\"#premium\">PREMIUM</a>: los subtítulos, los subtítulos en directo, el lote, transcribir a Word, PDF y subtítulos, y todas las traducciones.",
   "ou_title": "Un solo traductor para <em>todo</em>.",
+  "ou_teaser": "Subtítulos en otro idioma, incluso con la película en marcha; grabaciones pasadas a texto; libros enteros traducidos. Todo en el propio ordenador.",
   "ou_trn": "El texto de una grabación, en texto, Word, PDF o subtítulos, incluso cuando se habla más de un idioma. Y en el 🎤, <em>Grabar y transcribir</em> escribe lo que se dice, a medida que se habla.",
   "ou_trn_h": "Del sonido al texto.",
   "ou_trn_ic": "TRANSCRIBIR Y DICTAR",
@@ -463,6 +465,7 @@ window.I18N.es = {
   // 17/11/2026: a versão dos audiolivros (a secção nova, a faixa, a descrição, as listas, a Stack)
   "au_num": "§ 01 · Audiolibros",
   "au_title": "Tus e-books, convertidos en <em>audiolibros</em>.",
+  "au_teaser": "E-books y PDF en inglés leídos en voz alta, gratis, con 28 voces naturales, y audiolibros para el móvil y el coche.",
   "au_blurb": "Escucha donde quieras: en el coche, en el móvil, en casa o en el ordenador. ExplorerFocus lee en voz alta e-books y PDF en inglés con 28 voces naturales, en tu propio PC, y tus libros nunca se suben a ninguna parte.",
   "au_now_ic": "ESCUCHAR YA",
   "au_now_h": "En pocos segundos, gratis.",

@@ -327,6 +327,7 @@ window.I18N.fr = {
   "wn_vault": "🔒 Les coffres",
   "vt_num": "§ 02 · Le coffre",
   "vt_title": "Chiffré, et pourtant de simples <em>dossiers</em>.",
+  "vt_teaser": "Transformez vos dossiers Windows en informations <em>chiffrées</em>, que seul votre mot de passe peut ouvrir.",
   "vt_blurb": "Un coffre est un ensemble de fichiers chiffrés sur le disque — noms de fichiers, noms de dossiers et contenus, tout y passe. Ouvrez-le avec votre mot de passe et l'arborescence, l'aperçu, la recherche et les opérations sur fichiers fonctionnent exactement comme avant, sur du contenu déchiffré à la volée. Fermez-le, et il ne reste sur le disque que <strong>des noms illisibles et des octets sans signification</strong>.",
   "vt_fed_ic": "UN, OU MILLE",
   "vt_fed_h": "Les coffres sont des objets",
@@ -445,6 +446,7 @@ window.I18N.fr = {
   "ou_sub_ic": "SOUS-TITRES",
   "ou_tiers": "<a class=\"free-word\" href=\"#free\">Gratuit</a> : dicter en .txt, sur le 🎤. <a class=\"prem-word\" href=\"#premium\">PREMIUM</a> : les sous-titres, les sous-titres en direct, le lot, transcrire en Word, PDF et sous-titres, et toutes les traductions.",
   "ou_title": "Un seul traducteur pour <em>tout</em>.",
+  "ou_teaser": "Des sous-titres dans une autre langue, même pendant le film ; des enregistrements mis en texte ; des livres entiers traduits. Le tout sur l'ordinateur lui-même.",
   "ou_trn": "Le texte d'un enregistrement, en texte, Word, PDF ou sous-titres, même quand on parle plus d'une langue. Et sur le 🎤, <em>Enregistrer et transcrire</em> écrit ce qui se dit, au fur et à mesure.",
   "ou_trn_h": "Du son au texte.",
   "ou_trn_ic": "TRANSCRIRE ET DICTER",
@@ -463,6 +465,7 @@ window.I18N.fr = {
   // 17/11/2026: a versão dos audiolivros (a secção nova, a faixa, a descrição, as listas, a Stack)
   "au_num": "§ 01 · Livres audio",
   "au_title": "Vos livres numériques en <em>livres audio</em>.",
+  "au_teaser": "Des livres numériques et des PDF en anglais lus à voix haute, gratuitement, avec 28 voix naturelles, et des livres audio pour le téléphone et la voiture.",
   "au_blurb": "Écoutez où vous voulez : en voiture, sur votre téléphone, chez vous ou devant l'ordinateur. ExplorerFocus lit à voix haute les livres numériques et les PDF en anglais avec 28 voix naturelles, sur votre PC, et vos livres ne sont jamais envoyés nulle part.",
   "au_now_ic": "ÉCOUTER TOUT DE SUITE",
   "au_now_h": "En quelques secondes, gratuitement.",

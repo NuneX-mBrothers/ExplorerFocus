@@ -1496,8 +1496,10 @@
      e o Renomear em lote (data-destaque); depois o resto. Os compactos (o número, os selos, a frase principal e a linha das specs) e o resto abre numa janelinha por
      cima: ao passar o rato, ou com o botão «+» (no telefone, com um toque). A classe `compacto` e a `.feat-det` são postas
      pelo script; sem JS a página fica como era. Os textos não mudam: nenhuma chave nova nas 20 línguas. */
-  .features .feat[data-topo] { order: -5; }
-  .features #vault { order: -4; }
+  .features .feat[data-topo] { order: -6; }
+  .features #vault { order: -5; }
+  .features .feat[data-teaser="par"] { order: -4; }
+  @media (min-width: 1101px) { .features .feat[data-teaser="par"] { grid-column: span 6; } }
   .features .feat[data-destaque="1"] { order: -3; }
   .features .feat[data-destaque="2"] { order: -2; }
   .features .feat[data-destaque="3"] { order: -1; }
@@ -1544,12 +1546,34 @@
      passar o rato abre-se por baixo, com a largura da grelha, a secção inteira. A caixa recebe o rato (é comprida, lê-se
      e rola-se a página por cima dela) e fecha quando o rato sai da linha e dela. */
   .features .feat.compacto.linha { grid-column: span 12; }
+  .features .feat.compacto.par { grid-column: span 6; }
+  @media (max-width: 1100px) { .features .feat.compacto.par { grid-column: span 12; } }
+  /* Os cartões-montra (data-teaser: os cofres, o tradutor e os audiolivros): um desenho, o título e uma frase. */
+  .features .teaser-topo { display: flex; align-items: center; gap: 30px; }
+  .features .teaser-txt { flex: 1; min-width: 0; }
+  .features #audiolivros { display: block; scroll-margin-top: 112px; }   /* o endereço antigo dos audiolivros cai no cartão */
+  .features .teaser-topo .vault-lock { width: 84px; margin: -6px 6px -10px 4px; }
+  .features .teaser-arte { width: 104px; height: auto; flex: 0 0 auto; }
+  .features .feat[data-teaser] h3 { font-size: 27px; line-height: 1.2; margin: 0; }
+  .features .feat[data-teaser="linha"] h3 { max-width: 860px; }
+  .features .feat[data-teaser] .teaser-frase { margin: 10px 0 0; color: var(--fg-1); font-size: 14px; line-height: 1.55; }
+  .features .feat[data-teaser] .teaser-lema {
+    font-family: var(--font-display); font-size: 26px; line-height: 1.2; color: var(--fg-0); margin: 0 0 6px;
+  }
+  .features .feat[data-teaser] .teaser-lema em, .features .feat[data-teaser] h3 em { color: var(--accent); }
+  @media (max-width: 640px) {
+    .features .teaser-topo { gap: 18px; }
+    .features .teaser-topo .vault-lock { width: 60px; }
+    .features .teaser-arte { width: 72px; }
+    .features .feat[data-teaser] h3 { font-size: 22px; }
+  }
   .features .feat.compacto.painel.aberto > .feat-det,
   .features .feat.compacto.painel.aberto:not(.fixo) > .feat-det {
     max-height: none; overflow: visible; pointer-events: auto; padding: 34px 36px 36px;
   }
-  .features #vault .vault-lead { color: var(--fg-2); font-size: 13px; line-height: 1.6; margin: 0; }
-  .features #vault p.vault-note { margin-top: 26px; color: var(--fg-2); font-size: 12.5px; line-height: 1.6; }
+  .features .feat[data-teaser] .vault-lead { color: var(--fg-2); font-size: 13px; line-height: 1.6; margin: 0; }
+  .features .feat[data-teaser] .vault-head { margin-bottom: 30px; }
+  .features .feat[data-teaser] p.vault-note { margin-top: 26px; color: var(--fg-2); font-size: 12.5px; line-height: 1.6; }
   .features .feat-mais {
     position: absolute; top: 18px; inset-inline-end: 18px; width: 26px; height: 26px; padding: 0;
     display: grid; place-items: center; border-radius: 6px; cursor: pointer;
@@ -2140,7 +2164,7 @@
 
   <!-- 14/12/2026, o João: «toda a secção dos cofres […] é transformada numa única linha que fica acima das bandeiras […] e
        quando passamos o cursor por cima aparece rigorosamente a mesma informação». A secção passou, tal e qual, para este
-       cartão da grelha (o mesmo id="vault", as mesmas chaves): à vista ficam o número e o título; o resto abre por baixo, com
+       cartão da grelha (o mesmo id="vault", as mesmas chaves): à vista, o cadeado e uma frase (vt_teaser; o título de antes abre a caixa); o resto abre por baixo, com
        a largura da grelha. Sem JS, o cartão mostra tudo. -->
   <!-- ══════════════════════════════════════════════════════════════════════
        COFRE — secção nova, para a versão 2.
@@ -2157,9 +2181,84 @@
          reféns, porque qualquer app compatível os abre. A spec fica por
          atualizar.
        ══════════════════════════════════════════════════════════════════════ -->
-  <div class="feat w12" id="vault" data-cofres data-janela="larga">
-    <div class="num"><span data-i18n="vt_num4">§ 02 · Der Tresor</span><a class="badge-pro" href="#premium" data-i18n="badge_pro">PREMIUM</a></div>
-    <h3 data-i18n-html="vt_title">Verschlüsselt, und trotzdem nur <em>Ordner</em>.</h3>
+  <div class="feat w12" id="vault" data-teaser="linha" data-janela="larga">
+    <div class="teaser-topo">
+      <svg class="vault-lock" viewBox="0 0 200 250" role="img" aria-labelledby="vaultLockTitle">
+          <title id="vaultLockTitle">A padlock</title>
+          <defs>
+            <linearGradient id="vlBody" x1="0" y1="0" x2=".9" y2="1">
+              <stop offset="0" stop-color="#FBE7BC"/>
+              <stop offset=".18" stop-color="#EDBC76"/>
+              <stop offset=".42" stop-color="#C89150"/>
+              <stop offset=".63" stop-color="#8A6230"/>
+              <stop offset=".84" stop-color="#D6A05B"/>
+              <stop offset="1" stop-color="#7A5629"/>
+            </linearGradient>
+            <linearGradient id="vlSide" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0" stop-color="#6B4A22"/>
+              <stop offset="1" stop-color="#B98A47"/>
+            </linearGradient>
+            <linearGradient id="vlShackle" x1=".1" y1="0" x2=".9" y2="1">
+              <stop offset="0" stop-color="#FBE7BC"/>
+              <stop offset=".35" stop-color="#D9A55E"/>
+              <stop offset=".7" stop-color="#8A6230"/>
+              <stop offset="1" stop-color="#C79350"/>
+            </linearGradient>
+            <linearGradient id="vlSpec" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#FFF6E2" stop-opacity=".55"/>
+              <stop offset=".45" stop-color="#FFF6E2" stop-opacity=".10"/>
+              <stop offset="1" stop-color="#FFF6E2" stop-opacity="0"/>
+            </linearGradient>
+            <radialGradient id="vlGlow" cx=".5" cy=".46" r=".6">
+              <stop offset="0" stop-color="#E0A458" stop-opacity=".20"/>
+              <stop offset="1" stop-color="#E0A458" stop-opacity="0"/>
+            </radialGradient>
+            <radialGradient id="vlShadow" cx=".5" cy=".5" r=".5">
+              <stop offset="0" stop-color="#000" stop-opacity=".55"/>
+              <stop offset="1" stop-color="#000" stop-opacity="0"/>
+            </radialGradient>
+          </defs>
+  
+          <ellipse cx="100" cy="152" rx="96" ry="104" fill="url(#vlGlow)"/>
+          <!-- sombra projetada, desviada para a direita porque a luz vem da esquerda -->
+          <ellipse cx="112" cy="240" rx="72" ry="15" fill="url(#vlShadow)"/>
+  
+          <!-- arco: o lado de trás primeiro, mais escuro e desviado, para o laço
+               ter espessura em vez de ser um risco -->
+          <path d="M69 122V90a31 31 0 0 1 62 0v32" fill="none" stroke="#6B4A22" stroke-width="18" stroke-linecap="round"/>
+          <path d="M64 124V90a36 36 0 0 1 72 0v34" fill="none" stroke="url(#vlShackle)" stroke-width="17" stroke-linecap="round"/>
+          <!-- especular do arco: fino, curto, e só onde a luz bate -->
+          <path d="M70 108V92a30 30 0 0 1 26-29" fill="none" stroke="#FFF6E2" stroke-width="3" stroke-linecap="round" opacity=".62"/>
+  
+          <!-- face ESQUERDA (a espessura que a rotação descobre) -->
+          <path d="M34 140 L23 133 V216 L34 224 Z" fill="url(#vlSide)"/>
+          <!-- rebordo de baixo, na sombra -->
+          <path d="M34 224 L23 216 q4 14 18 15 Z" fill="#4A3316"/>
+  
+          <!-- corpo -->
+          <rect x="32" y="118" width="136" height="114" rx="22" fill="url(#vlBody)"/>
+          <!-- especular grande, na diagonal da luz -->
+          <path d="M54 118h34L46 226a22 22 0 0 1-14-20v-66a22 22 0 0 1 22-22Z" fill="url(#vlSpec)"/>
+          <!-- fio de luz no bordo superior-esquerdo, e sombra no oposto -->
+          <path d="M54 118.9h60" stroke="#FFF6E2" stroke-opacity=".55" stroke-width="1.6" stroke-linecap="round"/>
+          <path d="M33 145v50" stroke="#FFF6E2" stroke-opacity=".30" stroke-width="1.4" stroke-linecap="round"/>
+          <path d="M167 150v46" stroke="#3A2810" stroke-opacity=".55" stroke-width="2" stroke-linecap="round"/>
+          <!-- friso gravado -->
+          <rect x="46" y="132" width="108" height="86" rx="13" fill="none" stroke="#5C401E" stroke-opacity=".6"/>
+          <rect x="47.2" y="133.2" width="108" height="86" rx="13" fill="none" stroke="#FBE7BC" stroke-opacity=".16"/>
+  
+          <!-- buraco da fechadura: escuro, com luz no bordo de baixo -->
+          <circle cx="100" cy="164" r="14" fill="#241706"/>
+          <path d="M94.5 172h11l3.5 30h-18Z" fill="#241706"/>
+          <path d="M88 170a14 14 0 0 0 24 0" fill="none" stroke="#FBE7BC" stroke-opacity=".34" stroke-width="1.6"/>
+          <circle cx="100" cy="164" r="14" fill="none" stroke="#3A2810" stroke-opacity=".7"/>
+        </svg>
+      <div class="teaser-txt">
+        <div class="num"><span data-i18n="vt_num4">§ 02 · Der Tresor</span><a class="badge-pro" href="#premium" data-i18n="badge_pro">PREMIUM</a></div>
+        <h3 data-i18n-html="vt_teaser">Verwandle deine Windows-Ordner in <em>verschlüsselte</em> Daten, die nur dein Passwort öffnen kann.</h3>
+      </div>
+    </div>
+    <p class="teaser-lema" data-i18n-html="vt_title">Verschlüsselt, und trotzdem nur <em>Ordner</em>.</p>
     <div class="vault-head">
       <div>
   
@@ -2167,76 +2266,7 @@
         <p class="vault-lead" data-i18n-html="vt_blurb">Ein Tresor ist eine Menge verschlüsselter Dateien auf der Platte — Dateinamen, Ordnernamen und Inhalte, alles davon. Öffne ihn mit deinem Passwort, und der Baum, die Vorschau, die Suche und die Dateioperationen arbeiten genau wie immer, über Inhalte, die im Vorbeigehen entschlüsselt werden. Schließe ihn, und auf der Platte bleiben <strong>unlesbare Namen und Bytes ohne Bedeutung</strong>.</p>
       </div>
   
-      <svg class="vault-lock" viewBox="0 0 200 250" role="img" aria-labelledby="vaultLockTitle">
-        <title id="vaultLockTitle">A padlock</title>
-        <defs>
-          <linearGradient id="vlBody" x1="0" y1="0" x2=".9" y2="1">
-            <stop offset="0" stop-color="#FBE7BC"/>
-            <stop offset=".18" stop-color="#EDBC76"/>
-            <stop offset=".42" stop-color="#C89150"/>
-            <stop offset=".63" stop-color="#8A6230"/>
-            <stop offset=".84" stop-color="#D6A05B"/>
-            <stop offset="1" stop-color="#7A5629"/>
-          </linearGradient>
-          <linearGradient id="vlSide" x1="0" y1="0" x2="1" y2="0">
-            <stop offset="0" stop-color="#6B4A22"/>
-            <stop offset="1" stop-color="#B98A47"/>
-          </linearGradient>
-          <linearGradient id="vlShackle" x1=".1" y1="0" x2=".9" y2="1">
-            <stop offset="0" stop-color="#FBE7BC"/>
-            <stop offset=".35" stop-color="#D9A55E"/>
-            <stop offset=".7" stop-color="#8A6230"/>
-            <stop offset="1" stop-color="#C79350"/>
-          </linearGradient>
-          <linearGradient id="vlSpec" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0" stop-color="#FFF6E2" stop-opacity=".55"/>
-            <stop offset=".45" stop-color="#FFF6E2" stop-opacity=".10"/>
-            <stop offset="1" stop-color="#FFF6E2" stop-opacity="0"/>
-          </linearGradient>
-          <radialGradient id="vlGlow" cx=".5" cy=".46" r=".6">
-            <stop offset="0" stop-color="#E0A458" stop-opacity=".20"/>
-            <stop offset="1" stop-color="#E0A458" stop-opacity="0"/>
-          </radialGradient>
-          <radialGradient id="vlShadow" cx=".5" cy=".5" r=".5">
-            <stop offset="0" stop-color="#000" stop-opacity=".55"/>
-            <stop offset="1" stop-color="#000" stop-opacity="0"/>
-          </radialGradient>
-        </defs>
-  
-        <ellipse cx="100" cy="152" rx="96" ry="104" fill="url(#vlGlow)"/>
-        <!-- sombra projetada, desviada para a direita porque a luz vem da esquerda -->
-        <ellipse cx="112" cy="240" rx="72" ry="15" fill="url(#vlShadow)"/>
-  
-        <!-- arco: o lado de trás primeiro, mais escuro e desviado, para o laço
-             ter espessura em vez de ser um risco -->
-        <path d="M69 122V90a31 31 0 0 1 62 0v32" fill="none" stroke="#6B4A22" stroke-width="18" stroke-linecap="round"/>
-        <path d="M64 124V90a36 36 0 0 1 72 0v34" fill="none" stroke="url(#vlShackle)" stroke-width="17" stroke-linecap="round"/>
-        <!-- especular do arco: fino, curto, e só onde a luz bate -->
-        <path d="M70 108V92a30 30 0 0 1 26-29" fill="none" stroke="#FFF6E2" stroke-width="3" stroke-linecap="round" opacity=".62"/>
-  
-        <!-- face ESQUERDA (a espessura que a rotação descobre) -->
-        <path d="M34 140 L23 133 V216 L34 224 Z" fill="url(#vlSide)"/>
-        <!-- rebordo de baixo, na sombra -->
-        <path d="M34 224 L23 216 q4 14 18 15 Z" fill="#4A3316"/>
-  
-        <!-- corpo -->
-        <rect x="32" y="118" width="136" height="114" rx="22" fill="url(#vlBody)"/>
-        <!-- especular grande, na diagonal da luz -->
-        <path d="M54 118h34L46 226a22 22 0 0 1-14-20v-66a22 22 0 0 1 22-22Z" fill="url(#vlSpec)"/>
-        <!-- fio de luz no bordo superior-esquerdo, e sombra no oposto -->
-        <path d="M54 118.9h60" stroke="#FFF6E2" stroke-opacity=".55" stroke-width="1.6" stroke-linecap="round"/>
-        <path d="M33 145v50" stroke="#FFF6E2" stroke-opacity=".30" stroke-width="1.4" stroke-linecap="round"/>
-        <path d="M167 150v46" stroke="#3A2810" stroke-opacity=".55" stroke-width="2" stroke-linecap="round"/>
-        <!-- friso gravado -->
-        <rect x="46" y="132" width="108" height="86" rx="13" fill="none" stroke="#5C401E" stroke-opacity=".6"/>
-        <rect x="47.2" y="133.2" width="108" height="86" rx="13" fill="none" stroke="#FBE7BC" stroke-opacity=".16"/>
-  
-        <!-- buraco da fechadura: escuro, com luz no bordo de baixo -->
-        <circle cx="100" cy="164" r="14" fill="#241706"/>
-        <path d="M94.5 172h11l3.5 30h-18Z" fill="#241706"/>
-        <path d="M88 170a14 14 0 0 0 24 0" fill="none" stroke="#FBE7BC" stroke-opacity=".34" stroke-width="1.6"/>
-        <circle cx="100" cy="164" r="14" fill="none" stroke="#3A2810" stroke-opacity=".7"/>
-      </svg>
+
     </div>
   
     <div class="vault-grid">
@@ -2347,6 +2377,132 @@
   
   
     <p class="vault-note" data-i18n-html="vt_premium"><a class="prem-word" href="#premium">PREMIUM</a> — Tresore anlegen. Sie zu öffnen ist kostenlos, auch solche, die anderswo entstanden sind.</p>
+  </div>
+
+  <!-- 14/12/2026, o João: o tradutor e os audiolivros *«ficam os dois juntos […] lado a lado […] a mesma coisa que fizemos para os cofres, mas com algum teaser também em cada um deles»*, entre os cofres e as bandeiras. As secções passaram tal e qual para estes cartões (os mesmos id, as mesmas chaves); à vista, o desenho, o título e uma frase. -->
+  <!-- ══════════════════════════════════════════════════════════════════════
+       OUVIR E ESCREVER — a 2.1.2 (20/10/2026). Textos aprovados.
+       ⛔ O nome é o da APP («Ouvir e escrever — como funciona», a janela PREMIUM, a oferta do GOTD): o site e a app dizem
+         o mesmo. O «tudo» vai no título. Nunca «traduções de qualidade»: diz-se o que faz, e lembra-se que se revê.
+       ⛔ Grátis só o ditado para .txt; o resto é PREMIUM (gratis-ou-premium-ferramentas.md). O ouvido e o tradutor vêm
+         uma vez, com autorização (a privacy.html diz de onde). Molde: o da secção do cofre, sem o desenho.
+       ══════════════════════════════════════════════════════════════════════ -->
+  <div class="feat w12" id="ouvir" data-teaser="par" data-janela="larga">
+    <div class="teaser-topo">
+      <svg class="teaser-arte" viewBox="0 0 120 100" aria-hidden="true" focusable="false">
+        <defs><linearGradient id="ouOuro" x1="0" y1="0" x2=".9" y2="1"><stop offset="0" stop-color="#FBE7BC"/><stop offset=".35" stop-color="#EDBC76"/><stop offset=".7" stop-color="#C89150"/><stop offset="1" stop-color="#8A6230"/></linearGradient></defs>
+        <rect x="6" y="8" width="108" height="72" rx="9" fill="#17110a" stroke="url(#ouOuro)" stroke-width="3"/>
+        <g fill="url(#ouOuro)"><rect x="21" y="31" width="4" height="12" rx="2"/><rect x="29" y="25" width="4" height="24" rx="2"/><rect x="37" y="19" width="4" height="36" rx="2"/><rect x="45" y="27" width="4" height="20" rx="2"/><rect x="53" y="17" width="4" height="40" rx="2"/><rect x="61" y="24" width="4" height="26" rx="2"/><rect x="69" y="30" width="4" height="14" rx="2"/><rect x="77" y="22" width="4" height="30" rx="2"/><rect x="85" y="27" width="4" height="20" rx="2"/><rect x="93" y="32" width="4" height="10" rx="2"/></g>
+        <rect x="24" y="60" width="72" height="5" rx="2.5" fill="#EDBC76"/><rect x="34" y="69" width="52" height="5" rx="2.5" fill="#C89150"/>
+        <rect x="46" y="85" width="28" height="5" rx="2.5" fill="url(#ouOuro)"/>
+      </svg>
+      <div class="teaser-txt">
+        <div class="num"><span data-i18n="ou_num3">§ 03 · Hören und schreiben</span><a class="badge-free" href="#free" data-i18n="badge_free">Kostenlos</a><a class="badge-pro" href="#premium" data-i18n="badge_pro">PREMIUM</a></div>
+        <h3 data-i18n-html="ou_title">Ein Übersetzer für <em>alles</em>.</h3>
+        <p class="teaser-frase" data-i18n="ou_teaser">Untertitel in einer anderen Sprache, sogar während der Film läuft; Aufnahmen als Text; ganze Bücher übersetzt. Alles auf dem Computer selbst.</p>
+      </div>
+    </div>
+    <div class="vault-head">
+      <div>
+        <p class="vault-lead" data-i18n-html="ou_blurb">ExplorerFocus hört jetzt zu: Es schreibt auf, was in Audios und Videos gesagt wird, und übersetzt das Gesagte, Untertitel, ein laufendes Video, PDFs und Bücher. Alles direkt auf dem Computer. Die Übersetzung ist automatisch und sollte durchgesehen werden.</p>
+      </div>
+    </div>
+    <div class="vault-grid">
+      <div class="stack-cell">
+        <div class="ic" data-i18n="ou_sub_ic">UNTERTITEL</div>
+        <h4 data-i18n="ou_sub_h">In der Sprache deiner Wahl.</h4>
+        <p data-i18n-html="ou_sub"><em>Untertitel erstellen…</em> hört das Video und schreibt die Untertitel mit den Zeiten, in der gesprochenen Sprache oder übersetzt. <em>Untertitel übersetzen…</em> bringt eine .srt in eine andere Sprache. Sie landen neben dem Video, und die Vorschau und Player wie VLC finden sie von selbst.</p>
+      </div>
+      <div class="stack-cell">
+        <div class="ic" data-i18n="ou_live_ic">LIVE</div>
+        <h4 data-i18n="ou_live_h">Während der Film läuft.</h4>
+        <p data-i18n-html="ou_live">In der Vorschau bekommt ein Film in einer anderen Sprache übersetzte Untertitel, ohne anzuhalten. Auch in einem Tresor.</p>
+      </div>
+      <div class="stack-cell">
+        <div class="ic" data-i18n="ou_lote_ic">IM STAPEL</div>
+        <h4 data-i18n="ou_lote_h">Eine ganze Serie auf einmal.</h4>
+        <p data-i18n-html="ou_lote"><em>Untertitel im Stapel erstellen…</em> untertitelt alle Folgen, auf Englisch und in der gewählten Sprache, während du etwas anderes machst. Mittendrin anhalten verliert nichts: Es geht dort weiter, wo es aufgehört hat.</p>
+      </div>
+      <div class="stack-cell">
+        <div class="ic" data-i18n="ou_trn_ic">TRANSKRIBIEREN UND DIKTIEREN</div>
+        <h4 data-i18n="ou_trn_h">Vom Ton zum Text.</h4>
+        <p data-i18n-html="ou_trn">Der Text einer Aufnahme, als Text, Word, PDF oder Untertitel — auch wenn mehr als eine Sprache gesprochen wird. Und am 🎤 schreibt <em>Aufnehmen und transkribieren</em> auf, was gesagt wird, während gesprochen wird.</p>
+      </div>
+      <div class="stack-cell">
+        <div class="ic" data-i18n="ou_liv_ic">PDF UND BÜCHER</div>
+        <h4 data-i18n="ou_liv_h">Ein ganzes Buch in einer anderen Sprache.</h4>
+        <p data-i18n-html="ou_liv">Ein PDF, auch ein gescanntes, oder ein Buch in EPUB, PDF oder FB2, in eine andere Sprache übersetzt. Eine lange Arbeit lässt sich anhalten und später fortsetzen.</p>
+      </div>
+      <div class="stack-cell">
+        <div class="ic" data-i18n="ou_loc_ic">DIREKT AUF DEM COMPUTER</div>
+        <h4 data-i18n="ou_loc_h">Nichts verlässt ihn.</h4>
+        <p data-i18n-html="ou_loc">Ohr und Übersetzer kommen einmal, nur mit Erlaubnis, und dienen allen Sprachen. Danach bleiben Ton, Text und Übersetzungen auf dem Computer, und Internet ist nicht nötig. Mit einer Grafikkarte viel schneller.</p>
+      </div>
+    </div>
+    <p class="vault-note" data-i18n-html="ou_tiers"><a class="free-word" href="#free">Kostenlos</a>: Diktieren in .txt, am 🎤. <a class="prem-word" href="#premium">PREMIUM</a>: die Untertitel, die Live-Untertitel, der Stapel, Transkribieren in Word, PDF und Untertitel, und alle Übersetzungen.</p>
+  </div>
+
+  <!-- ══════════════════════════════════════════════════════════════════════
+       AUDIOLIVROS — a versão dos audiolivros (17/11/2026). O destaque pedido pelo João: ouvir é grátis; fazer o audiolivro
+       é PREMIUM. ⛔ Nunca «o único», nunca «exato» (o realce da palavra é estimado), nunca mais do que 2× (o João, 16/11).
+       ⛔ Nada sobre leitores de telefone que toquem o EPUB com voz (o da Librera não toca: o João, 16/11). Molde: o da
+       secção «Ouvir e escrever».
+       ══════════════════════════════════════════════════════════════════════ -->
+  <div class="feat w12" id="audiobooks" data-teaser="par" data-janela="larga">
+    <div class="teaser-topo">
+      <svg class="teaser-arte" viewBox="0 0 120 100" aria-hidden="true" focusable="false">
+        <defs><linearGradient id="auOuro" x1="0" y1="0" x2=".9" y2="1"><stop offset="0" stop-color="#FBE7BC"/><stop offset=".4" stop-color="#EDBC76"/><stop offset="1" stop-color="#A9783B"/></linearGradient>
+          <linearGradient id="auOuro2" x1="1" y1="0" x2=".1" y2="1"><stop offset="0" stop-color="#D6A05B"/><stop offset=".55" stop-color="#B07E3F"/><stop offset="1" stop-color="#7A5629"/></linearGradient></defs>
+        <g fill="none" stroke="url(#auOuro)" stroke-width="3.2" stroke-linecap="round"><path d="M50 33 Q60 25 70 33"/><path d="M42 26 Q60 11 78 26"/><path d="M34 19 Q60 -3 86 19"/></g>
+        <path d="M60 50 C48 43 30 42 12 45 V90 C30 87 48 88 60 95 Z" fill="url(#auOuro)"/>
+        <path d="M60 50 C72 43 90 42 108 45 V90 C90 87 72 88 60 95 Z" fill="url(#auOuro2)"/>
+        <g stroke="#5C401E" stroke-opacity=".45" stroke-width="1.6" stroke-linecap="round"><path d="M21 56 Q37 54 51 58"/><path d="M21 65 Q37 63 51 67"/><path d="M21 74 Q37 72 51 76"/><path d="M69 58 Q83 54 99 56"/><path d="M69 67 Q83 63 99 65"/><path d="M69 76 Q83 72 99 74"/></g>
+        <path d="M60 50 V95" stroke="#4A3316" stroke-width="1.6"/>
+      </svg>
+      <div class="teaser-txt">
+        <span id="audiolivros"></span><div class="num"><span data-i18n="au_num2">§ 04 · Hörbücher</span><a class="badge-free" href="#free" data-i18n="badge_free">Kostenlos</a><a class="badge-pro" href="#premium" data-i18n="badge_pro">PREMIUM</a></div>
+        <h3 data-i18n-html="au_title">Ihre E-Books als <em>Hörbücher</em>.</h3>
+        <p class="teaser-frase" data-i18n="au_teaser">Englische E-Books und PDFs kostenlos vorgelesen, mit 28 natürlichen Stimmen, und Hörbücher fürs Handy und fürs Auto.</p>
+      </div>
+    </div>
+    <div class="vault-head">
+      <div>
+        <p class="vault-lead" data-i18n-html="au_blurb2">Die Hörbücher, die Sie erstellen, sind normale Audiodateien: Hören Sie sie, wo Sie wollen, im Auto, auf dem Handy oder zu Hause. ExplorerFocus liest englische E-Books und PDFs mit 28 natürlichen Stimmen vor, direkt auf Ihrem PC, und Ihre Bücher werden nie hochgeladen.</p>
+      </div>
+    </div>
+    <div class="vault-grid">
+      <div class="stack-cell">
+        <div class="ic" data-i18n="au_now_ic">SOFORT HÖREN</div>
+        <h4 data-i18n="au_now_h">In wenigen Sekunden, kostenlos.</h4>
+        <p data-i18n-html="au_now">Wählen Sie ein Buch und im Menü <em>E-Books</em> den Eintrag <em>Dieses Buch anhören…</em> (PDFs auch, im Menü <em>PDF</em>). Satz und Wort, die Sie hören, sind hervorgehoben. Ein Klick auf einen Satz liest ab dort, und beim nächsten Mal geht es weiter, wo Sie aufgehört haben.</p>
+      </div>
+      <div class="stack-cell">
+        <div class="ic" data-i18n="au_ply_ic">DER PLAYER</div>
+        <h4 data-i18n="au_ply_h">Was Hörbuch-Apps können.</h4>
+        <p data-i18n-html="au_ply">Jedes Buch behält sein eigenes Tempo, bis 2×, und zeigt die Restzeit im Kapitel und im Buch. Ein Einschlaftimer, Lesezeichen mit Notizen, Kapitelsprünge, die Medientasten und eine Schaltfläche, die nach einem Sprung zurückbringt.</p>
+      </div>
+      <div class="stack-cell">
+        <div class="ic" data-i18n="au_mk_ic">DAS HÖRBUCH ERSTELLEN</div>
+        <h4 data-i18n="au_mk_h">Fürs Handy und fürs Auto.</h4>
+        <p data-i18n-html="au_mk"><em>Hörbuch erstellen…</em> nimmt ein MP3 pro Kapitel mit dem Cover auf, für jeden Player, oder ein M4B mit Kapiteln, das Hörbuchformat. Vor dem Start zeigt es, wie lang das Audio wird und wie lange es auf Ihrem Computer dauert; es lässt sich anhalten und später fortsetzen.</p>
+      </div>
+      <div class="stack-cell">
+        <div class="ic" data-i18n="au_ep_ic">LESEN UND HÖREN</div>
+        <h4 data-i18n="au_ep_h">Text und Stimme zusammen.</h4>
+        <p data-i18n-html="au_ep2">Oder ein EPUB 3 mit der Stimme darin, der Satz leuchtet beim Vorlesen auf, für E-Book-Reader, die es abspielen, etwa Thorium Reader (kostenlos). ExplorerFocus spielt auch EPUBs ab, die schon eine aufgenommene Stimme mitbringen. DAISY-Bücher und Hörbücher im W3C- und Readium-Format werden automatisch als E-Books erkannt: Sie lassen sich mit ihrer eigenen aufgenommenen Stimme anhören, und das Gehörte wird hervorgehoben.</p>
+      </div>
+      <div class="stack-cell">
+        <div class="ic" data-i18n="au_vz_ic">DIE STIMMEN</div>
+        <h4 data-i18n="au_vz_h">28, amerikanisch und britisch.</h4>
+        <p data-i18n-html="au_vz">Frauen und Männer, mit einer Hörprobe jeder Stimme vor der Wahl, in den Einstellungen unter <em>Stimmen</em>.</p>
+      </div>
+      <div class="stack-cell">
+        <div class="ic" data-i18n="au_loc_ic">AUF DEM COMPUTER SELBST</div>
+        <h4 data-i18n="au_loc_h">Ihre Bücher bleiben bei Ihnen.</h4>
+        <p data-i18n-html="au_loc">Die Stimmen werden einmal heruntergeladen, nur wenn Sie Ja sagen. Danach ist kein Internet nötig, und Ihre Bücher verlassen Ihren PC nie.</p>
+      </div>
+    </div>
+    <p class="vault-note" data-i18n-html="au_tiers"><a class="free-word" href="#free">Kostenlos</a>: E-Books und PDFs anhören, mit allem, was der Player kann, und eine Hörprobe bis 3 Minuten als MP3. <a class="prem-word" href="#premium">PREMIUM</a>: das ganze Hörbuch erstellen — die MP3s, das M4B und das EPUB zum Lesen und Hören. Englische Stimmen; nur E-Books ohne DRM, für den eigenen Gebrauch.</p>
   </div>
 
   <!-- Cartão novo (2026-08-14). Entrou AQUI, no fim da zona grátis e a seguir
@@ -2712,106 +2868,11 @@
 
 </section>
 
-<!-- 14/12/2026: a secção do cofre passou para uma linha da grelha dos cartões (id="vault"), por cima das línguas. -->
+<!-- 14/12/2026: as secções do cofre, do tradutor e dos audiolivros passaram para a grelha dos cartões, por cima das línguas. -->
 
-<!-- ══════════════════════════════════════════════════════════════════════
-     OUVIR E ESCREVER — a 2.1.2 (20/10/2026). Textos aprovados.
-     ⛔ O nome é o da APP («Ouvir e escrever — como funciona», a janela PREMIUM, a oferta do GOTD): o site e a app dizem
-       o mesmo. O «tudo» vai no título. Nunca «traduções de qualidade»: diz-se o que faz, e lembra-se que se revê.
-     ⛔ Grátis só o ditado para .txt; o resto é PREMIUM (gratis-ou-premium-ferramentas.md). O ouvido e o tradutor vêm
-       uma vez, com autorização (a privacy.html diz de onde). Molde: o da secção do cofre, sem o desenho.
-     ══════════════════════════════════════════════════════════════════════ -->
-<section class="vault ouvir" id="ouvir">
-  <div class="vault-head">
-    <div>
-      <div class="section-num"><span data-i18n="ou_num3">§ 03 · Hören und schreiben</span><a class="badge-free" href="#free" data-i18n="badge_free">Kostenlos</a><a class="badge-pro" href="#premium" data-i18n="badge_pro">PREMIUM</a></div>
-      <h2 data-i18n-html="ou_title">Ein Übersetzer für <em>alles</em>.</h2>
-      <p class="vault-lead" data-i18n-html="ou_blurb">ExplorerFocus hört jetzt zu: Es schreibt auf, was in Audios und Videos gesagt wird, und übersetzt das Gesagte, Untertitel, ein laufendes Video, PDFs und Bücher. Alles direkt auf dem Computer. Die Übersetzung ist automatisch und sollte durchgesehen werden.</p>
-    </div>
-  </div>
-  <div class="vault-grid">
-    <div class="stack-cell">
-      <div class="ic" data-i18n="ou_sub_ic">UNTERTITEL</div>
-      <h4 data-i18n="ou_sub_h">In der Sprache deiner Wahl.</h4>
-      <p data-i18n-html="ou_sub"><em>Untertitel erstellen…</em> hört das Video und schreibt die Untertitel mit den Zeiten, in der gesprochenen Sprache oder übersetzt. <em>Untertitel übersetzen…</em> bringt eine .srt in eine andere Sprache. Sie landen neben dem Video, und die Vorschau und Player wie VLC finden sie von selbst.</p>
-    </div>
-    <div class="stack-cell">
-      <div class="ic" data-i18n="ou_live_ic">LIVE</div>
-      <h4 data-i18n="ou_live_h">Während der Film läuft.</h4>
-      <p data-i18n-html="ou_live">In der Vorschau bekommt ein Film in einer anderen Sprache übersetzte Untertitel, ohne anzuhalten. Auch in einem Tresor.</p>
-    </div>
-    <div class="stack-cell">
-      <div class="ic" data-i18n="ou_lote_ic">IM STAPEL</div>
-      <h4 data-i18n="ou_lote_h">Eine ganze Serie auf einmal.</h4>
-      <p data-i18n-html="ou_lote"><em>Untertitel im Stapel erstellen…</em> untertitelt alle Folgen, auf Englisch und in der gewählten Sprache, während du etwas anderes machst. Mittendrin anhalten verliert nichts: Es geht dort weiter, wo es aufgehört hat.</p>
-    </div>
-    <div class="stack-cell">
-      <div class="ic" data-i18n="ou_trn_ic">TRANSKRIBIEREN UND DIKTIEREN</div>
-      <h4 data-i18n="ou_trn_h">Vom Ton zum Text.</h4>
-      <p data-i18n-html="ou_trn">Der Text einer Aufnahme, als Text, Word, PDF oder Untertitel — auch wenn mehr als eine Sprache gesprochen wird. Und am 🎤 schreibt <em>Aufnehmen und transkribieren</em> auf, was gesagt wird, während gesprochen wird.</p>
-    </div>
-    <div class="stack-cell">
-      <div class="ic" data-i18n="ou_liv_ic">PDF UND BÜCHER</div>
-      <h4 data-i18n="ou_liv_h">Ein ganzes Buch in einer anderen Sprache.</h4>
-      <p data-i18n-html="ou_liv">Ein PDF, auch ein gescanntes, oder ein Buch in EPUB, PDF oder FB2, in eine andere Sprache übersetzt. Eine lange Arbeit lässt sich anhalten und später fortsetzen.</p>
-    </div>
-    <div class="stack-cell">
-      <div class="ic" data-i18n="ou_loc_ic">DIREKT AUF DEM COMPUTER</div>
-      <h4 data-i18n="ou_loc_h">Nichts verlässt ihn.</h4>
-      <p data-i18n-html="ou_loc">Ohr und Übersetzer kommen einmal, nur mit Erlaubnis, und dienen allen Sprachen. Danach bleiben Ton, Text und Übersetzungen auf dem Computer, und Internet ist nicht nötig. Mit einer Grafikkarte viel schneller.</p>
-    </div>
-  </div>
-  <p class="vault-note" data-i18n-html="ou_tiers"><a class="free-word" href="#free">Kostenlos</a>: Diktieren in .txt, am 🎤. <a class="prem-word" href="#premium">PREMIUM</a>: die Untertitel, die Live-Untertitel, der Stapel, Transkribieren in Word, PDF und Untertitel, und alle Übersetzungen.</p>
-</section>
 
-<!-- ══════════════════════════════════════════════════════════════════════
-     AUDIOLIVROS — a versão dos audiolivros (17/11/2026). O destaque pedido pelo João: ouvir é grátis; fazer o audiolivro
-     é PREMIUM. ⛔ Nunca «o único», nunca «exato» (o realce da palavra é estimado), nunca mais do que 2× (o João, 16/11).
-     ⛔ Nada sobre leitores de telefone que toquem o EPUB com voz (o da Librera não toca: o João, 16/11). Molde: o da
-     secção «Ouvir e escrever».
-     ══════════════════════════════════════════════════════════════════════ -->
-<span id="audiolivros"></span><section class="vault ouvir" id="audiobooks">
-  <div class="vault-head">
-    <div>
-      <div class="section-num"><span data-i18n="au_num2">§ 04 · Hörbücher</span><a class="badge-free" href="#free" data-i18n="badge_free">Kostenlos</a><a class="badge-pro" href="#premium" data-i18n="badge_pro">PREMIUM</a></div>
-      <h2 data-i18n-html="au_title">Ihre E-Books als <em>Hörbücher</em>.</h2>
-      <p class="vault-lead" data-i18n-html="au_blurb2">Die Hörbücher, die Sie erstellen, sind normale Audiodateien: Hören Sie sie, wo Sie wollen, im Auto, auf dem Handy oder zu Hause. ExplorerFocus liest englische E-Books und PDFs mit 28 natürlichen Stimmen vor, direkt auf Ihrem PC, und Ihre Bücher werden nie hochgeladen.</p>
-    </div>
-  </div>
-  <div class="vault-grid">
-    <div class="stack-cell">
-      <div class="ic" data-i18n="au_now_ic">SOFORT HÖREN</div>
-      <h4 data-i18n="au_now_h">In wenigen Sekunden, kostenlos.</h4>
-      <p data-i18n-html="au_now">Wählen Sie ein Buch und im Menü <em>E-Books</em> den Eintrag <em>Dieses Buch anhören…</em> (PDFs auch, im Menü <em>PDF</em>). Satz und Wort, die Sie hören, sind hervorgehoben. Ein Klick auf einen Satz liest ab dort, und beim nächsten Mal geht es weiter, wo Sie aufgehört haben.</p>
-    </div>
-    <div class="stack-cell">
-      <div class="ic" data-i18n="au_ply_ic">DER PLAYER</div>
-      <h4 data-i18n="au_ply_h">Was Hörbuch-Apps können.</h4>
-      <p data-i18n-html="au_ply">Jedes Buch behält sein eigenes Tempo, bis 2×, und zeigt die Restzeit im Kapitel und im Buch. Ein Einschlaftimer, Lesezeichen mit Notizen, Kapitelsprünge, die Medientasten und eine Schaltfläche, die nach einem Sprung zurückbringt.</p>
-    </div>
-    <div class="stack-cell">
-      <div class="ic" data-i18n="au_mk_ic">DAS HÖRBUCH ERSTELLEN</div>
-      <h4 data-i18n="au_mk_h">Fürs Handy und fürs Auto.</h4>
-      <p data-i18n-html="au_mk"><em>Hörbuch erstellen…</em> nimmt ein MP3 pro Kapitel mit dem Cover auf, für jeden Player, oder ein M4B mit Kapiteln, das Hörbuchformat. Vor dem Start zeigt es, wie lang das Audio wird und wie lange es auf Ihrem Computer dauert; es lässt sich anhalten und später fortsetzen.</p>
-    </div>
-    <div class="stack-cell">
-      <div class="ic" data-i18n="au_ep_ic">LESEN UND HÖREN</div>
-      <h4 data-i18n="au_ep_h">Text und Stimme zusammen.</h4>
-      <p data-i18n-html="au_ep2">Oder ein EPUB 3 mit der Stimme darin, der Satz leuchtet beim Vorlesen auf, für E-Book-Reader, die es abspielen, etwa Thorium Reader (kostenlos). ExplorerFocus spielt auch EPUBs ab, die schon eine aufgenommene Stimme mitbringen. DAISY-Bücher und Hörbücher im W3C- und Readium-Format werden automatisch als E-Books erkannt: Sie lassen sich mit ihrer eigenen aufgenommenen Stimme anhören, und das Gehörte wird hervorgehoben.</p>
-    </div>
-    <div class="stack-cell">
-      <div class="ic" data-i18n="au_vz_ic">DIE STIMMEN</div>
-      <h4 data-i18n="au_vz_h">28, amerikanisch und britisch.</h4>
-      <p data-i18n-html="au_vz">Frauen und Männer, mit einer Hörprobe jeder Stimme vor der Wahl, in den Einstellungen unter <em>Stimmen</em>.</p>
-    </div>
-    <div class="stack-cell">
-      <div class="ic" data-i18n="au_loc_ic">AUF DEM COMPUTER SELBST</div>
-      <h4 data-i18n="au_loc_h">Ihre Bücher bleiben bei Ihnen.</h4>
-      <p data-i18n-html="au_loc">Die Stimmen werden einmal heruntergeladen, nur wenn Sie Ja sagen. Danach ist kein Internet nötig, und Ihre Bücher verlassen Ihren PC nie.</p>
-    </div>
-  </div>
-  <p class="vault-note" data-i18n-html="au_tiers"><a class="free-word" href="#free">Kostenlos</a>: E-Books und PDFs anhören, mit allem, was der Player kann, und eine Hörprobe bis 3 Minuten als MP3. <a class="prem-word" href="#premium">PREMIUM</a>: das ganze Hörbuch erstellen — die MP3s, das M4B und das EPUB zum Lesen und Hören. Englische Stimmen; nur E-Books ohne DRM, für den eigenen Gebrauch.</p>
-</section>
+
+
 
 <!-- SHORTCUTS -->
 <section class="shortcuts" id="shortcuts">
@@ -3548,7 +3609,7 @@
     if (f.hasAttribute('data-destaque')) return;
     var det = document.createElement('div');
     det.className = 'feat-det';
-    var fica = function (el) { return el.matches('.num, h3, .feat-mark'); };
+    var fica = function (el) { return el.matches('.num, h3, .feat-mark, .teaser-topo'); };
     var mover = function (caixa) {
       Array.prototype.slice.call(caixa.children).forEach(function (c) {
         if (fica(c)) return;
@@ -3568,12 +3629,13 @@
     b.setAttribute('aria-expanded', 'false');
     f.insertBefore(b, f.firstChild);
     f.classList.add('compacto');
-    if (f.hasAttribute('data-cofres')) f.classList.add('linha', 'painel');
+    var tz = f.getAttribute('data-teaser');
+    if (tz) f.classList.add('teaser', 'painel', tz === 'par' ? 'par' : 'linha');
     cartoes.push(f);
   });
   if (!cartoes.length) return;
   var topo = cartoes.filter(function (f) { return f.hasAttribute('data-topo'); });
-  var resto = cartoes.filter(function (f) { return !f.hasAttribute('data-topo') && !f.hasAttribute('data-cofres'); });
+  var resto = cartoes.filter(function (f) { return !f.hasAttribute('data-topo') && !f.hasAttribute('data-teaser'); });
 
   /* O Renomear em lote (data-resumo): o conteúdo vai para uma .feat-corpo; só no ecrã largo, onde fica ao lado do 3D, o
      cartão ganha a classe `resumido` (o CSS corta-o à altura do 3D e abre-o inteiro por cima). Fora disso fica como era. */
@@ -3630,7 +3692,7 @@
     det.style.width = w + 'px';
     det.style.left = (x - r.left) + 'px';
     det.style.right = 'auto';
-    /* Os cofres: abre sempre por baixo e inteira (rola-se a página para a ler). */
+    /* Os cartões-montra: abrem sempre por baixo, inteiros (rola-se a página para os ler). */
     if (f.classList.contains('painel')) { det.style.maxHeight = 'none'; f.classList.remove('para-cima'); return; }
     var baixo = vh - r.bottom - 12, cima = r.top - 80;
     var paraCima = baixo < 260 && cima > baixo;
@@ -3723,8 +3785,10 @@
 
   /* As novidades e um endereço com #featNN: o cartão compacto abre-se depois do salto. */
   function abrirPorHash(hash, espera) {
-    if (!hash || !/^#(feat|vault$)/.test(hash)) return;
-    var f = document.getElementById(hash.slice(1));
+    if (!hash || hash.length < 2) return;
+    var el = null;
+    try { el = document.getElementById(decodeURIComponent(hash.slice(1))); } catch (e) { return; }
+    var f = el && el.closest ? el.closest('section.features > .feat') : null;
     if (!f || !ativo(f)) return;
     setTimeout(function () { abrir(f, true); }, espera);
   }

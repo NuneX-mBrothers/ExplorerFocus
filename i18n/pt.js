@@ -327,6 +327,7 @@ window.I18N.pt = {
   "wn_vault": "🔒 Os cofres",
   "vt_num": "§ 02 · O cofre",
   "vt_title": "Cifrado, e ainda assim só <em>pastas</em>.",
+  "vt_teaser": "Transforme as suas pastas do Windows em informação <em>cifrada</em>, a que só pode aceder com a sua password.",
   "vt_blurb": "Um cofre é um conjunto de ficheiros cifrados no disco — nomes de ficheiros, nomes de pastas e conteúdos, tudo. Abre-se com a palavra-passe e a árvore, a pré-visualização, a procura e as operações de ficheiros funcionam exatamente como sempre funcionaram, sobre conteúdo decifrado na hora. Fecha-se, e o que fica no disco são <strong>nomes ilegíveis e bytes sem significado</strong>.",
   "vt_fed_ic": "UM, OU MIL",
   "vt_fed_h": "Os cofres são objetos",
@@ -445,6 +446,7 @@ window.I18N.pt = {
   "ou_sub_ic": "LEGENDAS",
   "ou_tiers": "<a class=\"free-word\" href=\"#free\">Grátis</a>: ditar para .txt, no 🎤. <a class=\"prem-word\" href=\"#premium\">PREMIUM</a>: as legendas, o ao vivo, o lote, transcrever para Word, PDF e legendas, e todas as traduções.",
   "ou_title": "Um só tradutor para <em>tudo</em>.",
+  "ou_teaser": "Legendas noutra língua, até com o filme a correr; gravações passadas a texto; livros inteiros traduzidos. Tudo no próprio computador.",
   "ou_trn": "O texto de uma gravação, em texto, Word, PDF ou legendas, mesmo quando se fala mais do que uma língua. E no 🎤, <em>Gravar e transcrever</em> escreve o que se diz, à medida que se fala.",
   "ou_trn_h": "Do som ao texto.",
   "ou_trn_ic": "TRANSCREVER E DITAR",
@@ -463,6 +465,7 @@ window.I18N.pt = {
   // 17/11/2026: a versão dos audiolivros (a secção nova, a faixa, a descrição, as listas, a Stack)
   "au_num": "§ 01 · Audiolivros",
   "au_title": "Os teus e-books em <em>audiolivros</em>.",
+  "au_teaser": "Livros e PDF em inglês lidos em voz alta, grátis, com 28 vozes naturais, e audiolivros para o telemóvel e o carro.",
   "au_blurb": "Ouve onde quiseres: no carro, no telemóvel, em casa ou ao computador. O ExplorerFocus lê em voz alta e-books e PDF em inglês, com 28 vozes naturais, no teu próprio PC, e os teus livros nunca são enviados para lado nenhum.",
   "au_now_ic": "OUVIR JÁ",
   "au_now_h": "Em poucos segundos, grátis.",

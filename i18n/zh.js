@@ -327,6 +327,7 @@ window.I18N.zh = {
   "wn_vault": "🔒 保险库",
   "vt_num": "§ 02 · 保险库",
   "vt_title": "已加密，却依然只是<em>文件夹</em>。",
+  "vt_teaser": "把你的 Windows 文件夹变成<em>加密</em>的信息，只有你的密码才能打开。",
   "vt_blurb": "保险库是磁盘上一组加密的文件 — 文件名、文件夹名和内容，全都在内。用密码打开它，树、预览、搜索和文件操作就和以往完全一样，作用在随取随解的内容上。关上它，磁盘上剩下的是<strong>读不懂的名字和没有意义的字节</strong>。",
   "vt_fed_ic": "一个，或一千个",
   "vt_fed_h": "保险库就是对象",
@@ -445,6 +446,7 @@ window.I18N.zh = {
   "ou_sub_ic": "字幕",
   "ou_tiers": "<a class=\"free-word\" href=\"#free\">免费</a>：在 🎤 中口述成 .txt。<a class=\"prem-word\" href=\"#premium\">PREMIUM</a>：字幕、实时字幕、批量、转写为 Word、PDF 和字幕，以及所有翻译。",
   "ou_title": "一个翻译器，翻译<em>一切</em>。",
+  "ou_teaser": "其他语言的字幕，电影播放时也行；录音变成文字；整本书翻译。全部在电脑本机上完成。",
   "ou_trn": "把录音转成文本、Word、PDF 或字幕——即使说了不止一种语言。在 🎤 中，<em>录音并转写</em> 会边说边把话写下来。",
   "ou_trn_h": "从声音到文字。",
   "ou_trn_ic": "转写和听写",
@@ -463,6 +465,7 @@ window.I18N.zh = {
   // 17/11/2026: a versão dos audiolivros (a secção nova, a faixa, a descrição, as listas, a Stack)
   "au_num": "§ 01 · 有声书",
   "au_title": "把你的电子书变成<em>有声书</em>。",
+  "au_teaser": "英文电子书和 PDF 免费朗读，28 种自然语音，还能做成有声书，带到手机上、车里听。",
   "au_blurb": "随处收听：在车里、在手机上、在家里或在电脑前。ExplorerFocus 用 28 种自然的语音朗读英文电子书和 PDF，就在你自己的电脑上，你的书永远不会被上传。",
   "au_now_ic": "立即收听",
   "au_now_h": "几秒内开始，免费。",

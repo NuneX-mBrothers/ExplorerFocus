@@ -327,6 +327,7 @@ window.I18N.it = {
   "wn_vault": "🔒 Le casseforti",
   "vt_num": "§ 02 · La cassaforte",
   "vt_title": "Cifrata, e comunque solo <em>cartelle</em>.",
+  "vt_teaser": "Trasforma le tue cartelle di Windows in informazioni <em>cifrate</em>, che solo la tua password può aprire.",
   "vt_blurb": "Una cassaforte è un insieme di file cifrati sul disco — nomi dei file, nomi delle cartelle e contenuti, tutto. Aprila con la tua password e l'albero, l'anteprima, la ricerca e le operazioni sui file funzionano esattamente come sempre, su contenuti decifrati al volo. Chiudila, e sul disco restano <strong>nomi illeggibili e byte senza significato</strong>.",
   "vt_fed_ic": "UNA, O MILLE",
   "vt_fed_h": "Le casseforti sono oggetti",
@@ -445,6 +446,7 @@ window.I18N.it = {
   "ou_sub_ic": "SOTTOTITOLI",
   "ou_tiers": "<a class=\"free-word\" href=\"#free\">Gratis</a>: dettare in .txt, nel 🎤. <a class=\"prem-word\" href=\"#premium\">PREMIUM</a>: i sottotitoli, i sottotitoli dal vivo, il blocco, trascrivere in Word, PDF e sottotitoli, e tutte le traduzioni.",
   "ou_title": "Un solo traduttore per <em>tutto</em>.",
+  "ou_teaser": "Sottotitoli in un'altra lingua, anche mentre il film scorre; registrazioni trasformate in testo; libri interi tradotti. Tutto sul computer stesso.",
   "ou_trn": "Il testo di una registrazione, in testo, Word, PDF o sottotitoli, anche quando si parla più di una lingua. E nel 🎤, <em>Registra e trascrivi</em> scrive ciò che si dice, mentre si parla.",
   "ou_trn_h": "Dal suono al testo.",
   "ou_trn_ic": "TRASCRIVERE E DETTARE",
@@ -463,6 +465,7 @@ window.I18N.it = {
   // 17/11/2026: a versão dos audiolivros (a secção nova, a faixa, a descrição, as listas, a Stack)
   "au_num": "§ 01 · Audiolibri",
   "au_title": "I tuoi e-book diventano <em>audiolibri</em>.",
+  "au_teaser": "E-book e PDF in inglese letti ad alta voce, gratis, con 28 voci naturali, e audiolibri per il telefono e l'auto.",
   "au_blurb": "Ascolta dove vuoi: in auto, sul telefono, a casa o al computer. ExplorerFocus legge ad alta voce e-book e PDF in inglese con 28 voci naturali, sul tuo PC, e i tuoi libri non vengono mai caricati da nessuna parte.",
   "au_now_ic": "ASCOLTARE SUBITO",
   "au_now_h": "In pochi secondi, gratis.",

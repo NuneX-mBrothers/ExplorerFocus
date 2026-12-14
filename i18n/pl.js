@@ -327,6 +327,7 @@ window.I18N.pl = {
   "wn_vault": "🔒 Sejfy",
   "vt_num": "§ 02 · Sejf",
   "vt_title": "Zaszyfrowany, a wciąż to tylko <em>foldery</em>.",
+  "vt_teaser": "Zamień swoje foldery Windows w <em>zaszyfrowane</em> dane, które otworzy tylko twoje hasło.",
   "vt_blurb": "Sejf to zestaw zaszyfrowanych plików na dysku — nazwy plików, nazwy folderów i zawartość, wszystko. Otwórz go hasłem, a drzewo, podgląd, wyszukiwanie i operacje na plikach działają dokładnie tak jak zawsze, na zawartości odszyfrowywanej w locie. Zamknij go, a na dysku zostają <strong>nieczytelne nazwy i bajty bez znaczenia</strong>.",
   "vt_fed_ic": "JEDEN ALBO TYSIĄC",
   "vt_fed_h": "Sejfy to obiekty",
@@ -445,6 +446,7 @@ window.I18N.pl = {
   "ou_sub_ic": "NAPISY",
   "ou_tiers": "<a class=\"free-word\" href=\"#free\">Darmowe</a>: dyktowanie do .txt, przy 🎤. <a class=\"prem-word\" href=\"#premium\">PREMIUM</a>: napisy, napisy na żywo, tryb hurtowy, transkrypcja do Worda, PDF i napisów oraz wszystkie tłumaczenia.",
   "ou_title": "Jeden tłumacz do <em>wszystkiego</em>.",
+  "ou_teaser": "Napisy w innym języku, nawet w trakcie filmu; nagrania zamienione w tekst; całe książki przetłumaczone. Wszystko na samym komputerze.",
   "ou_trn": "Tekst nagrania jako tekst, Word, PDF albo napisy — nawet gdy mówi się więcej niż jednym językiem. A przy 🎤 <em>Nagraj i przepisz</em> zapisuje to, co się mówi, na bieżąco.",
   "ou_trn_h": "Od dźwięku do tekstu.",
   "ou_trn_ic": "TRANSKRYPCJA I DYKTOWANIE",
@@ -463,6 +465,7 @@ window.I18N.pl = {
   // 17/11/2026: a versão dos audiolivros (a secção nova, a faixa, a descrição, as listas, a Stack)
   "au_num": "§ 01 · Audiobooki",
   "au_title": "Twoje e-booki jako <em>audiobooki</em>.",
+  "au_teaser": "Angielskie e-booki i pliki PDF czytane na głos za darmo, 28 naturalnymi głosami, i audiobooki na telefon i do samochodu.",
   "au_blurb": "Słuchaj, gdzie chcesz: w samochodzie, w telefonie, w domu albo przy komputerze. ExplorerFocus czyta na głos angielskie e-booki i pliki PDF 28 naturalnymi głosami, na twoim komputerze, a twoje książki nigdy nie są nigdzie wysyłane.",
   "au_now_ic": "SŁUCHAJ OD RAZU",
   "au_now_h": "W kilka sekund, za darmo.",

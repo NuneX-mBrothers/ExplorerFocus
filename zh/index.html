@@ -1514,6 +1514,9 @@
     padding: 22px 26px; box-shadow: 0 22px 60px -14px rgba(0,0,0,.65);
   }
   .features .feat.compacto.aberto.para-cima > .feat-det { top: auto; bottom: calc(100% - 4px); }
+  /* Aberta só por passar o rato, a caixa deixa o rato passar para o cartão de baixo (fecha-se ao sair deste); um clique
+     ou o «+» fixam-na, e aí já se rola e se clica lá dentro. */
+  .features .feat.compacto.aberto:not(.fixo) > .feat-det { pointer-events: none; }
   .features .feat.compacto .feat-det .visual { margin: 16px -26px -22px; border-radius: 0 0 10px 10px; }
   .features .feat-mais {
     position: absolute; top: 18px; inset-inline-end: 18px; width: 26px; height: 26px; padding: 0;
@@ -3535,7 +3538,7 @@
   function fechar() {
     clearTimeout(temporizador);
     if (!aberto) return;
-    aberto.classList.remove('aberto', 'para-cima');
+    aberto.classList.remove('aberto', 'para-cima', 'fixo');
     var b = aberto.querySelector('.feat-mais');
     if (b) { b.textContent = '+'; b.setAttribute('aria-expanded', 'false'); }
     aberto = null;
@@ -3557,15 +3560,19 @@
     det.style.maxHeight = Math.max(160, paraCima ? cima : baixo) + 'px';
     f.classList.toggle('para-cima', paraCima);
   }
-  function abrir(f) {
-    if (aberto === f) return;
+  function abrir(f, fixo) {
+    if (aberto === f) {
+      if (fixo) { f.classList.add('fixo'); var bf = f.querySelector('.feat-mais'); if (bf) bf.textContent = '\u2212'; }
+      return;
+    }
     fechar();
     var det = f.querySelector(':scope > .feat-det');
     if (!det) return;
     posicionar(f);
     f.classList.add('aberto');
+    if (fixo) f.classList.add('fixo');
     var b = f.querySelector('.feat-mais');
-    if (b) { b.textContent = '\u2212'; b.setAttribute('aria-expanded', 'true'); }
+    if (b) { b.textContent = fixo ? '\u2212' : '+'; b.setAttribute('aria-expanded', 'true'); }
     det.scrollTop = 0;
     aberto = f;
   }
@@ -3578,17 +3585,20 @@
       });
       f.addEventListener('mouseleave', function () {
         clearTimeout(temporizador);
-        if (aberto === f) fechar();
+        if (aberto === f && !f.classList.contains('fixo')) fechar();
       });
     }
     f.addEventListener('click', function (e) {
       if (e.target.closest('a')) return;
       if (e.target.closest('.feat-det')) return;
       clearTimeout(temporizador);
-      if (aberto === f && (!temRato || e.target.closest('.feat-mais'))) fechar(); else abrir(f);
+      var fixo = f.classList.contains('fixo');
+      if (aberto === f && fixo && (!temRato || e.target.closest('.feat-mais'))) fechar(); else abrir(f, true);
     });
+    /* O teclado: o foco a sair do cartão para outro sítio fecha-o. Um clique em texto (relatedTarget vazio) não conta:
+       desse trata o clique fora. */
     f.addEventListener('focusout', function (e) {
-      if (aberto === f && !f.contains(e.relatedTarget)) fechar();
+      if (aberto === f && e.relatedTarget && !f.contains(e.relatedTarget)) fechar();
     });
   });
   document.addEventListener('click', function (e) {
@@ -3632,7 +3642,7 @@
     if (!hash || hash.indexOf('#feat') !== 0) return;
     var f = document.getElementById(hash.slice(1));
     if (!f || !f.classList.contains('compacto')) return;
-    setTimeout(function () { abrir(f); }, espera);
+    setTimeout(function () { abrir(f, true); }, espera);
   }
   document.addEventListener('click', function (e) {
     var a = e.target.closest && e.target.closest('a');

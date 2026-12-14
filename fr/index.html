@@ -1496,7 +1496,8 @@
      e o Renomear em lote (data-destaque); depois o resto. Os compactos (o número, os selos, a frase principal e a linha das specs) e o resto abre numa janelinha por
      cima: ao passar o rato, ou com o botão «+» (no telefone, com um toque). A classe `compacto` e a `.feat-det` são postas
      pelo script; sem JS a página fica como era. Os textos não mudam: nenhuma chave nova nas 20 línguas. */
-  .features .feat[data-topo] { order: -4; }
+  .features .feat[data-topo] { order: -5; }
+  .features #vault { order: -4; }
   .features .feat[data-destaque="1"] { order: -3; }
   .features .feat[data-destaque="2"] { order: -2; }
   .features .feat[data-destaque="3"] { order: -1; }
@@ -1539,6 +1540,16 @@
   .features .feat.resumido.aberto:not(.fixo) > .feat-corpo { pointer-events: none; }
   .features .feat.resumido > .feat-mais { z-index: 42; }
   .features .feat:not(.compacto):not(.resumido) > .feat-mais { display: none; }
+  /* 14/12/2026: os cofres numa linha só (data-cofres; a secção que era cá em baixo). À vista, o número e o título; ao
+     passar o rato abre-se por baixo, com a largura da grelha, a secção inteira. A caixa recebe o rato (é comprida, lê-se
+     e rola-se a página por cima dela) e fecha quando o rato sai da linha e dela. */
+  .features .feat.compacto.linha { grid-column: span 12; }
+  .features .feat.compacto.painel.aberto > .feat-det,
+  .features .feat.compacto.painel.aberto:not(.fixo) > .feat-det {
+    max-height: none; overflow: visible; pointer-events: auto; padding: 34px 36px 36px;
+  }
+  .features #vault .vault-lead { color: var(--fg-2); font-size: 13px; line-height: 1.6; margin: 0; }
+  .features #vault p.vault-note { margin-top: 26px; color: var(--fg-2); font-size: 12.5px; line-height: 1.6; }
   .features .feat-mais {
     position: absolute; top: 18px; inset-inline-end: 18px; width: 26px; height: 26px; padding: 0;
     display: grid; place-items: center; border-radius: 6px; cursor: pointer;
@@ -2127,6 +2138,217 @@
     <p data-i18n-html="f17_p_2">Autonome, fichier unique, compressé et signé numériquement. Copiez-le sur une clé USB et il tourne sur n'importe quel Windows 11 64 bits. Il tourne aussi sur Windows 10 à partir de la version 1809, mais sans prise en charge. Pas besoin d'installer .NET. <em>net10.0-windows</em> + WPF — aucune dépendance hors du dossier de l'exécutable.</p>
   </div>
 
+  <!-- 14/12/2026, o João: «toda a secção dos cofres […] é transformada numa única linha que fica acima das bandeiras […] e
+       quando passamos o cursor por cima aparece rigorosamente a mesma informação». A secção passou, tal e qual, para este
+       cartão da grelha (o mesmo id="vault", as mesmas chaves): à vista ficam o número e o título; o resto abre por baixo, com
+       a largura da grelha. Sem JS, o cartão mostra tudo. -->
+  <!-- ══════════════════════════════════════════════════════════════════════
+       COFRE — secção nova, para a versão 2.
+  
+       ⚠ PARA A ENGENHARIA VALIDAR: cada afirmação traz a origem ao lado, em
+         comentário «spec §». O contrato é Docs/cofre-spec.md.
+  
+       ⚠ LICENCIAMENTO: escrito segundo a decisão do autor de 2026-08-14 —
+         CRIAR e ABRIR dentro do EF são AMBOS premium. Isto contraria a
+         decisão 10 e o §6.4 da spec («se o cofre exigisse licença para abrir,
+         a super-portabilidade morria no requisito que a própria funcionalidade
+         tem»). Consequência assumida no texto: a página NÃO promete que o EF
+         abre o cofre em qualquer máquina — promete que os ficheiros não ficam
+         reféns, porque qualquer app compatível os abre. A spec fica por
+         atualizar.
+       ══════════════════════════════════════════════════════════════════════ -->
+  <div class="feat w12" id="vault" data-cofres data-janela="larga">
+    <div class="num"><span data-i18n="vt_num4">§ 02 · Le coffre</span><a class="badge-pro" href="#premium" data-i18n="badge_pro">PREMIUM</a></div>
+    <h3 data-i18n-html="vt_title">Chiffré, et pourtant de simples <em>dossiers</em>.</h3>
+    <div class="vault-head">
+      <div>
+  
+        <!-- spec §0 «O que é» -->
+        <p class="vault-lead" data-i18n-html="vt_blurb">Un coffre est un ensemble de fichiers chiffrés sur le disque — noms de fichiers, noms de dossiers et contenus, tout y passe. Ouvrez-le avec votre mot de passe et l'arborescence, l'aperçu, la recherche et les opérations sur fichiers fonctionnent exactement comme avant, sur du contenu déchiffré à la volée. Fermez-le, et il ne reste sur le disque que <strong>des noms illisibles et des octets sans signification</strong>.</p>
+      </div>
+  
+      <svg class="vault-lock" viewBox="0 0 200 250" role="img" aria-labelledby="vaultLockTitle">
+        <title id="vaultLockTitle">A padlock</title>
+        <defs>
+          <linearGradient id="vlBody" x1="0" y1="0" x2=".9" y2="1">
+            <stop offset="0" stop-color="#FBE7BC"/>
+            <stop offset=".18" stop-color="#EDBC76"/>
+            <stop offset=".42" stop-color="#C89150"/>
+            <stop offset=".63" stop-color="#8A6230"/>
+            <stop offset=".84" stop-color="#D6A05B"/>
+            <stop offset="1" stop-color="#7A5629"/>
+          </linearGradient>
+          <linearGradient id="vlSide" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stop-color="#6B4A22"/>
+            <stop offset="1" stop-color="#B98A47"/>
+          </linearGradient>
+          <linearGradient id="vlShackle" x1=".1" y1="0" x2=".9" y2="1">
+            <stop offset="0" stop-color="#FBE7BC"/>
+            <stop offset=".35" stop-color="#D9A55E"/>
+            <stop offset=".7" stop-color="#8A6230"/>
+            <stop offset="1" stop-color="#C79350"/>
+          </linearGradient>
+          <linearGradient id="vlSpec" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#FFF6E2" stop-opacity=".55"/>
+            <stop offset=".45" stop-color="#FFF6E2" stop-opacity=".10"/>
+            <stop offset="1" stop-color="#FFF6E2" stop-opacity="0"/>
+          </linearGradient>
+          <radialGradient id="vlGlow" cx=".5" cy=".46" r=".6">
+            <stop offset="0" stop-color="#E0A458" stop-opacity=".20"/>
+            <stop offset="1" stop-color="#E0A458" stop-opacity="0"/>
+          </radialGradient>
+          <radialGradient id="vlShadow" cx=".5" cy=".5" r=".5">
+            <stop offset="0" stop-color="#000" stop-opacity=".55"/>
+            <stop offset="1" stop-color="#000" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+  
+        <ellipse cx="100" cy="152" rx="96" ry="104" fill="url(#vlGlow)"/>
+        <!-- sombra projetada, desviada para a direita porque a luz vem da esquerda -->
+        <ellipse cx="112" cy="240" rx="72" ry="15" fill="url(#vlShadow)"/>
+  
+        <!-- arco: o lado de trás primeiro, mais escuro e desviado, para o laço
+             ter espessura em vez de ser um risco -->
+        <path d="M69 122V90a31 31 0 0 1 62 0v32" fill="none" stroke="#6B4A22" stroke-width="18" stroke-linecap="round"/>
+        <path d="M64 124V90a36 36 0 0 1 72 0v34" fill="none" stroke="url(#vlShackle)" stroke-width="17" stroke-linecap="round"/>
+        <!-- especular do arco: fino, curto, e só onde a luz bate -->
+        <path d="M70 108V92a30 30 0 0 1 26-29" fill="none" stroke="#FFF6E2" stroke-width="3" stroke-linecap="round" opacity=".62"/>
+  
+        <!-- face ESQUERDA (a espessura que a rotação descobre) -->
+        <path d="M34 140 L23 133 V216 L34 224 Z" fill="url(#vlSide)"/>
+        <!-- rebordo de baixo, na sombra -->
+        <path d="M34 224 L23 216 q4 14 18 15 Z" fill="#4A3316"/>
+  
+        <!-- corpo -->
+        <rect x="32" y="118" width="136" height="114" rx="22" fill="url(#vlBody)"/>
+        <!-- especular grande, na diagonal da luz -->
+        <path d="M54 118h34L46 226a22 22 0 0 1-14-20v-66a22 22 0 0 1 22-22Z" fill="url(#vlSpec)"/>
+        <!-- fio de luz no bordo superior-esquerdo, e sombra no oposto -->
+        <path d="M54 118.9h60" stroke="#FFF6E2" stroke-opacity=".55" stroke-width="1.6" stroke-linecap="round"/>
+        <path d="M33 145v50" stroke="#FFF6E2" stroke-opacity=".30" stroke-width="1.4" stroke-linecap="round"/>
+        <path d="M167 150v46" stroke="#3A2810" stroke-opacity=".55" stroke-width="2" stroke-linecap="round"/>
+        <!-- friso gravado -->
+        <rect x="46" y="132" width="108" height="86" rx="13" fill="none" stroke="#5C401E" stroke-opacity=".6"/>
+        <rect x="47.2" y="133.2" width="108" height="86" rx="13" fill="none" stroke="#FBE7BC" stroke-opacity=".16"/>
+  
+        <!-- buraco da fechadura: escuro, com luz no bordo de baixo -->
+        <circle cx="100" cy="164" r="14" fill="#241706"/>
+        <path d="M94.5 172h11l3.5 30h-18Z" fill="#241706"/>
+        <path d="M88 170a14 14 0 0 0 24 0" fill="none" stroke="#FBE7BC" stroke-opacity=".34" stroke-width="1.6"/>
+        <circle cx="100" cy="164" r="14" fill="none" stroke="#3A2810" stroke-opacity=".7"/>
+      </svg>
+    </div>
+  
+    <div class="vault-grid">
+      <!-- spec §12.1b «o cofre é um objeto idêntico aos outros, que pode existir
+           em qualquer perfil e em qualquer quantidade» (decisão do autor,
+           2026-08-07, saída B).
+           ⚠ PARA A ENGENHARIA: o §5.1 («N sub-cofres, um por disco, federados
+           pelo perfil») está DESATUALIZADO — foi revogado por esta decisão. Este
+           cartão segue a §12.1b e o comportamento real descrito pelo autor. -->
+      <div class="stack-cell">
+        <div class="ic" data-i18n="vt_fed_ic">UN, OU MILLE</div>
+        <h4 data-i18n="vt_fed_h">Les coffres sont des objets</h4>
+        <p data-i18n="vt_fed">Un coffre est une branche comme une autre — mettez-en un sur un disque, ou cent, à côté des dossiers ordinaires. Chacun porte son propre mot de passe. Un seul geste ouvre tous ceux qui en partagent un, qu'il y en ait un ou mille, et un seul geste les referme tous.</p>
+      </div>
+  
+      <!-- ⛔ SO NESTA COPIA. NAO replicar para producao antes do portao da §12.
+           Ordem dele, 2026-08-19: «isto SO entra no site do cofre, ainda nao
+           publicavel». O habito destes dias e replicar cada alteracao nas duas
+           copias -- esta e a excepcao, e e por isso que esta escrito aqui.
+  
+           spec 3.1: a chave de recuperacao E a chave-mestra escrita por extenso.
+           48 palavras CALCULADAS (512 bits + 16 de verificacao, a 11 bits por
+           palavra), lista BIP-39 inglesa (MIT).
+           NAO se anuncia como «compativel com BIP-39» -- usa-se o alfabeto e a
+           regra de verificacao, nao o formato: 512 bits esta fora dos tamanhos que
+           a especificacao deles preve, e nenhuma carteira le estas palavras.
+           A frase «nos tambem nao conseguimos» e ordem expressa dele: nao ha como
+           recorrer ao fabricante, e isso tem de estar dito.
+           A revogacao NAO existe e nao esta planeada (decisao dele, 2026-08-19) --
+           por isso o texto nao promete que mudar a password anule as palavras. -->
+      <div class="stack-cell">
+        <div class="ic" data-i18n="vt_seed_ic">48 MOTS</div>
+        <h4 data-i18n="vt_seed_h">La seule autre entrée</h4>
+        <p data-i18n="vt_seed">Chaque coffre génère ses propres 48 mots à sa création — sa clé, écrite en toutes lettres. Le mot de passe ou ces mots : rien d'autre n'ouvre un coffre. Nous non plus — les deux perdus, le coffre est perdu. Gardez les mots là où le coffre n'est pas.</p>
+      </div>
+  
+      <!-- spec §8.5 e §8.5.0 · provado em produção: ffmpeg, Word, WinRAR e o
+           gravador do EF escreveram numa unidade montada, verificado ao byte -->
+      <div class="stack-cell">
+        <div class="ic" data-i18n="vt_letter_ic">UNE LETTRE DE LECTEUR</div>
+        <h4 data-i18n="vt_letter_h">Ouvert à toutes les apps</h4>
+        <p data-i18n="vt_letter">Donnez une lettre de lecteur à un coffre et il devient un lecteur ordinaire pour tout ce qui tourne sur la machine — ffmpeg, Word, WinRAR et l'enregistreur de l'explorateur y écrivent directement. Monter, c'est échanger la discrétion contre la compatibilité : voilà pourquoi ce n'est jamais le réglage par défaut.</p>
+      </div>
+  
+      <!-- spec §2 decisão 3 «cifra por BLOCOS, não por ficheiro inteiro — sem
+           isto, um vídeo de 4 GB tem de ir todo para memória e não se pode
+           saltar para o minuto 40» · §8.1 (média servida por 127.0.0.1) -->
+      <div class="stack-cell">
+        <div class="ic" data-i18n="vt_blocks_ic">SANS ATTENTE</div>
+        <h4 data-i18n="vt_blocks_h">Lire et jouer à l'intérieur</h4>
+        <p data-i18n="vt_blocks">Les fichiers sont chiffrés par blocs, et non d'un seul tenant. Une vidéo de 4 Go n'a jamais besoin d'être déchiffrée en mémoire d'abord — l'aperçu s'ouvre, et vous sautez directement à la quarantième minute. Documents, livres et images s'affichent de la même façon, dans le coffre.</p>
+      </div>
+  
+      <!-- Dois cartões e não um: a dimensão do COFRE e a dimensão do FICHEIRO
+           são coisas diferentes, e juntas confundiam quem não é da área. -->
+      <div class="stack-cell">
+        <div class="ic" data-i18n="vt_vsize_ic">TAILLE DU COFFRE</div>
+        <h4 data-i18n="vt_vsize_h">Aussi grand que son disque</h4>
+        <p data-i18n="vt_vsize">Aucune limite de notre côté. Un coffre contient un seul fichier, ou plusieurs To répartis sur des milliers. Il s'arrête où le disque s'arrête.</p>
+      </div>
+  
+      <!-- spec §9.1 · o cifrado é ~0,09% maior (68 B de cabeçalho + 28 B por
+           bloco de 32 KiB), por isso a verificação corre contra o tamanho
+           CIFRADO e recusa ANTES de começar, dizendo o número real -->
+      <div class="stack-cell">
+        <div class="ic" data-i18n="vt_fsize_ic">TAILLE DU FICHIER</div>
+        <h4 data-i18n="vt_fsize_h">Ce que le disque permet</h4>
+        <p data-i18n="vt_fsize">16 To en NTFS, 16 Eo en exFAT — et 4 Go en FAT32, parce que c'est la limite de FAT32 et non la nôtre. Le chiffrement ajoute environ 0,09 %, donc un fichier qui tenait tout juste ne tient plus : la vérification porte sur la taille chiffrée et refuse avant de commencer, avec le vrai chiffre.</p>
+      </div>
+  
+      <!-- spec §2 decisão 4 · formato do Cryptomator (v8), reimplementado a
+           partir da especificação pública.
+           Os DOIS sentidos estão provados no cofre-plano.md:
+             B1 ✅ abrimos um cofre feito pelo Cryptomator
+             B2 ✅ lido de ponta a ponta — 25 ficheiros, 3 níveis, 52 MB
+             B3 ✅ o encurtamento de nomes dá exatamente o mesmo nome curto
+             B5 ✅ o Cryptomator abriu um cofre nosso, «sem uma queixa»
+           ⚠ Abrir um cofre pré-existente DENTRO do EF exige PREMIUM (autor,
+             2026-08-14) — está dito, porque esta é a frase com mais hipóteses
+             de ser lida sozinha num resultado de pesquisa. -->
+      <div class="stack-cell">
+        <div class="ic" data-i18n="vt_open_ic">PAS À NOUS DE LES RETENIR</div>
+        <h4 data-i18n="vt_open_h">Format Cryptomator</h4>
+        <p data-i18n="vt_open">Le format est celui de Cryptomator, reconstruit à partir de sa spécification publique, et il fonctionne dans les deux sens — testé. Les coffres créés ici s'ouvrent dans Cryptomator sous Android, iOS, Mac et Linux, sans rien à convertir. Les coffres que vous avez déjà s'ouvrent ici aussi. Si ExplorerFocus disparaissait demain, les fichiers, eux, resteraient.</p>
+      </div>
+    </div>
+  
+    <!-- spec §1 «Modelo de ameaça» — a spec obriga a que isto apareça na
+         interface, em linguagem simples. Vai também para a página. -->
+    <div class="vault-threat">
+      <div class="vault-col yes">
+        <h4 data-i18n="vt_yes_h">Protège contre</h4>
+        <ul data-i18n-html="vt_yes"><li>Quiconque copie le dossier ou le disque — synchronisation cloud, clé USB perdue, sauvegarde entre d'autres mains</li><li>Quiconque vole l'ordinateur pendant qu'il est éteint</li><li>Quiconque a un accès en lecture au disque, sans le mot de passe</li></ul>
+      </div>
+      <div class="vault-col no">
+        <h4 data-i18n="vt_no_h">Ne protège pas contre</h4>
+        <ul data-i18n-html="vt_no"><li>Un logiciel malveillant qui tourne sous votre compte <strong>avec le coffre ouvert</strong> — il lit les fichiers déchiffrés, comme n'importe quel programme</li><li>Les enregistreurs de frappe, ou quiconque s'assoit devant votre machine déverrouillée avec le coffre ouvert</li><li>Les copies d'un fichier qui existaient déjà en clair avant son entrée</li><li>Quelqu'un qui <strong>écrit</strong> sur le disque coffre fermé : il ne peut pas altérer votre contenu — l'authentification le détecte — mais il peut supprimer des fichiers</li></ul>
+      </div>
+    </div>
+  
+    <!-- spec §1, primeira linha: «prometer segurança a mais é a pior coisa que
+         uma funcionalidade destas pode fazer» -->
+    <p class="vault-note" data-i18n-html="vt_honest"><strong>Pourquoi cette seconde colonne existe :</strong> promettre plus de sécurité qu'il n'y en a est la pire chose qu'une fonctionnalité pareille puisse faire. Tous les produits de cette catégorie pourraient publier cette liste. Presque aucun ne le fait.</p>
+  
+    <!-- spec §9.1, nota final: o layout achatado (d/XX/YYY…) resolve quase
+         sozinho o limite de 260 caracteres do Windows -->
+    <p class="vault-note" data-i18n-html="vt_paths"><strong>Un effet de bord bon à connaître :</strong> chaque dossier chiffré vit à la même faible profondeur sur le disque, donc un dossier à vingt niveaux reste un chemin en quatre parties. Des chemins que l'Explorateur Windows refuse d'ouvrir fonctionnent dans un coffre.</p>
+  
+  
+    <p class="vault-note" data-i18n-html="vt_premium"><a class="prem-word" href="#premium">PREMIUM</a> — créer des coffres. Les ouvrir est gratuit, y compris ceux créés ailleurs.</p>
+  </div>
+
   <!-- Cartão novo (2026-08-14). Entrou AQUI, no fim da zona grátis e a seguir
        ao «single .exe», porque é da mesma família: qualidade de produto, não
        funcionalidade. Para lhe abrir espaço, os antigos 18–28 passaram a 19–29
@@ -2490,212 +2712,7 @@
 
 </section>
 
-<!-- ══════════════════════════════════════════════════════════════════════
-     COFRE — secção nova, para a versão 2.
-
-     ⚠ PARA A ENGENHARIA VALIDAR: cada afirmação traz a origem ao lado, em
-       comentário «spec §». O contrato é Docs/cofre-spec.md.
-
-     ⚠ LICENCIAMENTO: escrito segundo a decisão do autor de 2026-08-14 —
-       CRIAR e ABRIR dentro do EF são AMBOS premium. Isto contraria a
-       decisão 10 e o §6.4 da spec («se o cofre exigisse licença para abrir,
-       a super-portabilidade morria no requisito que a própria funcionalidade
-       tem»). Consequência assumida no texto: a página NÃO promete que o EF
-       abre o cofre em qualquer máquina — promete que os ficheiros não ficam
-       reféns, porque qualquer app compatível os abre. A spec fica por
-       atualizar.
-     ══════════════════════════════════════════════════════════════════════ -->
-<section class="vault" id="vault">
-  <div class="vault-head">
-    <div>
-      <div class="section-num"><span data-i18n="vt_num4">§ 02 · Le coffre</span><a class="badge-pro" href="#premium" data-i18n="badge_pro">PREMIUM</a></div>
-      <h2 data-i18n-html="vt_title">Chiffré, et pourtant de simples <em>dossiers</em>.</h2>
-
-      <!-- spec §0 «O que é» -->
-      <p class="vault-lead" data-i18n-html="vt_blurb">Un coffre est un ensemble de fichiers chiffrés sur le disque — noms de fichiers, noms de dossiers et contenus, tout y passe. Ouvrez-le avec votre mot de passe et l'arborescence, l'aperçu, la recherche et les opérations sur fichiers fonctionnent exactement comme avant, sur du contenu déchiffré à la volée. Fermez-le, et il ne reste sur le disque que <strong>des noms illisibles et des octets sans signification</strong>.</p>
-    </div>
-
-    <svg class="vault-lock" viewBox="0 0 200 250" role="img" aria-labelledby="vaultLockTitle">
-      <title id="vaultLockTitle">A padlock</title>
-      <defs>
-        <linearGradient id="vlBody" x1="0" y1="0" x2=".9" y2="1">
-          <stop offset="0" stop-color="#FBE7BC"/>
-          <stop offset=".18" stop-color="#EDBC76"/>
-          <stop offset=".42" stop-color="#C89150"/>
-          <stop offset=".63" stop-color="#8A6230"/>
-          <stop offset=".84" stop-color="#D6A05B"/>
-          <stop offset="1" stop-color="#7A5629"/>
-        </linearGradient>
-        <linearGradient id="vlSide" x1="0" y1="0" x2="1" y2="0">
-          <stop offset="0" stop-color="#6B4A22"/>
-          <stop offset="1" stop-color="#B98A47"/>
-        </linearGradient>
-        <linearGradient id="vlShackle" x1=".1" y1="0" x2=".9" y2="1">
-          <stop offset="0" stop-color="#FBE7BC"/>
-          <stop offset=".35" stop-color="#D9A55E"/>
-          <stop offset=".7" stop-color="#8A6230"/>
-          <stop offset="1" stop-color="#C79350"/>
-        </linearGradient>
-        <linearGradient id="vlSpec" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stop-color="#FFF6E2" stop-opacity=".55"/>
-          <stop offset=".45" stop-color="#FFF6E2" stop-opacity=".10"/>
-          <stop offset="1" stop-color="#FFF6E2" stop-opacity="0"/>
-        </linearGradient>
-        <radialGradient id="vlGlow" cx=".5" cy=".46" r=".6">
-          <stop offset="0" stop-color="#E0A458" stop-opacity=".20"/>
-          <stop offset="1" stop-color="#E0A458" stop-opacity="0"/>
-        </radialGradient>
-        <radialGradient id="vlShadow" cx=".5" cy=".5" r=".5">
-          <stop offset="0" stop-color="#000" stop-opacity=".55"/>
-          <stop offset="1" stop-color="#000" stop-opacity="0"/>
-        </radialGradient>
-      </defs>
-
-      <ellipse cx="100" cy="152" rx="96" ry="104" fill="url(#vlGlow)"/>
-      <!-- sombra projetada, desviada para a direita porque a luz vem da esquerda -->
-      <ellipse cx="112" cy="240" rx="72" ry="15" fill="url(#vlShadow)"/>
-
-      <!-- arco: o lado de trás primeiro, mais escuro e desviado, para o laço
-           ter espessura em vez de ser um risco -->
-      <path d="M69 122V90a31 31 0 0 1 62 0v32" fill="none" stroke="#6B4A22" stroke-width="18" stroke-linecap="round"/>
-      <path d="M64 124V90a36 36 0 0 1 72 0v34" fill="none" stroke="url(#vlShackle)" stroke-width="17" stroke-linecap="round"/>
-      <!-- especular do arco: fino, curto, e só onde a luz bate -->
-      <path d="M70 108V92a30 30 0 0 1 26-29" fill="none" stroke="#FFF6E2" stroke-width="3" stroke-linecap="round" opacity=".62"/>
-
-      <!-- face ESQUERDA (a espessura que a rotação descobre) -->
-      <path d="M34 140 L23 133 V216 L34 224 Z" fill="url(#vlSide)"/>
-      <!-- rebordo de baixo, na sombra -->
-      <path d="M34 224 L23 216 q4 14 18 15 Z" fill="#4A3316"/>
-
-      <!-- corpo -->
-      <rect x="32" y="118" width="136" height="114" rx="22" fill="url(#vlBody)"/>
-      <!-- especular grande, na diagonal da luz -->
-      <path d="M54 118h34L46 226a22 22 0 0 1-14-20v-66a22 22 0 0 1 22-22Z" fill="url(#vlSpec)"/>
-      <!-- fio de luz no bordo superior-esquerdo, e sombra no oposto -->
-      <path d="M54 118.9h60" stroke="#FFF6E2" stroke-opacity=".55" stroke-width="1.6" stroke-linecap="round"/>
-      <path d="M33 145v50" stroke="#FFF6E2" stroke-opacity=".30" stroke-width="1.4" stroke-linecap="round"/>
-      <path d="M167 150v46" stroke="#3A2810" stroke-opacity=".55" stroke-width="2" stroke-linecap="round"/>
-      <!-- friso gravado -->
-      <rect x="46" y="132" width="108" height="86" rx="13" fill="none" stroke="#5C401E" stroke-opacity=".6"/>
-      <rect x="47.2" y="133.2" width="108" height="86" rx="13" fill="none" stroke="#FBE7BC" stroke-opacity=".16"/>
-
-      <!-- buraco da fechadura: escuro, com luz no bordo de baixo -->
-      <circle cx="100" cy="164" r="14" fill="#241706"/>
-      <path d="M94.5 172h11l3.5 30h-18Z" fill="#241706"/>
-      <path d="M88 170a14 14 0 0 0 24 0" fill="none" stroke="#FBE7BC" stroke-opacity=".34" stroke-width="1.6"/>
-      <circle cx="100" cy="164" r="14" fill="none" stroke="#3A2810" stroke-opacity=".7"/>
-    </svg>
-  </div>
-
-  <div class="vault-grid">
-    <!-- spec §12.1b «o cofre é um objeto idêntico aos outros, que pode existir
-         em qualquer perfil e em qualquer quantidade» (decisão do autor,
-         2026-08-07, saída B).
-         ⚠ PARA A ENGENHARIA: o §5.1 («N sub-cofres, um por disco, federados
-         pelo perfil») está DESATUALIZADO — foi revogado por esta decisão. Este
-         cartão segue a §12.1b e o comportamento real descrito pelo autor. -->
-    <div class="stack-cell">
-      <div class="ic" data-i18n="vt_fed_ic">UN, OU MILLE</div>
-      <h4 data-i18n="vt_fed_h">Les coffres sont des objets</h4>
-      <p data-i18n="vt_fed">Un coffre est une branche comme une autre — mettez-en un sur un disque, ou cent, à côté des dossiers ordinaires. Chacun porte son propre mot de passe. Un seul geste ouvre tous ceux qui en partagent un, qu'il y en ait un ou mille, et un seul geste les referme tous.</p>
-    </div>
-
-    <!-- ⛔ SO NESTA COPIA. NAO replicar para producao antes do portao da §12.
-         Ordem dele, 2026-08-19: «isto SO entra no site do cofre, ainda nao
-         publicavel». O habito destes dias e replicar cada alteracao nas duas
-         copias -- esta e a excepcao, e e por isso que esta escrito aqui.
-
-         spec 3.1: a chave de recuperacao E a chave-mestra escrita por extenso.
-         48 palavras CALCULADAS (512 bits + 16 de verificacao, a 11 bits por
-         palavra), lista BIP-39 inglesa (MIT).
-         NAO se anuncia como «compativel com BIP-39» -- usa-se o alfabeto e a
-         regra de verificacao, nao o formato: 512 bits esta fora dos tamanhos que
-         a especificacao deles preve, e nenhuma carteira le estas palavras.
-         A frase «nos tambem nao conseguimos» e ordem expressa dele: nao ha como
-         recorrer ao fabricante, e isso tem de estar dito.
-         A revogacao NAO existe e nao esta planeada (decisao dele, 2026-08-19) --
-         por isso o texto nao promete que mudar a password anule as palavras. -->
-    <div class="stack-cell">
-      <div class="ic" data-i18n="vt_seed_ic">48 MOTS</div>
-      <h4 data-i18n="vt_seed_h">La seule autre entrée</h4>
-      <p data-i18n="vt_seed">Chaque coffre génère ses propres 48 mots à sa création — sa clé, écrite en toutes lettres. Le mot de passe ou ces mots : rien d'autre n'ouvre un coffre. Nous non plus — les deux perdus, le coffre est perdu. Gardez les mots là où le coffre n'est pas.</p>
-    </div>
-
-    <!-- spec §8.5 e §8.5.0 · provado em produção: ffmpeg, Word, WinRAR e o
-         gravador do EF escreveram numa unidade montada, verificado ao byte -->
-    <div class="stack-cell">
-      <div class="ic" data-i18n="vt_letter_ic">UNE LETTRE DE LECTEUR</div>
-      <h4 data-i18n="vt_letter_h">Ouvert à toutes les apps</h4>
-      <p data-i18n="vt_letter">Donnez une lettre de lecteur à un coffre et il devient un lecteur ordinaire pour tout ce qui tourne sur la machine — ffmpeg, Word, WinRAR et l'enregistreur de l'explorateur y écrivent directement. Monter, c'est échanger la discrétion contre la compatibilité : voilà pourquoi ce n'est jamais le réglage par défaut.</p>
-    </div>
-
-    <!-- spec §2 decisão 3 «cifra por BLOCOS, não por ficheiro inteiro — sem
-         isto, um vídeo de 4 GB tem de ir todo para memória e não se pode
-         saltar para o minuto 40» · §8.1 (média servida por 127.0.0.1) -->
-    <div class="stack-cell">
-      <div class="ic" data-i18n="vt_blocks_ic">SANS ATTENTE</div>
-      <h4 data-i18n="vt_blocks_h">Lire et jouer à l'intérieur</h4>
-      <p data-i18n="vt_blocks">Les fichiers sont chiffrés par blocs, et non d'un seul tenant. Une vidéo de 4 Go n'a jamais besoin d'être déchiffrée en mémoire d'abord — l'aperçu s'ouvre, et vous sautez directement à la quarantième minute. Documents, livres et images s'affichent de la même façon, dans le coffre.</p>
-    </div>
-
-    <!-- Dois cartões e não um: a dimensão do COFRE e a dimensão do FICHEIRO
-         são coisas diferentes, e juntas confundiam quem não é da área. -->
-    <div class="stack-cell">
-      <div class="ic" data-i18n="vt_vsize_ic">TAILLE DU COFFRE</div>
-      <h4 data-i18n="vt_vsize_h">Aussi grand que son disque</h4>
-      <p data-i18n="vt_vsize">Aucune limite de notre côté. Un coffre contient un seul fichier, ou plusieurs To répartis sur des milliers. Il s'arrête où le disque s'arrête.</p>
-    </div>
-
-    <!-- spec §9.1 · o cifrado é ~0,09% maior (68 B de cabeçalho + 28 B por
-         bloco de 32 KiB), por isso a verificação corre contra o tamanho
-         CIFRADO e recusa ANTES de começar, dizendo o número real -->
-    <div class="stack-cell">
-      <div class="ic" data-i18n="vt_fsize_ic">TAILLE DU FICHIER</div>
-      <h4 data-i18n="vt_fsize_h">Ce que le disque permet</h4>
-      <p data-i18n="vt_fsize">16 To en NTFS, 16 Eo en exFAT — et 4 Go en FAT32, parce que c'est la limite de FAT32 et non la nôtre. Le chiffrement ajoute environ 0,09 %, donc un fichier qui tenait tout juste ne tient plus : la vérification porte sur la taille chiffrée et refuse avant de commencer, avec le vrai chiffre.</p>
-    </div>
-
-    <!-- spec §2 decisão 4 · formato do Cryptomator (v8), reimplementado a
-         partir da especificação pública.
-         Os DOIS sentidos estão provados no cofre-plano.md:
-           B1 ✅ abrimos um cofre feito pelo Cryptomator
-           B2 ✅ lido de ponta a ponta — 25 ficheiros, 3 níveis, 52 MB
-           B3 ✅ o encurtamento de nomes dá exatamente o mesmo nome curto
-           B5 ✅ o Cryptomator abriu um cofre nosso, «sem uma queixa»
-         ⚠ Abrir um cofre pré-existente DENTRO do EF exige PREMIUM (autor,
-           2026-08-14) — está dito, porque esta é a frase com mais hipóteses
-           de ser lida sozinha num resultado de pesquisa. -->
-    <div class="stack-cell">
-      <div class="ic" data-i18n="vt_open_ic">PAS À NOUS DE LES RETENIR</div>
-      <h4 data-i18n="vt_open_h">Format Cryptomator</h4>
-      <p data-i18n="vt_open">Le format est celui de Cryptomator, reconstruit à partir de sa spécification publique, et il fonctionne dans les deux sens — testé. Les coffres créés ici s'ouvrent dans Cryptomator sous Android, iOS, Mac et Linux, sans rien à convertir. Les coffres que vous avez déjà s'ouvrent ici aussi. Si ExplorerFocus disparaissait demain, les fichiers, eux, resteraient.</p>
-    </div>
-  </div>
-
-  <!-- spec §1 «Modelo de ameaça» — a spec obriga a que isto apareça na
-       interface, em linguagem simples. Vai também para a página. -->
-  <div class="vault-threat">
-    <div class="vault-col yes">
-      <h4 data-i18n="vt_yes_h">Protège contre</h4>
-      <ul data-i18n-html="vt_yes"><li>Quiconque copie le dossier ou le disque — synchronisation cloud, clé USB perdue, sauvegarde entre d'autres mains</li><li>Quiconque vole l'ordinateur pendant qu'il est éteint</li><li>Quiconque a un accès en lecture au disque, sans le mot de passe</li></ul>
-    </div>
-    <div class="vault-col no">
-      <h4 data-i18n="vt_no_h">Ne protège pas contre</h4>
-      <ul data-i18n-html="vt_no"><li>Un logiciel malveillant qui tourne sous votre compte <strong>avec le coffre ouvert</strong> — il lit les fichiers déchiffrés, comme n'importe quel programme</li><li>Les enregistreurs de frappe, ou quiconque s'assoit devant votre machine déverrouillée avec le coffre ouvert</li><li>Les copies d'un fichier qui existaient déjà en clair avant son entrée</li><li>Quelqu'un qui <strong>écrit</strong> sur le disque coffre fermé : il ne peut pas altérer votre contenu — l'authentification le détecte — mais il peut supprimer des fichiers</li></ul>
-    </div>
-  </div>
-
-  <!-- spec §1, primeira linha: «prometer segurança a mais é a pior coisa que
-       uma funcionalidade destas pode fazer» -->
-  <p class="vault-note" data-i18n-html="vt_honest"><strong>Pourquoi cette seconde colonne existe :</strong> promettre plus de sécurité qu'il n'y en a est la pire chose qu'une fonctionnalité pareille puisse faire. Tous les produits de cette catégorie pourraient publier cette liste. Presque aucun ne le fait.</p>
-
-  <!-- spec §9.1, nota final: o layout achatado (d/XX/YYY…) resolve quase
-       sozinho o limite de 260 caracteres do Windows -->
-  <p class="vault-note" data-i18n-html="vt_paths"><strong>Un effet de bord bon à connaître :</strong> chaque dossier chiffré vit à la même faible profondeur sur le disque, donc un dossier à vingt niveaux reste un chemin en quatre parties. Des chemins que l'Explorateur Windows refuse d'ouvrir fonctionnent dans un coffre.</p>
-
-
-  <p class="vault-note" data-i18n-html="vt_premium"><a class="prem-word" href="#premium">PREMIUM</a> — créer des coffres. Les ouvrir est gratuit, y compris ceux créés ailleurs.</p>
-</section>
+<!-- 14/12/2026: a secção do cofre passou para uma linha da grelha dos cartões (id="vault"), por cima das línguas. -->
 
 <!-- ══════════════════════════════════════════════════════════════════════
      OUVIR E ESCREVER — a 2.1.2 (20/10/2026). Textos aprovados.
@@ -3551,11 +3568,12 @@
     b.setAttribute('aria-expanded', 'false');
     f.insertBefore(b, f.firstChild);
     f.classList.add('compacto');
+    if (f.hasAttribute('data-cofres')) f.classList.add('linha', 'painel');
     cartoes.push(f);
   });
   if (!cartoes.length) return;
   var topo = cartoes.filter(function (f) { return f.hasAttribute('data-topo'); });
-  var resto = cartoes.filter(function (f) { return !f.hasAttribute('data-topo'); });
+  var resto = cartoes.filter(function (f) { return !f.hasAttribute('data-topo') && !f.hasAttribute('data-cofres'); });
 
   /* O Renomear em lote (data-resumo): o conteúdo vai para uma .feat-corpo; só no ecrã largo, onde fica ao lado do 3D, o
      cartão ganha a classe `resumido` (o CSS corta-o à altura do 3D e abre-o inteiro por cima). Fora disso fica como era. */
@@ -3612,6 +3630,8 @@
     det.style.width = w + 'px';
     det.style.left = (x - r.left) + 'px';
     det.style.right = 'auto';
+    /* Os cofres: abre sempre por baixo e inteira (rola-se a página para a ler). */
+    if (f.classList.contains('painel')) { det.style.maxHeight = 'none'; f.classList.remove('para-cima'); return; }
     var baixo = vh - r.bottom - 12, cima = r.top - 80;
     var paraCima = baixo < 260 && cima > baixo;
     det.style.maxHeight = Math.max(160, paraCima ? cima : baixo) + 'px';
@@ -3703,7 +3723,7 @@
 
   /* As novidades e um endereço com #featNN: o cartão compacto abre-se depois do salto. */
   function abrirPorHash(hash, espera) {
-    if (!hash || hash.indexOf('#feat') !== 0) return;
+    if (!hash || !/^#(feat|vault$)/.test(hash)) return;
     var f = document.getElementById(hash.slice(1));
     if (!f || !ativo(f)) return;
     setTimeout(function () { abrir(f, true); }, espera);

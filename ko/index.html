@@ -1496,7 +1496,8 @@
      e o Renomear em lote (data-destaque); depois o resto. Os compactos (o número, os selos, a frase principal e a linha das specs) e o resto abre numa janelinha por
      cima: ao passar o rato, ou com o botão «+» (no telefone, com um toque). A classe `compacto` e a `.feat-det` são postas
      pelo script; sem JS a página fica como era. Os textos não mudam: nenhuma chave nova nas 20 línguas. */
-  .features .feat[data-topo] { order: -4; }
+  .features .feat[data-topo] { order: -5; }
+  .features #vault { order: -4; }
   .features .feat[data-destaque="1"] { order: -3; }
   .features .feat[data-destaque="2"] { order: -2; }
   .features .feat[data-destaque="3"] { order: -1; }
@@ -1539,6 +1540,16 @@
   .features .feat.resumido.aberto:not(.fixo) > .feat-corpo { pointer-events: none; }
   .features .feat.resumido > .feat-mais { z-index: 42; }
   .features .feat:not(.compacto):not(.resumido) > .feat-mais { display: none; }
+  /* 14/12/2026: os cofres numa linha só (data-cofres; a secção que era cá em baixo). À vista, o número e o título; ao
+     passar o rato abre-se por baixo, com a largura da grelha, a secção inteira. A caixa recebe o rato (é comprida, lê-se
+     e rola-se a página por cima dela) e fecha quando o rato sai da linha e dela. */
+  .features .feat.compacto.linha { grid-column: span 12; }
+  .features .feat.compacto.painel.aberto > .feat-det,
+  .features .feat.compacto.painel.aberto:not(.fixo) > .feat-det {
+    max-height: none; overflow: visible; pointer-events: auto; padding: 34px 36px 36px;
+  }
+  .features #vault .vault-lead { color: var(--fg-2); font-size: 13px; line-height: 1.6; margin: 0; }
+  .features #vault p.vault-note { margin-top: 26px; color: var(--fg-2); font-size: 12.5px; line-height: 1.6; }
   .features .feat-mais {
     position: absolute; top: 18px; inset-inline-end: 18px; width: 26px; height: 26px; padding: 0;
     display: grid; place-items: center; border-radius: 6px; cursor: pointer;
@@ -2127,6 +2138,217 @@
     <p data-i18n-html="f17_p_2">독립 실행, 단일 파일, 압축되고 디지털 서명까지. USB에 복사하면 어떤 64비트 Windows 11에서도 돕니다. 버전 1809 이상의 Windows 10에서도 돌지만, 지원은 하지 않습니다. .NET을 설치할 필요는 없습니다. <em>net10.0-windows</em> + WPF — 실행 파일 폴더 밖의 의존성은 없습니다.</p>
   </div>
 
+  <!-- 14/12/2026, o João: «toda a secção dos cofres […] é transformada numa única linha que fica acima das bandeiras […] e
+       quando passamos o cursor por cima aparece rigorosamente a mesma informação». A secção passou, tal e qual, para este
+       cartão da grelha (o mesmo id="vault", as mesmas chaves): à vista ficam o número e o título; o resto abre por baixo, com
+       a largura da grelha. Sem JS, o cartão mostra tudo. -->
+  <!-- ══════════════════════════════════════════════════════════════════════
+       COFRE — secção nova, para a versão 2.
+  
+       ⚠ PARA A ENGENHARIA VALIDAR: cada afirmação traz a origem ao lado, em
+         comentário «spec §». O contrato é Docs/cofre-spec.md.
+  
+       ⚠ LICENCIAMENTO: escrito segundo a decisão do autor de 2026-08-14 —
+         CRIAR e ABRIR dentro do EF são AMBOS premium. Isto contraria a
+         decisão 10 e o §6.4 da spec («se o cofre exigisse licença para abrir,
+         a super-portabilidade morria no requisito que a própria funcionalidade
+         tem»). Consequência assumida no texto: a página NÃO promete que o EF
+         abre o cofre em qualquer máquina — promete que os ficheiros não ficam
+         reféns, porque qualquer app compatível os abre. A spec fica por
+         atualizar.
+       ══════════════════════════════════════════════════════════════════════ -->
+  <div class="feat w12" id="vault" data-cofres data-janela="larga">
+    <div class="num"><span data-i18n="vt_num4">§ 02 · 금고</span><a class="badge-pro" href="#premium" data-i18n="badge_pro">PREMIUM</a></div>
+    <h3 data-i18n-html="vt_title">암호화되어 있지만, 여전히 그저 <em>폴더</em>입니다.</h3>
+    <div class="vault-head">
+      <div>
+  
+        <!-- spec §0 «O que é» -->
+        <p class="vault-lead" data-i18n-html="vt_blurb">금고는 디스크 위의 암호화된 파일 묶음입니다 — 파일 이름, 폴더 이름, 내용까지 전부. 비밀번호로 열면 트리, 미리보기, 검색, 파일 작업이 늘 하던 그대로, 실시간으로 복호화된 내용 위에서 동작합니다. 닫으면 디스크에 남는 것은 <strong>읽을 수 없는 이름과 의미 없는 바이트</strong>뿐입니다.</p>
+      </div>
+  
+      <svg class="vault-lock" viewBox="0 0 200 250" role="img" aria-labelledby="vaultLockTitle">
+        <title id="vaultLockTitle">A padlock</title>
+        <defs>
+          <linearGradient id="vlBody" x1="0" y1="0" x2=".9" y2="1">
+            <stop offset="0" stop-color="#FBE7BC"/>
+            <stop offset=".18" stop-color="#EDBC76"/>
+            <stop offset=".42" stop-color="#C89150"/>
+            <stop offset=".63" stop-color="#8A6230"/>
+            <stop offset=".84" stop-color="#D6A05B"/>
+            <stop offset="1" stop-color="#7A5629"/>
+          </linearGradient>
+          <linearGradient id="vlSide" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stop-color="#6B4A22"/>
+            <stop offset="1" stop-color="#B98A47"/>
+          </linearGradient>
+          <linearGradient id="vlShackle" x1=".1" y1="0" x2=".9" y2="1">
+            <stop offset="0" stop-color="#FBE7BC"/>
+            <stop offset=".35" stop-color="#D9A55E"/>
+            <stop offset=".7" stop-color="#8A6230"/>
+            <stop offset="1" stop-color="#C79350"/>
+          </linearGradient>
+          <linearGradient id="vlSpec" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#FFF6E2" stop-opacity=".55"/>
+            <stop offset=".45" stop-color="#FFF6E2" stop-opacity=".10"/>
+            <stop offset="1" stop-color="#FFF6E2" stop-opacity="0"/>
+          </linearGradient>
+          <radialGradient id="vlGlow" cx=".5" cy=".46" r=".6">
+            <stop offset="0" stop-color="#E0A458" stop-opacity=".20"/>
+            <stop offset="1" stop-color="#E0A458" stop-opacity="0"/>
+          </radialGradient>
+          <radialGradient id="vlShadow" cx=".5" cy=".5" r=".5">
+            <stop offset="0" stop-color="#000" stop-opacity=".55"/>
+            <stop offset="1" stop-color="#000" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+  
+        <ellipse cx="100" cy="152" rx="96" ry="104" fill="url(#vlGlow)"/>
+        <!-- sombra projetada, desviada para a direita porque a luz vem da esquerda -->
+        <ellipse cx="112" cy="240" rx="72" ry="15" fill="url(#vlShadow)"/>
+  
+        <!-- arco: o lado de trás primeiro, mais escuro e desviado, para o laço
+             ter espessura em vez de ser um risco -->
+        <path d="M69 122V90a31 31 0 0 1 62 0v32" fill="none" stroke="#6B4A22" stroke-width="18" stroke-linecap="round"/>
+        <path d="M64 124V90a36 36 0 0 1 72 0v34" fill="none" stroke="url(#vlShackle)" stroke-width="17" stroke-linecap="round"/>
+        <!-- especular do arco: fino, curto, e só onde a luz bate -->
+        <path d="M70 108V92a30 30 0 0 1 26-29" fill="none" stroke="#FFF6E2" stroke-width="3" stroke-linecap="round" opacity=".62"/>
+  
+        <!-- face ESQUERDA (a espessura que a rotação descobre) -->
+        <path d="M34 140 L23 133 V216 L34 224 Z" fill="url(#vlSide)"/>
+        <!-- rebordo de baixo, na sombra -->
+        <path d="M34 224 L23 216 q4 14 18 15 Z" fill="#4A3316"/>
+  
+        <!-- corpo -->
+        <rect x="32" y="118" width="136" height="114" rx="22" fill="url(#vlBody)"/>
+        <!-- especular grande, na diagonal da luz -->
+        <path d="M54 118h34L46 226a22 22 0 0 1-14-20v-66a22 22 0 0 1 22-22Z" fill="url(#vlSpec)"/>
+        <!-- fio de luz no bordo superior-esquerdo, e sombra no oposto -->
+        <path d="M54 118.9h60" stroke="#FFF6E2" stroke-opacity=".55" stroke-width="1.6" stroke-linecap="round"/>
+        <path d="M33 145v50" stroke="#FFF6E2" stroke-opacity=".30" stroke-width="1.4" stroke-linecap="round"/>
+        <path d="M167 150v46" stroke="#3A2810" stroke-opacity=".55" stroke-width="2" stroke-linecap="round"/>
+        <!-- friso gravado -->
+        <rect x="46" y="132" width="108" height="86" rx="13" fill="none" stroke="#5C401E" stroke-opacity=".6"/>
+        <rect x="47.2" y="133.2" width="108" height="86" rx="13" fill="none" stroke="#FBE7BC" stroke-opacity=".16"/>
+  
+        <!-- buraco da fechadura: escuro, com luz no bordo de baixo -->
+        <circle cx="100" cy="164" r="14" fill="#241706"/>
+        <path d="M94.5 172h11l3.5 30h-18Z" fill="#241706"/>
+        <path d="M88 170a14 14 0 0 0 24 0" fill="none" stroke="#FBE7BC" stroke-opacity=".34" stroke-width="1.6"/>
+        <circle cx="100" cy="164" r="14" fill="none" stroke="#3A2810" stroke-opacity=".7"/>
+      </svg>
+    </div>
+  
+    <div class="vault-grid">
+      <!-- spec §12.1b «o cofre é um objeto idêntico aos outros, que pode existir
+           em qualquer perfil e em qualquer quantidade» (decisão do autor,
+           2026-08-07, saída B).
+           ⚠ PARA A ENGENHARIA: o §5.1 («N sub-cofres, um por disco, federados
+           pelo perfil») está DESATUALIZADO — foi revogado por esta decisão. Este
+           cartão segue a §12.1b e o comportamento real descrito pelo autor. -->
+      <div class="stack-cell">
+        <div class="ic" data-i18n="vt_fed_ic">하나, 또는 천 개</div>
+        <h4 data-i18n="vt_fed_h">금고는 객체입니다</h4>
+        <p data-i18n="vt_fed">금고는 다른 것과 다를 바 없는 가지입니다 — 한 디스크에 하나를 두든 백 개를 두든, 일반 폴더와 나란히 놓입니다. 각각 자기 비밀번호를 가집니다. 한 번의 동작으로 같은 비밀번호를 쓰는 금고를 하나든 천 개든 모두 열고, 한 번의 동작으로 모두 닫습니다.</p>
+      </div>
+  
+      <!-- ⛔ SO NESTA COPIA. NAO replicar para producao antes do portao da §12.
+           Ordem dele, 2026-08-19: «isto SO entra no site do cofre, ainda nao
+           publicavel». O habito destes dias e replicar cada alteracao nas duas
+           copias -- esta e a excepcao, e e por isso que esta escrito aqui.
+  
+           spec 3.1: a chave de recuperacao E a chave-mestra escrita por extenso.
+           48 palavras CALCULADAS (512 bits + 16 de verificacao, a 11 bits por
+           palavra), lista BIP-39 inglesa (MIT).
+           NAO se anuncia como «compativel com BIP-39» -- usa-se o alfabeto e a
+           regra de verificacao, nao o formato: 512 bits esta fora dos tamanhos que
+           a especificacao deles preve, e nenhuma carteira le estas palavras.
+           A frase «nos tambem nao conseguimos» e ordem expressa dele: nao ha como
+           recorrer ao fabricante, e isso tem de estar dito.
+           A revogacao NAO existe e nao esta planeada (decisao dele, 2026-08-19) --
+           por isso o texto nao promete que mudar a password anule as palavras. -->
+      <div class="stack-cell">
+        <div class="ic" data-i18n="vt_seed_ic">48개 낱말</div>
+        <h4 data-i18n="vt_seed_h">들어가는 유일한 다른 길</h4>
+        <p data-i18n="vt_seed">모든 금고는 만들어질 때 자기만의 48개 낱말을 만듭니다 — 평범한 말로 적힌 그 금고의 키입니다. 비밀번호나 그 낱말들: 그 밖의 무엇으로도 금고는 열리지 않습니다. 저희도 열 수 없습니다 — 둘 다 잃으면 금고는 끝입니다. 낱말은 금고가 없는 곳에 보관하세요.</p>
+      </div>
+  
+      <!-- spec §8.5 e §8.5.0 · provado em produção: ffmpeg, Word, WinRAR e o
+           gravador do EF escreveram numa unidade montada, verificado ao byte -->
+      <div class="stack-cell">
+        <div class="ic" data-i18n="vt_letter_ic">드라이브 문자</div>
+        <h4 data-i18n="vt_letter_h">모든 앱에 열려 있음</h4>
+        <p data-i18n="vt_letter">금고에 드라이브 문자를 주면 이 컴퓨터의 모든 프로그램에게 평범한 드라이브가 됩니다 — ffmpeg, Word, WinRAR, 그리고 탐색기 자체의 녹화기가 그 안에 바로 씁니다. 마운트는 비밀성을 호환성과 맞바꾸는 일이라, 기본값으로 켜져 있는 일은 없습니다.</p>
+      </div>
+  
+      <!-- spec §2 decisão 3 «cifra por BLOCOS, não por ficheiro inteiro — sem
+           isto, um vídeo de 4 GB tem de ir todo para memória e não se pode
+           saltar para o minuto 40» · §8.1 (média servida por 127.0.0.1) -->
+      <div class="stack-cell">
+        <div class="ic" data-i18n="vt_blocks_ic">기다림 없음</div>
+        <h4 data-i18n="vt_blocks_h">안에서 읽고 재생</h4>
+        <p data-i18n="vt_blocks">파일은 통째가 아니라 블록 단위로 암호화됩니다. 4 GB 동영상도 먼저 메모리에 복호화할 필요가 없습니다 — 미리보기가 열리고, 곧바로 40분으로 건너뛸 수 있습니다. 문서, 책, 이미지도 금고 안에서 같은 방식으로 미리 봅니다.</p>
+      </div>
+  
+      <!-- Dois cartões e não um: a dimensão do COFRE e a dimensão do FICHEIRO
+           são coisas diferentes, e juntas confundiam quem não é da área. -->
+      <div class="stack-cell">
+        <div class="ic" data-i18n="vt_vsize_ic">금고 크기</div>
+        <h4 data-i18n="vt_vsize_h">디스크만큼 크게</h4>
+        <p data-i18n="vt_vsize">저희가 두는 한계는 없습니다. 금고에는 파일 하나를 담을 수도, 수천 개에 걸친 몇 TB를 담을 수도 있습니다. 디스크가 끝나는 곳에서 끝납니다.</p>
+      </div>
+  
+      <!-- spec §9.1 · o cifrado é ~0,09% maior (68 B de cabeçalho + 28 B por
+           bloco de 32 KiB), por isso a verificação corre contra o tamanho
+           CIFRADO e recusa ANTES de começar, dizendo o número real -->
+      <div class="stack-cell">
+        <div class="ic" data-i18n="vt_fsize_ic">파일 크기</div>
+        <h4 data-i18n="vt_fsize_h">디스크가 허용하는 만큼</h4>
+        <p data-i18n="vt_fsize">NTFS에서 16 TB, exFAT에서 16 EB — 그리고 FAT32에서는 4 GB입니다. 그것은 저희가 아니라 FAT32의 한계이기 때문입니다. 암호화는 약 0.09%를 더하므로, 간신히 들어가던 파일은 들어가지 않게 됩니다: 검사는 암호화된 크기로 하며, 시작하기 전에 실제 숫자와 함께 거절합니다.</p>
+      </div>
+  
+      <!-- spec §2 decisão 4 · formato do Cryptomator (v8), reimplementado a
+           partir da especificação pública.
+           Os DOIS sentidos estão provados no cofre-plano.md:
+             B1 ✅ abrimos um cofre feito pelo Cryptomator
+             B2 ✅ lido de ponta a ponta — 25 ficheiros, 3 níveis, 52 MB
+             B3 ✅ o encurtamento de nomes dá exatamente o mesmo nome curto
+             B5 ✅ o Cryptomator abriu um cofre nosso, «sem uma queixa»
+           ⚠ Abrir um cofre pré-existente DENTRO do EF exige PREMIUM (autor,
+             2026-08-14) — está dito, porque esta é a frase com mais hipóteses
+             de ser lida sozinha num resultado de pesquisa. -->
+      <div class="stack-cell">
+        <div class="ic" data-i18n="vt_open_ic">우리가 붙잡을 것이 아님</div>
+        <h4 data-i18n="vt_open_h">Cryptomator 형식</h4>
+        <p data-i18n="vt_open">형식은 Cryptomator의 것으로, 공개 명세를 바탕으로 다시 구현했고 양방향으로 동작합니다 — 검증했습니다. 여기서 만든 금고는 Android, iOS, Mac, Linux의 Cryptomator에서 아무 변환 없이 열립니다. 이미 가지고 있는 금고도 여기서 열립니다. ExplorerFocus가 내일 사라져도, 파일은 사라지지 않습니다.</p>
+      </div>
+    </div>
+  
+    <!-- spec §1 «Modelo de ameaça» — a spec obriga a que isto apareça na
+         interface, em linguagem simples. Vai também para a página. -->
+    <div class="vault-threat">
+      <div class="vault-col yes">
+        <h4 data-i18n="vt_yes_h">막아 주는 것</h4>
+        <ul data-i18n-html="vt_yes"><li>폴더나 디스크를 복사하는 사람 — 클라우드 동기화, 잃어버린 USB 메모리, 남의 손에 들어간 백업</li><li>꺼져 있는 컴퓨터를 훔치는 사람</li><li>비밀번호 없이 디스크를 읽을 수 있는 사람</li></ul>
+      </div>
+      <div class="vault-col no">
+        <h4 data-i18n="vt_no_h">막지 못하는 것</h4>
+        <ul data-i18n-html="vt_no"><li><strong>금고가 열려 있을 때</strong> 당신의 계정으로 실행되는 악성 코드 — 다른 프로그램처럼 복호화된 파일을 읽습니다</li><li>키로거, 또는 금고가 열린 채 잠금 해제된 컴퓨터 앞에 앉는 사람</li><li>파일이 들어가기 전에 이미 평문으로 존재하던 사본</li><li>금고가 닫혀 있을 때 디스크에 <strong>쓰는</strong> 사람: 내용을 바꿀 수는 없지만 — 인증이 그것을 잡아냅니다 — 파일을 지울 수는 있습니다</li></ul>
+      </div>
+    </div>
+  
+    <!-- spec §1, primeira linha: «prometer segurança a mais é a pior coisa que
+         uma funcionalidade destas pode fazer» -->
+    <p class="vault-note" data-i18n-html="vt_honest"><strong>왜 두 번째 열이 있는가:</strong> 가진 것보다 더 많은 보안을 약속하는 것은 이런 기능이 할 수 있는 최악의 일입니다. 이 분야의 어떤 제품이든 그 목록을 공개할 수 있습니다. 거의 아무도 공개하지 않습니다.</p>
+  
+    <!-- spec §9.1, nota final: o layout achatado (d/XX/YYY…) resolve quase
+         sozinho o limite de 260 caracteres do Windows -->
+    <p class="vault-note" data-i18n-html="vt_paths"><strong>알아 둘 만한 부수 효과:</strong> 암호화된 모든 폴더는 디스크에서 똑같이 얕은 깊이에 놓이므로, 스무 단계 깊이의 폴더도 여전히 네 부분짜리 경로입니다. Windows 탐색기가 열기를 거부하는 경로도 금고 안에서는 동작합니다.</p>
+  
+  
+    <p class="vault-note" data-i18n-html="vt_premium"><a class="prem-word" href="#premium">PREMIUM</a> — 금고 만들기. 여는 것은 무료이며, 다른 곳에서 만든 금고도 마찬가지입니다.</p>
+  </div>
+
   <!-- Cartão novo (2026-08-14). Entrou AQUI, no fim da zona grátis e a seguir
        ao «single .exe», porque é da mesma família: qualidade de produto, não
        funcionalidade. Para lhe abrir espaço, os antigos 18–28 passaram a 19–29
@@ -2490,212 +2712,7 @@
 
 </section>
 
-<!-- ══════════════════════════════════════════════════════════════════════
-     COFRE — secção nova, para a versão 2.
-
-     ⚠ PARA A ENGENHARIA VALIDAR: cada afirmação traz a origem ao lado, em
-       comentário «spec §». O contrato é Docs/cofre-spec.md.
-
-     ⚠ LICENCIAMENTO: escrito segundo a decisão do autor de 2026-08-14 —
-       CRIAR e ABRIR dentro do EF são AMBOS premium. Isto contraria a
-       decisão 10 e o §6.4 da spec («se o cofre exigisse licença para abrir,
-       a super-portabilidade morria no requisito que a própria funcionalidade
-       tem»). Consequência assumida no texto: a página NÃO promete que o EF
-       abre o cofre em qualquer máquina — promete que os ficheiros não ficam
-       reféns, porque qualquer app compatível os abre. A spec fica por
-       atualizar.
-     ══════════════════════════════════════════════════════════════════════ -->
-<section class="vault" id="vault">
-  <div class="vault-head">
-    <div>
-      <div class="section-num"><span data-i18n="vt_num4">§ 02 · 금고</span><a class="badge-pro" href="#premium" data-i18n="badge_pro">PREMIUM</a></div>
-      <h2 data-i18n-html="vt_title">암호화되어 있지만, 여전히 그저 <em>폴더</em>입니다.</h2>
-
-      <!-- spec §0 «O que é» -->
-      <p class="vault-lead" data-i18n-html="vt_blurb">금고는 디스크 위의 암호화된 파일 묶음입니다 — 파일 이름, 폴더 이름, 내용까지 전부. 비밀번호로 열면 트리, 미리보기, 검색, 파일 작업이 늘 하던 그대로, 실시간으로 복호화된 내용 위에서 동작합니다. 닫으면 디스크에 남는 것은 <strong>읽을 수 없는 이름과 의미 없는 바이트</strong>뿐입니다.</p>
-    </div>
-
-    <svg class="vault-lock" viewBox="0 0 200 250" role="img" aria-labelledby="vaultLockTitle">
-      <title id="vaultLockTitle">A padlock</title>
-      <defs>
-        <linearGradient id="vlBody" x1="0" y1="0" x2=".9" y2="1">
-          <stop offset="0" stop-color="#FBE7BC"/>
-          <stop offset=".18" stop-color="#EDBC76"/>
-          <stop offset=".42" stop-color="#C89150"/>
-          <stop offset=".63" stop-color="#8A6230"/>
-          <stop offset=".84" stop-color="#D6A05B"/>
-          <stop offset="1" stop-color="#7A5629"/>
-        </linearGradient>
-        <linearGradient id="vlSide" x1="0" y1="0" x2="1" y2="0">
-          <stop offset="0" stop-color="#6B4A22"/>
-          <stop offset="1" stop-color="#B98A47"/>
-        </linearGradient>
-        <linearGradient id="vlShackle" x1=".1" y1="0" x2=".9" y2="1">
-          <stop offset="0" stop-color="#FBE7BC"/>
-          <stop offset=".35" stop-color="#D9A55E"/>
-          <stop offset=".7" stop-color="#8A6230"/>
-          <stop offset="1" stop-color="#C79350"/>
-        </linearGradient>
-        <linearGradient id="vlSpec" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stop-color="#FFF6E2" stop-opacity=".55"/>
-          <stop offset=".45" stop-color="#FFF6E2" stop-opacity=".10"/>
-          <stop offset="1" stop-color="#FFF6E2" stop-opacity="0"/>
-        </linearGradient>
-        <radialGradient id="vlGlow" cx=".5" cy=".46" r=".6">
-          <stop offset="0" stop-color="#E0A458" stop-opacity=".20"/>
-          <stop offset="1" stop-color="#E0A458" stop-opacity="0"/>
-        </radialGradient>
-        <radialGradient id="vlShadow" cx=".5" cy=".5" r=".5">
-          <stop offset="0" stop-color="#000" stop-opacity=".55"/>
-          <stop offset="1" stop-color="#000" stop-opacity="0"/>
-        </radialGradient>
-      </defs>
-
-      <ellipse cx="100" cy="152" rx="96" ry="104" fill="url(#vlGlow)"/>
-      <!-- sombra projetada, desviada para a direita porque a luz vem da esquerda -->
-      <ellipse cx="112" cy="240" rx="72" ry="15" fill="url(#vlShadow)"/>
-
-      <!-- arco: o lado de trás primeiro, mais escuro e desviado, para o laço
-           ter espessura em vez de ser um risco -->
-      <path d="M69 122V90a31 31 0 0 1 62 0v32" fill="none" stroke="#6B4A22" stroke-width="18" stroke-linecap="round"/>
-      <path d="M64 124V90a36 36 0 0 1 72 0v34" fill="none" stroke="url(#vlShackle)" stroke-width="17" stroke-linecap="round"/>
-      <!-- especular do arco: fino, curto, e só onde a luz bate -->
-      <path d="M70 108V92a30 30 0 0 1 26-29" fill="none" stroke="#FFF6E2" stroke-width="3" stroke-linecap="round" opacity=".62"/>
-
-      <!-- face ESQUERDA (a espessura que a rotação descobre) -->
-      <path d="M34 140 L23 133 V216 L34 224 Z" fill="url(#vlSide)"/>
-      <!-- rebordo de baixo, na sombra -->
-      <path d="M34 224 L23 216 q4 14 18 15 Z" fill="#4A3316"/>
-
-      <!-- corpo -->
-      <rect x="32" y="118" width="136" height="114" rx="22" fill="url(#vlBody)"/>
-      <!-- especular grande, na diagonal da luz -->
-      <path d="M54 118h34L46 226a22 22 0 0 1-14-20v-66a22 22 0 0 1 22-22Z" fill="url(#vlSpec)"/>
-      <!-- fio de luz no bordo superior-esquerdo, e sombra no oposto -->
-      <path d="M54 118.9h60" stroke="#FFF6E2" stroke-opacity=".55" stroke-width="1.6" stroke-linecap="round"/>
-      <path d="M33 145v50" stroke="#FFF6E2" stroke-opacity=".30" stroke-width="1.4" stroke-linecap="round"/>
-      <path d="M167 150v46" stroke="#3A2810" stroke-opacity=".55" stroke-width="2" stroke-linecap="round"/>
-      <!-- friso gravado -->
-      <rect x="46" y="132" width="108" height="86" rx="13" fill="none" stroke="#5C401E" stroke-opacity=".6"/>
-      <rect x="47.2" y="133.2" width="108" height="86" rx="13" fill="none" stroke="#FBE7BC" stroke-opacity=".16"/>
-
-      <!-- buraco da fechadura: escuro, com luz no bordo de baixo -->
-      <circle cx="100" cy="164" r="14" fill="#241706"/>
-      <path d="M94.5 172h11l3.5 30h-18Z" fill="#241706"/>
-      <path d="M88 170a14 14 0 0 0 24 0" fill="none" stroke="#FBE7BC" stroke-opacity=".34" stroke-width="1.6"/>
-      <circle cx="100" cy="164" r="14" fill="none" stroke="#3A2810" stroke-opacity=".7"/>
-    </svg>
-  </div>
-
-  <div class="vault-grid">
-    <!-- spec §12.1b «o cofre é um objeto idêntico aos outros, que pode existir
-         em qualquer perfil e em qualquer quantidade» (decisão do autor,
-         2026-08-07, saída B).
-         ⚠ PARA A ENGENHARIA: o §5.1 («N sub-cofres, um por disco, federados
-         pelo perfil») está DESATUALIZADO — foi revogado por esta decisão. Este
-         cartão segue a §12.1b e o comportamento real descrito pelo autor. -->
-    <div class="stack-cell">
-      <div class="ic" data-i18n="vt_fed_ic">하나, 또는 천 개</div>
-      <h4 data-i18n="vt_fed_h">금고는 객체입니다</h4>
-      <p data-i18n="vt_fed">금고는 다른 것과 다를 바 없는 가지입니다 — 한 디스크에 하나를 두든 백 개를 두든, 일반 폴더와 나란히 놓입니다. 각각 자기 비밀번호를 가집니다. 한 번의 동작으로 같은 비밀번호를 쓰는 금고를 하나든 천 개든 모두 열고, 한 번의 동작으로 모두 닫습니다.</p>
-    </div>
-
-    <!-- ⛔ SO NESTA COPIA. NAO replicar para producao antes do portao da §12.
-         Ordem dele, 2026-08-19: «isto SO entra no site do cofre, ainda nao
-         publicavel». O habito destes dias e replicar cada alteracao nas duas
-         copias -- esta e a excepcao, e e por isso que esta escrito aqui.
-
-         spec 3.1: a chave de recuperacao E a chave-mestra escrita por extenso.
-         48 palavras CALCULADAS (512 bits + 16 de verificacao, a 11 bits por
-         palavra), lista BIP-39 inglesa (MIT).
-         NAO se anuncia como «compativel com BIP-39» -- usa-se o alfabeto e a
-         regra de verificacao, nao o formato: 512 bits esta fora dos tamanhos que
-         a especificacao deles preve, e nenhuma carteira le estas palavras.
-         A frase «nos tambem nao conseguimos» e ordem expressa dele: nao ha como
-         recorrer ao fabricante, e isso tem de estar dito.
-         A revogacao NAO existe e nao esta planeada (decisao dele, 2026-08-19) --
-         por isso o texto nao promete que mudar a password anule as palavras. -->
-    <div class="stack-cell">
-      <div class="ic" data-i18n="vt_seed_ic">48개 낱말</div>
-      <h4 data-i18n="vt_seed_h">들어가는 유일한 다른 길</h4>
-      <p data-i18n="vt_seed">모든 금고는 만들어질 때 자기만의 48개 낱말을 만듭니다 — 평범한 말로 적힌 그 금고의 키입니다. 비밀번호나 그 낱말들: 그 밖의 무엇으로도 금고는 열리지 않습니다. 저희도 열 수 없습니다 — 둘 다 잃으면 금고는 끝입니다. 낱말은 금고가 없는 곳에 보관하세요.</p>
-    </div>
-
-    <!-- spec §8.5 e §8.5.0 · provado em produção: ffmpeg, Word, WinRAR e o
-         gravador do EF escreveram numa unidade montada, verificado ao byte -->
-    <div class="stack-cell">
-      <div class="ic" data-i18n="vt_letter_ic">드라이브 문자</div>
-      <h4 data-i18n="vt_letter_h">모든 앱에 열려 있음</h4>
-      <p data-i18n="vt_letter">금고에 드라이브 문자를 주면 이 컴퓨터의 모든 프로그램에게 평범한 드라이브가 됩니다 — ffmpeg, Word, WinRAR, 그리고 탐색기 자체의 녹화기가 그 안에 바로 씁니다. 마운트는 비밀성을 호환성과 맞바꾸는 일이라, 기본값으로 켜져 있는 일은 없습니다.</p>
-    </div>
-
-    <!-- spec §2 decisão 3 «cifra por BLOCOS, não por ficheiro inteiro — sem
-         isto, um vídeo de 4 GB tem de ir todo para memória e não se pode
-         saltar para o minuto 40» · §8.1 (média servida por 127.0.0.1) -->
-    <div class="stack-cell">
-      <div class="ic" data-i18n="vt_blocks_ic">기다림 없음</div>
-      <h4 data-i18n="vt_blocks_h">안에서 읽고 재생</h4>
-      <p data-i18n="vt_blocks">파일은 통째가 아니라 블록 단위로 암호화됩니다. 4 GB 동영상도 먼저 메모리에 복호화할 필요가 없습니다 — 미리보기가 열리고, 곧바로 40분으로 건너뛸 수 있습니다. 문서, 책, 이미지도 금고 안에서 같은 방식으로 미리 봅니다.</p>
-    </div>
-
-    <!-- Dois cartões e não um: a dimensão do COFRE e a dimensão do FICHEIRO
-         são coisas diferentes, e juntas confundiam quem não é da área. -->
-    <div class="stack-cell">
-      <div class="ic" data-i18n="vt_vsize_ic">금고 크기</div>
-      <h4 data-i18n="vt_vsize_h">디스크만큼 크게</h4>
-      <p data-i18n="vt_vsize">저희가 두는 한계는 없습니다. 금고에는 파일 하나를 담을 수도, 수천 개에 걸친 몇 TB를 담을 수도 있습니다. 디스크가 끝나는 곳에서 끝납니다.</p>
-    </div>
-
-    <!-- spec §9.1 · o cifrado é ~0,09% maior (68 B de cabeçalho + 28 B por
-         bloco de 32 KiB), por isso a verificação corre contra o tamanho
-         CIFRADO e recusa ANTES de começar, dizendo o número real -->
-    <div class="stack-cell">
-      <div class="ic" data-i18n="vt_fsize_ic">파일 크기</div>
-      <h4 data-i18n="vt_fsize_h">디스크가 허용하는 만큼</h4>
-      <p data-i18n="vt_fsize">NTFS에서 16 TB, exFAT에서 16 EB — 그리고 FAT32에서는 4 GB입니다. 그것은 저희가 아니라 FAT32의 한계이기 때문입니다. 암호화는 약 0.09%를 더하므로, 간신히 들어가던 파일은 들어가지 않게 됩니다: 검사는 암호화된 크기로 하며, 시작하기 전에 실제 숫자와 함께 거절합니다.</p>
-    </div>
-
-    <!-- spec §2 decisão 4 · formato do Cryptomator (v8), reimplementado a
-         partir da especificação pública.
-         Os DOIS sentidos estão provados no cofre-plano.md:
-           B1 ✅ abrimos um cofre feito pelo Cryptomator
-           B2 ✅ lido de ponta a ponta — 25 ficheiros, 3 níveis, 52 MB
-           B3 ✅ o encurtamento de nomes dá exatamente o mesmo nome curto
-           B5 ✅ o Cryptomator abriu um cofre nosso, «sem uma queixa»
-         ⚠ Abrir um cofre pré-existente DENTRO do EF exige PREMIUM (autor,
-           2026-08-14) — está dito, porque esta é a frase com mais hipóteses
-           de ser lida sozinha num resultado de pesquisa. -->
-    <div class="stack-cell">
-      <div class="ic" data-i18n="vt_open_ic">우리가 붙잡을 것이 아님</div>
-      <h4 data-i18n="vt_open_h">Cryptomator 형식</h4>
-      <p data-i18n="vt_open">형식은 Cryptomator의 것으로, 공개 명세를 바탕으로 다시 구현했고 양방향으로 동작합니다 — 검증했습니다. 여기서 만든 금고는 Android, iOS, Mac, Linux의 Cryptomator에서 아무 변환 없이 열립니다. 이미 가지고 있는 금고도 여기서 열립니다. ExplorerFocus가 내일 사라져도, 파일은 사라지지 않습니다.</p>
-    </div>
-  </div>
-
-  <!-- spec §1 «Modelo de ameaça» — a spec obriga a que isto apareça na
-       interface, em linguagem simples. Vai também para a página. -->
-  <div class="vault-threat">
-    <div class="vault-col yes">
-      <h4 data-i18n="vt_yes_h">막아 주는 것</h4>
-      <ul data-i18n-html="vt_yes"><li>폴더나 디스크를 복사하는 사람 — 클라우드 동기화, 잃어버린 USB 메모리, 남의 손에 들어간 백업</li><li>꺼져 있는 컴퓨터를 훔치는 사람</li><li>비밀번호 없이 디스크를 읽을 수 있는 사람</li></ul>
-    </div>
-    <div class="vault-col no">
-      <h4 data-i18n="vt_no_h">막지 못하는 것</h4>
-      <ul data-i18n-html="vt_no"><li><strong>금고가 열려 있을 때</strong> 당신의 계정으로 실행되는 악성 코드 — 다른 프로그램처럼 복호화된 파일을 읽습니다</li><li>키로거, 또는 금고가 열린 채 잠금 해제된 컴퓨터 앞에 앉는 사람</li><li>파일이 들어가기 전에 이미 평문으로 존재하던 사본</li><li>금고가 닫혀 있을 때 디스크에 <strong>쓰는</strong> 사람: 내용을 바꿀 수는 없지만 — 인증이 그것을 잡아냅니다 — 파일을 지울 수는 있습니다</li></ul>
-    </div>
-  </div>
-
-  <!-- spec §1, primeira linha: «prometer segurança a mais é a pior coisa que
-       uma funcionalidade destas pode fazer» -->
-  <p class="vault-note" data-i18n-html="vt_honest"><strong>왜 두 번째 열이 있는가:</strong> 가진 것보다 더 많은 보안을 약속하는 것은 이런 기능이 할 수 있는 최악의 일입니다. 이 분야의 어떤 제품이든 그 목록을 공개할 수 있습니다. 거의 아무도 공개하지 않습니다.</p>
-
-  <!-- spec §9.1, nota final: o layout achatado (d/XX/YYY…) resolve quase
-       sozinho o limite de 260 caracteres do Windows -->
-  <p class="vault-note" data-i18n-html="vt_paths"><strong>알아 둘 만한 부수 효과:</strong> 암호화된 모든 폴더는 디스크에서 똑같이 얕은 깊이에 놓이므로, 스무 단계 깊이의 폴더도 여전히 네 부분짜리 경로입니다. Windows 탐색기가 열기를 거부하는 경로도 금고 안에서는 동작합니다.</p>
-
-
-  <p class="vault-note" data-i18n-html="vt_premium"><a class="prem-word" href="#premium">PREMIUM</a> — 금고 만들기. 여는 것은 무료이며, 다른 곳에서 만든 금고도 마찬가지입니다.</p>
-</section>
+<!-- 14/12/2026: a secção do cofre passou para uma linha da grelha dos cartões (id="vault"), por cima das línguas. -->
 
 <!-- ══════════════════════════════════════════════════════════════════════
      OUVIR E ESCREVER — a 2.1.2 (20/10/2026). Textos aprovados.
@@ -3551,11 +3568,12 @@
     b.setAttribute('aria-expanded', 'false');
     f.insertBefore(b, f.firstChild);
     f.classList.add('compacto');
+    if (f.hasAttribute('data-cofres')) f.classList.add('linha', 'painel');
     cartoes.push(f);
   });
   if (!cartoes.length) return;
   var topo = cartoes.filter(function (f) { return f.hasAttribute('data-topo'); });
-  var resto = cartoes.filter(function (f) { return !f.hasAttribute('data-topo'); });
+  var resto = cartoes.filter(function (f) { return !f.hasAttribute('data-topo') && !f.hasAttribute('data-cofres'); });
 
   /* O Renomear em lote (data-resumo): o conteúdo vai para uma .feat-corpo; só no ecrã largo, onde fica ao lado do 3D, o
      cartão ganha a classe `resumido` (o CSS corta-o à altura do 3D e abre-o inteiro por cima). Fora disso fica como era. */
@@ -3612,6 +3630,8 @@
     det.style.width = w + 'px';
     det.style.left = (x - r.left) + 'px';
     det.style.right = 'auto';
+    /* Os cofres: abre sempre por baixo e inteira (rola-se a página para a ler). */
+    if (f.classList.contains('painel')) { det.style.maxHeight = 'none'; f.classList.remove('para-cima'); return; }
     var baixo = vh - r.bottom - 12, cima = r.top - 80;
     var paraCima = baixo < 260 && cima > baixo;
     det.style.maxHeight = Math.max(160, paraCima ? cima : baixo) + 'px';
@@ -3703,7 +3723,7 @@
 
   /* As novidades e um endereço com #featNN: o cartão compacto abre-se depois do salto. */
   function abrirPorHash(hash, espera) {
-    if (!hash || hash.indexOf('#feat') !== 0) return;
+    if (!hash || !/^#(feat|vault$)/.test(hash)) return;
     var f = document.getElementById(hash.slice(1));
     if (!f || !ativo(f)) return;
     setTimeout(function () { abrir(f, true); }, espera);

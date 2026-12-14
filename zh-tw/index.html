@@ -1496,7 +1496,8 @@
      e o Renomear em lote (data-destaque); depois o resto. Os compactos (o número, os selos, a frase principal e a linha das specs) e o resto abre numa janelinha por
      cima: ao passar o rato, ou com o botão «+» (no telefone, com um toque). A classe `compacto` e a `.feat-det` são postas
      pelo script; sem JS a página fica como era. Os textos não mudam: nenhuma chave nova nas 20 línguas. */
-  .features .feat[data-topo] { order: -4; }
+  .features .feat[data-topo] { order: -5; }
+  .features #vault { order: -4; }
   .features .feat[data-destaque="1"] { order: -3; }
   .features .feat[data-destaque="2"] { order: -2; }
   .features .feat[data-destaque="3"] { order: -1; }
@@ -1539,6 +1540,16 @@
   .features .feat.resumido.aberto:not(.fixo) > .feat-corpo { pointer-events: none; }
   .features .feat.resumido > .feat-mais { z-index: 42; }
   .features .feat:not(.compacto):not(.resumido) > .feat-mais { display: none; }
+  /* 14/12/2026: os cofres numa linha só (data-cofres; a secção que era cá em baixo). À vista, o número e o título; ao
+     passar o rato abre-se por baixo, com a largura da grelha, a secção inteira. A caixa recebe o rato (é comprida, lê-se
+     e rola-se a página por cima dela) e fecha quando o rato sai da linha e dela. */
+  .features .feat.compacto.linha { grid-column: span 12; }
+  .features .feat.compacto.painel.aberto > .feat-det,
+  .features .feat.compacto.painel.aberto:not(.fixo) > .feat-det {
+    max-height: none; overflow: visible; pointer-events: auto; padding: 34px 36px 36px;
+  }
+  .features #vault .vault-lead { color: var(--fg-2); font-size: 13px; line-height: 1.6; margin: 0; }
+  .features #vault p.vault-note { margin-top: 26px; color: var(--fg-2); font-size: 12.5px; line-height: 1.6; }
   .features .feat-mais {
     position: absolute; top: 18px; inset-inline-end: 18px; width: 26px; height: 26px; padding: 0;
     display: grid; place-items: center; border-radius: 6px; cursor: pointer;
@@ -2127,6 +2138,217 @@
     <p data-i18n-html="f17_p_2">獨立執行、單一檔案、壓縮過並有數位簽章。複製到隨身碟，在任何 64 位元 Windows 11 上都能跑。Windows 10 1809 以後的版本也能跑，但不提供支援。不必安裝 .NET。<em>net10.0-windows</em> + WPF — 執行檔所在資料夾之外沒有任何相依。</p>
   </div>
 
+  <!-- 14/12/2026, o João: «toda a secção dos cofres […] é transformada numa única linha que fica acima das bandeiras […] e
+       quando passamos o cursor por cima aparece rigorosamente a mesma informação». A secção passou, tal e qual, para este
+       cartão da grelha (o mesmo id="vault", as mesmas chaves): à vista ficam o número e o título; o resto abre por baixo, com
+       a largura da grelha. Sem JS, o cartão mostra tudo. -->
+  <!-- ══════════════════════════════════════════════════════════════════════
+       COFRE — secção nova, para a versão 2.
+  
+       ⚠ PARA A ENGENHARIA VALIDAR: cada afirmação traz a origem ao lado, em
+         comentário «spec §». O contrato é Docs/cofre-spec.md.
+  
+       ⚠ LICENCIAMENTO: escrito segundo a decisão do autor de 2026-08-14 —
+         CRIAR e ABRIR dentro do EF são AMBOS premium. Isto contraria a
+         decisão 10 e o §6.4 da spec («se o cofre exigisse licença para abrir,
+         a super-portabilidade morria no requisito que a própria funcionalidade
+         tem»). Consequência assumida no texto: a página NÃO promete que o EF
+         abre o cofre em qualquer máquina — promete que os ficheiros não ficam
+         reféns, porque qualquer app compatível os abre. A spec fica por
+         atualizar.
+       ══════════════════════════════════════════════════════════════════════ -->
+  <div class="feat w12" id="vault" data-cofres data-janela="larga">
+    <div class="num"><span data-i18n="vt_num4">§ 02 · 保險庫</span><a class="badge-pro" href="#premium" data-i18n="badge_pro">PREMIUM</a></div>
+    <h3 data-i18n-html="vt_title">經過加密，卻依然只是<em>資料夾</em>。</h3>
+    <div class="vault-head">
+      <div>
+  
+        <!-- spec §0 «O que é» -->
+        <p class="vault-lead" data-i18n-html="vt_blurb">保險庫是磁碟上一組加密的檔案 — 檔名、資料夾名稱和內容，全都在內。用密碼打開它，樹狀清單、預覽、搜尋和檔案操作就和以往完全一樣，作用在即時解密的內容上。關上它，磁碟上剩下的是<strong>讀不懂的名稱和沒有意義的位元組</strong>。</p>
+      </div>
+  
+      <svg class="vault-lock" viewBox="0 0 200 250" role="img" aria-labelledby="vaultLockTitle">
+        <title id="vaultLockTitle">A padlock</title>
+        <defs>
+          <linearGradient id="vlBody" x1="0" y1="0" x2=".9" y2="1">
+            <stop offset="0" stop-color="#FBE7BC"/>
+            <stop offset=".18" stop-color="#EDBC76"/>
+            <stop offset=".42" stop-color="#C89150"/>
+            <stop offset=".63" stop-color="#8A6230"/>
+            <stop offset=".84" stop-color="#D6A05B"/>
+            <stop offset="1" stop-color="#7A5629"/>
+          </linearGradient>
+          <linearGradient id="vlSide" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stop-color="#6B4A22"/>
+            <stop offset="1" stop-color="#B98A47"/>
+          </linearGradient>
+          <linearGradient id="vlShackle" x1=".1" y1="0" x2=".9" y2="1">
+            <stop offset="0" stop-color="#FBE7BC"/>
+            <stop offset=".35" stop-color="#D9A55E"/>
+            <stop offset=".7" stop-color="#8A6230"/>
+            <stop offset="1" stop-color="#C79350"/>
+          </linearGradient>
+          <linearGradient id="vlSpec" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#FFF6E2" stop-opacity=".55"/>
+            <stop offset=".45" stop-color="#FFF6E2" stop-opacity=".10"/>
+            <stop offset="1" stop-color="#FFF6E2" stop-opacity="0"/>
+          </linearGradient>
+          <radialGradient id="vlGlow" cx=".5" cy=".46" r=".6">
+            <stop offset="0" stop-color="#E0A458" stop-opacity=".20"/>
+            <stop offset="1" stop-color="#E0A458" stop-opacity="0"/>
+          </radialGradient>
+          <radialGradient id="vlShadow" cx=".5" cy=".5" r=".5">
+            <stop offset="0" stop-color="#000" stop-opacity=".55"/>
+            <stop offset="1" stop-color="#000" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+  
+        <ellipse cx="100" cy="152" rx="96" ry="104" fill="url(#vlGlow)"/>
+        <!-- sombra projetada, desviada para a direita porque a luz vem da esquerda -->
+        <ellipse cx="112" cy="240" rx="72" ry="15" fill="url(#vlShadow)"/>
+  
+        <!-- arco: o lado de trás primeiro, mais escuro e desviado, para o laço
+             ter espessura em vez de ser um risco -->
+        <path d="M69 122V90a31 31 0 0 1 62 0v32" fill="none" stroke="#6B4A22" stroke-width="18" stroke-linecap="round"/>
+        <path d="M64 124V90a36 36 0 0 1 72 0v34" fill="none" stroke="url(#vlShackle)" stroke-width="17" stroke-linecap="round"/>
+        <!-- especular do arco: fino, curto, e só onde a luz bate -->
+        <path d="M70 108V92a30 30 0 0 1 26-29" fill="none" stroke="#FFF6E2" stroke-width="3" stroke-linecap="round" opacity=".62"/>
+  
+        <!-- face ESQUERDA (a espessura que a rotação descobre) -->
+        <path d="M34 140 L23 133 V216 L34 224 Z" fill="url(#vlSide)"/>
+        <!-- rebordo de baixo, na sombra -->
+        <path d="M34 224 L23 216 q4 14 18 15 Z" fill="#4A3316"/>
+  
+        <!-- corpo -->
+        <rect x="32" y="118" width="136" height="114" rx="22" fill="url(#vlBody)"/>
+        <!-- especular grande, na diagonal da luz -->
+        <path d="M54 118h34L46 226a22 22 0 0 1-14-20v-66a22 22 0 0 1 22-22Z" fill="url(#vlSpec)"/>
+        <!-- fio de luz no bordo superior-esquerdo, e sombra no oposto -->
+        <path d="M54 118.9h60" stroke="#FFF6E2" stroke-opacity=".55" stroke-width="1.6" stroke-linecap="round"/>
+        <path d="M33 145v50" stroke="#FFF6E2" stroke-opacity=".30" stroke-width="1.4" stroke-linecap="round"/>
+        <path d="M167 150v46" stroke="#3A2810" stroke-opacity=".55" stroke-width="2" stroke-linecap="round"/>
+        <!-- friso gravado -->
+        <rect x="46" y="132" width="108" height="86" rx="13" fill="none" stroke="#5C401E" stroke-opacity=".6"/>
+        <rect x="47.2" y="133.2" width="108" height="86" rx="13" fill="none" stroke="#FBE7BC" stroke-opacity=".16"/>
+  
+        <!-- buraco da fechadura: escuro, com luz no bordo de baixo -->
+        <circle cx="100" cy="164" r="14" fill="#241706"/>
+        <path d="M94.5 172h11l3.5 30h-18Z" fill="#241706"/>
+        <path d="M88 170a14 14 0 0 0 24 0" fill="none" stroke="#FBE7BC" stroke-opacity=".34" stroke-width="1.6"/>
+        <circle cx="100" cy="164" r="14" fill="none" stroke="#3A2810" stroke-opacity=".7"/>
+      </svg>
+    </div>
+  
+    <div class="vault-grid">
+      <!-- spec §12.1b «o cofre é um objeto idêntico aos outros, que pode existir
+           em qualquer perfil e em qualquer quantidade» (decisão do autor,
+           2026-08-07, saída B).
+           ⚠ PARA A ENGENHARIA: o §5.1 («N sub-cofres, um por disco, federados
+           pelo perfil») está DESATUALIZADO — foi revogado por esta decisão. Este
+           cartão segue a §12.1b e o comportamento real descrito pelo autor. -->
+      <div class="stack-cell">
+        <div class="ic" data-i18n="vt_fed_ic">一個，或一千個</div>
+        <h4 data-i18n="vt_fed_h">保險庫就是物件</h4>
+        <p data-i18n="vt_fed">保險庫和其他分支沒有兩樣 — 一個磁碟上放一個，或放一百個，與一般資料夾並排。每個都有自己的密碼。一個動作就能打開共用同一組密碼的全部保險庫，不論是一個還是一千個；一個動作也能把它們全部關上。</p>
+      </div>
+  
+      <!-- ⛔ SO NESTA COPIA. NAO replicar para producao antes do portao da §12.
+           Ordem dele, 2026-08-19: «isto SO entra no site do cofre, ainda nao
+           publicavel». O habito destes dias e replicar cada alteracao nas duas
+           copias -- esta e a excepcao, e e por isso que esta escrito aqui.
+  
+           spec 3.1: a chave de recuperacao E a chave-mestra escrita por extenso.
+           48 palavras CALCULADAS (512 bits + 16 de verificacao, a 11 bits por
+           palavra), lista BIP-39 inglesa (MIT).
+           NAO se anuncia como «compativel com BIP-39» -- usa-se o alfabeto e a
+           regra de verificacao, nao o formato: 512 bits esta fora dos tamanhos que
+           a especificacao deles preve, e nenhuma carteira le estas palavras.
+           A frase «nos tambem nao conseguimos» e ordem expressa dele: nao ha como
+           recorrer ao fabricante, e isso tem de estar dito.
+           A revogacao NAO existe e nao esta planeada (decisao dele, 2026-08-19) --
+           por isso o texto nao promete que mudar a password anule as palavras. -->
+      <div class="stack-cell">
+        <div class="ic" data-i18n="vt_seed_ic">48 個單字</div>
+        <h4 data-i18n="vt_seed_h">另一把鑰匙，也是唯一的一把</h4>
+        <p data-i18n="vt_seed">每個保險庫在建立時都會產生屬於自己的 48 個單字 — 那就是它的金鑰，用一般的文字寫出。密碼，或者這些單字：沒有別的東西能打開保險庫。我們也打不開 — 兩者都遺失，保險庫就沒了。請把這些單字存放在保險庫以外的地方。</p>
+      </div>
+  
+      <!-- spec §8.5 e §8.5.0 · provado em produção: ffmpeg, Word, WinRAR e o
+           gravador do EF escreveram numa unidade montada, verificado ao byte -->
+      <div class="stack-cell">
+        <div class="ic" data-i18n="vt_letter_ic">磁碟機代號</div>
+        <h4 data-i18n="vt_letter_h">對所有程式開放</h4>
+        <p data-i18n="vt_letter">給保險庫一個磁碟機代號，它就成了這台電腦上所有程式都能用的普通磁碟機 — ffmpeg、Word、WinRAR 以及檔案總管自己的錄製器都能直接寫入。掛載是用隱密性換取相容性，所以它從來不是預設值。</p>
+      </div>
+  
+      <!-- spec §2 decisão 3 «cifra por BLOCOS, não por ficheiro inteiro — sem
+           isto, um vídeo de 4 GB tem de ir todo para memória e não se pode
+           saltar para o minuto 40» · §8.1 (média servida por 127.0.0.1) -->
+      <div class="stack-cell">
+        <div class="ic" data-i18n="vt_blocks_ic">無需等待</div>
+        <h4 data-i18n="vt_blocks_h">在裡面閱讀與播放</h4>
+        <p data-i18n="vt_blocks">檔案是按區塊加密的，不是整體加密。4 GB 的影片不必先整個解密到記憶體 — 預覽直接打開，還能跳到第四十分鐘。文件、書籍和圖片也一樣，在保險庫內預覽。</p>
+      </div>
+  
+      <!-- Dois cartões e não um: a dimensão do COFRE e a dimensão do FICHEIRO
+           são coisas diferentes, e juntas confundiam quem não é da área. -->
+      <div class="stack-cell">
+        <div class="ic" data-i18n="vt_vsize_ic">保險庫大小</div>
+        <h4 data-i18n="vt_vsize_h">與磁碟一樣大</h4>
+        <p data-i18n="vt_vsize">我們不設限制。一個保險庫可以只裝一個檔案，也可以裝下數千個檔案、好幾 TB。磁碟到哪裡，它就到哪裡。</p>
+      </div>
+  
+      <!-- spec §9.1 · o cifrado é ~0,09% maior (68 B de cabeçalho + 28 B por
+           bloco de 32 KiB), por isso a verificação corre contra o tamanho
+           CIFRADO e recusa ANTES de começar, dizendo o número real -->
+      <div class="stack-cell">
+        <div class="ic" data-i18n="vt_fsize_ic">檔案大小</div>
+        <h4 data-i18n="vt_fsize_h">磁碟允許多少就多少</h4>
+        <p data-i18n="vt_fsize">NTFS 上 16 TB，exFAT 上 16 EB — FAT32 上 4 GB，因為那是 FAT32 的限制，不是我們的。加密大約增加 0.09%，所以剛好放得下的檔案會放不下：檢查是按加密後的大小進行的，會在開始前拒絕，並給出真實的數字。</p>
+      </div>
+  
+      <!-- spec §2 decisão 4 · formato do Cryptomator (v8), reimplementado a
+           partir da especificação pública.
+           Os DOIS sentidos estão provados no cofre-plano.md:
+             B1 ✅ abrimos um cofre feito pelo Cryptomator
+             B2 ✅ lido de ponta a ponta — 25 ficheiros, 3 níveis, 52 MB
+             B3 ✅ o encurtamento de nomes dá exatamente o mesmo nome curto
+             B5 ✅ o Cryptomator abriu um cofre nosso, «sem uma queixa»
+           ⚠ Abrir um cofre pré-existente DENTRO do EF exige PREMIUM (autor,
+             2026-08-14) — está dito, porque esta é a frase com mais hipóteses
+             de ser lida sozinha num resultado de pesquisa. -->
+      <div class="stack-cell">
+        <div class="ic" data-i18n="vt_open_ic">不歸我們扣留</div>
+        <h4 data-i18n="vt_open_h">Cryptomator 格式</h4>
+        <p data-i18n="vt_open">格式是 Cryptomator 的，依據其公開規格重新實作，而且雙向可用 — 已經驗證。這裡建立的保險庫可以在 Android、iOS、Mac 和 Linux 上的 Cryptomator 中打開，無需轉換。你已有的保險庫在這裡也能打開。就算 ExplorerFocus 明天消失，檔案也不會。</p>
+      </div>
+    </div>
+  
+    <!-- spec §1 «Modelo de ameaça» — a spec obriga a que isto apareça na
+         interface, em linguagem simples. Vai também para a página. -->
+    <div class="vault-threat">
+      <div class="vault-col yes">
+        <h4 data-i18n="vt_yes_h">能防住</h4>
+        <ul data-i18n-html="vt_yes"><li>任何複製了該資料夾或磁碟的人 — 雲端同步、遺失的隨身碟、落在別人手裡的備份</li><li>在電腦關機時把它偷走的人</li><li>能讀取磁碟、但沒有密碼的人</li></ul>
+      </div>
+      <div class="vault-col no">
+        <h4 data-i18n="vt_no_h">防不住</h4>
+        <ul data-i18n-html="vt_no"><li><strong>保險庫開著時</strong>以你的身分執行的惡意軟體 — 它和其他程式一樣能讀到解密後的檔案</li><li>鍵盤側錄程式，或在保險庫開著時坐到你未鎖定電腦前的人</li><li>檔案放進去之前就已經以明文存在的副本</li><li>在保險庫關閉時對磁碟<strong>寫入</strong>的人：他改不了你的內容 — 驗證會發現 — 但他可以刪除檔案</li></ul>
+      </div>
+    </div>
+  
+    <!-- spec §1, primeira linha: «prometer segurança a mais é a pior coisa que
+         uma funcionalidade destas pode fazer» -->
+    <p class="vault-note" data-i18n-html="vt_honest"><strong>為什麼會有第二欄：</strong>把安全性說得比實際更高，是這類功能最糟糕的做法。這個類別裡的每個產品都能公布這樣一份清單，幾乎沒有誰公布。</p>
+  
+    <!-- spec §9.1, nota final: o layout achatado (d/XX/YYY…) resolve quase
+         sozinho o limite de 260 caracteres do Windows -->
+    <p class="vault-note" data-i18n-html="vt_paths"><strong>一個值得知道的副作用：</strong>每個加密資料夾在磁碟上都位於同樣很淺的層級，所以巢狀二十層的資料夾依然只是四段路徑。Windows 檔案總管打不開的路徑，在保險庫裡可以用。</p>
+  
+  
+    <p class="vault-note" data-i18n-html="vt_premium"><a class="prem-word" href="#premium">PREMIUM</a> — 建立保險庫。打開保險庫是免費的，包括在別處建立的。</p>
+  </div>
+
   <!-- Cartão novo (2026-08-14). Entrou AQUI, no fim da zona grátis e a seguir
        ao «single .exe», porque é da mesma família: qualidade de produto, não
        funcionalidade. Para lhe abrir espaço, os antigos 18–28 passaram a 19–29
@@ -2490,212 +2712,7 @@
 
 </section>
 
-<!-- ══════════════════════════════════════════════════════════════════════
-     COFRE — secção nova, para a versão 2.
-
-     ⚠ PARA A ENGENHARIA VALIDAR: cada afirmação traz a origem ao lado, em
-       comentário «spec §». O contrato é Docs/cofre-spec.md.
-
-     ⚠ LICENCIAMENTO: escrito segundo a decisão do autor de 2026-08-14 —
-       CRIAR e ABRIR dentro do EF são AMBOS premium. Isto contraria a
-       decisão 10 e o §6.4 da spec («se o cofre exigisse licença para abrir,
-       a super-portabilidade morria no requisito que a própria funcionalidade
-       tem»). Consequência assumida no texto: a página NÃO promete que o EF
-       abre o cofre em qualquer máquina — promete que os ficheiros não ficam
-       reféns, porque qualquer app compatível os abre. A spec fica por
-       atualizar.
-     ══════════════════════════════════════════════════════════════════════ -->
-<section class="vault" id="vault">
-  <div class="vault-head">
-    <div>
-      <div class="section-num"><span data-i18n="vt_num4">§ 02 · 保險庫</span><a class="badge-pro" href="#premium" data-i18n="badge_pro">PREMIUM</a></div>
-      <h2 data-i18n-html="vt_title">經過加密，卻依然只是<em>資料夾</em>。</h2>
-
-      <!-- spec §0 «O que é» -->
-      <p class="vault-lead" data-i18n-html="vt_blurb">保險庫是磁碟上一組加密的檔案 — 檔名、資料夾名稱和內容，全都在內。用密碼打開它，樹狀清單、預覽、搜尋和檔案操作就和以往完全一樣，作用在即時解密的內容上。關上它，磁碟上剩下的是<strong>讀不懂的名稱和沒有意義的位元組</strong>。</p>
-    </div>
-
-    <svg class="vault-lock" viewBox="0 0 200 250" role="img" aria-labelledby="vaultLockTitle">
-      <title id="vaultLockTitle">A padlock</title>
-      <defs>
-        <linearGradient id="vlBody" x1="0" y1="0" x2=".9" y2="1">
-          <stop offset="0" stop-color="#FBE7BC"/>
-          <stop offset=".18" stop-color="#EDBC76"/>
-          <stop offset=".42" stop-color="#C89150"/>
-          <stop offset=".63" stop-color="#8A6230"/>
-          <stop offset=".84" stop-color="#D6A05B"/>
-          <stop offset="1" stop-color="#7A5629"/>
-        </linearGradient>
-        <linearGradient id="vlSide" x1="0" y1="0" x2="1" y2="0">
-          <stop offset="0" stop-color="#6B4A22"/>
-          <stop offset="1" stop-color="#B98A47"/>
-        </linearGradient>
-        <linearGradient id="vlShackle" x1=".1" y1="0" x2=".9" y2="1">
-          <stop offset="0" stop-color="#FBE7BC"/>
-          <stop offset=".35" stop-color="#D9A55E"/>
-          <stop offset=".7" stop-color="#8A6230"/>
-          <stop offset="1" stop-color="#C79350"/>
-        </linearGradient>
-        <linearGradient id="vlSpec" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stop-color="#FFF6E2" stop-opacity=".55"/>
-          <stop offset=".45" stop-color="#FFF6E2" stop-opacity=".10"/>
-          <stop offset="1" stop-color="#FFF6E2" stop-opacity="0"/>
-        </linearGradient>
-        <radialGradient id="vlGlow" cx=".5" cy=".46" r=".6">
-          <stop offset="0" stop-color="#E0A458" stop-opacity=".20"/>
-          <stop offset="1" stop-color="#E0A458" stop-opacity="0"/>
-        </radialGradient>
-        <radialGradient id="vlShadow" cx=".5" cy=".5" r=".5">
-          <stop offset="0" stop-color="#000" stop-opacity=".55"/>
-          <stop offset="1" stop-color="#000" stop-opacity="0"/>
-        </radialGradient>
-      </defs>
-
-      <ellipse cx="100" cy="152" rx="96" ry="104" fill="url(#vlGlow)"/>
-      <!-- sombra projetada, desviada para a direita porque a luz vem da esquerda -->
-      <ellipse cx="112" cy="240" rx="72" ry="15" fill="url(#vlShadow)"/>
-
-      <!-- arco: o lado de trás primeiro, mais escuro e desviado, para o laço
-           ter espessura em vez de ser um risco -->
-      <path d="M69 122V90a31 31 0 0 1 62 0v32" fill="none" stroke="#6B4A22" stroke-width="18" stroke-linecap="round"/>
-      <path d="M64 124V90a36 36 0 0 1 72 0v34" fill="none" stroke="url(#vlShackle)" stroke-width="17" stroke-linecap="round"/>
-      <!-- especular do arco: fino, curto, e só onde a luz bate -->
-      <path d="M70 108V92a30 30 0 0 1 26-29" fill="none" stroke="#FFF6E2" stroke-width="3" stroke-linecap="round" opacity=".62"/>
-
-      <!-- face ESQUERDA (a espessura que a rotação descobre) -->
-      <path d="M34 140 L23 133 V216 L34 224 Z" fill="url(#vlSide)"/>
-      <!-- rebordo de baixo, na sombra -->
-      <path d="M34 224 L23 216 q4 14 18 15 Z" fill="#4A3316"/>
-
-      <!-- corpo -->
-      <rect x="32" y="118" width="136" height="114" rx="22" fill="url(#vlBody)"/>
-      <!-- especular grande, na diagonal da luz -->
-      <path d="M54 118h34L46 226a22 22 0 0 1-14-20v-66a22 22 0 0 1 22-22Z" fill="url(#vlSpec)"/>
-      <!-- fio de luz no bordo superior-esquerdo, e sombra no oposto -->
-      <path d="M54 118.9h60" stroke="#FFF6E2" stroke-opacity=".55" stroke-width="1.6" stroke-linecap="round"/>
-      <path d="M33 145v50" stroke="#FFF6E2" stroke-opacity=".30" stroke-width="1.4" stroke-linecap="round"/>
-      <path d="M167 150v46" stroke="#3A2810" stroke-opacity=".55" stroke-width="2" stroke-linecap="round"/>
-      <!-- friso gravado -->
-      <rect x="46" y="132" width="108" height="86" rx="13" fill="none" stroke="#5C401E" stroke-opacity=".6"/>
-      <rect x="47.2" y="133.2" width="108" height="86" rx="13" fill="none" stroke="#FBE7BC" stroke-opacity=".16"/>
-
-      <!-- buraco da fechadura: escuro, com luz no bordo de baixo -->
-      <circle cx="100" cy="164" r="14" fill="#241706"/>
-      <path d="M94.5 172h11l3.5 30h-18Z" fill="#241706"/>
-      <path d="M88 170a14 14 0 0 0 24 0" fill="none" stroke="#FBE7BC" stroke-opacity=".34" stroke-width="1.6"/>
-      <circle cx="100" cy="164" r="14" fill="none" stroke="#3A2810" stroke-opacity=".7"/>
-    </svg>
-  </div>
-
-  <div class="vault-grid">
-    <!-- spec §12.1b «o cofre é um objeto idêntico aos outros, que pode existir
-         em qualquer perfil e em qualquer quantidade» (decisão do autor,
-         2026-08-07, saída B).
-         ⚠ PARA A ENGENHARIA: o §5.1 («N sub-cofres, um por disco, federados
-         pelo perfil») está DESATUALIZADO — foi revogado por esta decisão. Este
-         cartão segue a §12.1b e o comportamento real descrito pelo autor. -->
-    <div class="stack-cell">
-      <div class="ic" data-i18n="vt_fed_ic">一個，或一千個</div>
-      <h4 data-i18n="vt_fed_h">保險庫就是物件</h4>
-      <p data-i18n="vt_fed">保險庫和其他分支沒有兩樣 — 一個磁碟上放一個，或放一百個，與一般資料夾並排。每個都有自己的密碼。一個動作就能打開共用同一組密碼的全部保險庫，不論是一個還是一千個；一個動作也能把它們全部關上。</p>
-    </div>
-
-    <!-- ⛔ SO NESTA COPIA. NAO replicar para producao antes do portao da §12.
-         Ordem dele, 2026-08-19: «isto SO entra no site do cofre, ainda nao
-         publicavel». O habito destes dias e replicar cada alteracao nas duas
-         copias -- esta e a excepcao, e e por isso que esta escrito aqui.
-
-         spec 3.1: a chave de recuperacao E a chave-mestra escrita por extenso.
-         48 palavras CALCULADAS (512 bits + 16 de verificacao, a 11 bits por
-         palavra), lista BIP-39 inglesa (MIT).
-         NAO se anuncia como «compativel com BIP-39» -- usa-se o alfabeto e a
-         regra de verificacao, nao o formato: 512 bits esta fora dos tamanhos que
-         a especificacao deles preve, e nenhuma carteira le estas palavras.
-         A frase «nos tambem nao conseguimos» e ordem expressa dele: nao ha como
-         recorrer ao fabricante, e isso tem de estar dito.
-         A revogacao NAO existe e nao esta planeada (decisao dele, 2026-08-19) --
-         por isso o texto nao promete que mudar a password anule as palavras. -->
-    <div class="stack-cell">
-      <div class="ic" data-i18n="vt_seed_ic">48 個單字</div>
-      <h4 data-i18n="vt_seed_h">另一把鑰匙，也是唯一的一把</h4>
-      <p data-i18n="vt_seed">每個保險庫在建立時都會產生屬於自己的 48 個單字 — 那就是它的金鑰，用一般的文字寫出。密碼，或者這些單字：沒有別的東西能打開保險庫。我們也打不開 — 兩者都遺失，保險庫就沒了。請把這些單字存放在保險庫以外的地方。</p>
-    </div>
-
-    <!-- spec §8.5 e §8.5.0 · provado em produção: ffmpeg, Word, WinRAR e o
-         gravador do EF escreveram numa unidade montada, verificado ao byte -->
-    <div class="stack-cell">
-      <div class="ic" data-i18n="vt_letter_ic">磁碟機代號</div>
-      <h4 data-i18n="vt_letter_h">對所有程式開放</h4>
-      <p data-i18n="vt_letter">給保險庫一個磁碟機代號，它就成了這台電腦上所有程式都能用的普通磁碟機 — ffmpeg、Word、WinRAR 以及檔案總管自己的錄製器都能直接寫入。掛載是用隱密性換取相容性，所以它從來不是預設值。</p>
-    </div>
-
-    <!-- spec §2 decisão 3 «cifra por BLOCOS, não por ficheiro inteiro — sem
-         isto, um vídeo de 4 GB tem de ir todo para memória e não se pode
-         saltar para o minuto 40» · §8.1 (média servida por 127.0.0.1) -->
-    <div class="stack-cell">
-      <div class="ic" data-i18n="vt_blocks_ic">無需等待</div>
-      <h4 data-i18n="vt_blocks_h">在裡面閱讀與播放</h4>
-      <p data-i18n="vt_blocks">檔案是按區塊加密的，不是整體加密。4 GB 的影片不必先整個解密到記憶體 — 預覽直接打開，還能跳到第四十分鐘。文件、書籍和圖片也一樣，在保險庫內預覽。</p>
-    </div>
-
-    <!-- Dois cartões e não um: a dimensão do COFRE e a dimensão do FICHEIRO
-         são coisas diferentes, e juntas confundiam quem não é da área. -->
-    <div class="stack-cell">
-      <div class="ic" data-i18n="vt_vsize_ic">保險庫大小</div>
-      <h4 data-i18n="vt_vsize_h">與磁碟一樣大</h4>
-      <p data-i18n="vt_vsize">我們不設限制。一個保險庫可以只裝一個檔案，也可以裝下數千個檔案、好幾 TB。磁碟到哪裡，它就到哪裡。</p>
-    </div>
-
-    <!-- spec §9.1 · o cifrado é ~0,09% maior (68 B de cabeçalho + 28 B por
-         bloco de 32 KiB), por isso a verificação corre contra o tamanho
-         CIFRADO e recusa ANTES de começar, dizendo o número real -->
-    <div class="stack-cell">
-      <div class="ic" data-i18n="vt_fsize_ic">檔案大小</div>
-      <h4 data-i18n="vt_fsize_h">磁碟允許多少就多少</h4>
-      <p data-i18n="vt_fsize">NTFS 上 16 TB，exFAT 上 16 EB — FAT32 上 4 GB，因為那是 FAT32 的限制，不是我們的。加密大約增加 0.09%，所以剛好放得下的檔案會放不下：檢查是按加密後的大小進行的，會在開始前拒絕，並給出真實的數字。</p>
-    </div>
-
-    <!-- spec §2 decisão 4 · formato do Cryptomator (v8), reimplementado a
-         partir da especificação pública.
-         Os DOIS sentidos estão provados no cofre-plano.md:
-           B1 ✅ abrimos um cofre feito pelo Cryptomator
-           B2 ✅ lido de ponta a ponta — 25 ficheiros, 3 níveis, 52 MB
-           B3 ✅ o encurtamento de nomes dá exatamente o mesmo nome curto
-           B5 ✅ o Cryptomator abriu um cofre nosso, «sem uma queixa»
-         ⚠ Abrir um cofre pré-existente DENTRO do EF exige PREMIUM (autor,
-           2026-08-14) — está dito, porque esta é a frase com mais hipóteses
-           de ser lida sozinha num resultado de pesquisa. -->
-    <div class="stack-cell">
-      <div class="ic" data-i18n="vt_open_ic">不歸我們扣留</div>
-      <h4 data-i18n="vt_open_h">Cryptomator 格式</h4>
-      <p data-i18n="vt_open">格式是 Cryptomator 的，依據其公開規格重新實作，而且雙向可用 — 已經驗證。這裡建立的保險庫可以在 Android、iOS、Mac 和 Linux 上的 Cryptomator 中打開，無需轉換。你已有的保險庫在這裡也能打開。就算 ExplorerFocus 明天消失，檔案也不會。</p>
-    </div>
-  </div>
-
-  <!-- spec §1 «Modelo de ameaça» — a spec obriga a que isto apareça na
-       interface, em linguagem simples. Vai também para a página. -->
-  <div class="vault-threat">
-    <div class="vault-col yes">
-      <h4 data-i18n="vt_yes_h">能防住</h4>
-      <ul data-i18n-html="vt_yes"><li>任何複製了該資料夾或磁碟的人 — 雲端同步、遺失的隨身碟、落在別人手裡的備份</li><li>在電腦關機時把它偷走的人</li><li>能讀取磁碟、但沒有密碼的人</li></ul>
-    </div>
-    <div class="vault-col no">
-      <h4 data-i18n="vt_no_h">防不住</h4>
-      <ul data-i18n-html="vt_no"><li><strong>保險庫開著時</strong>以你的身分執行的惡意軟體 — 它和其他程式一樣能讀到解密後的檔案</li><li>鍵盤側錄程式，或在保險庫開著時坐到你未鎖定電腦前的人</li><li>檔案放進去之前就已經以明文存在的副本</li><li>在保險庫關閉時對磁碟<strong>寫入</strong>的人：他改不了你的內容 — 驗證會發現 — 但他可以刪除檔案</li></ul>
-    </div>
-  </div>
-
-  <!-- spec §1, primeira linha: «prometer segurança a mais é a pior coisa que
-       uma funcionalidade destas pode fazer» -->
-  <p class="vault-note" data-i18n-html="vt_honest"><strong>為什麼會有第二欄：</strong>把安全性說得比實際更高，是這類功能最糟糕的做法。這個類別裡的每個產品都能公布這樣一份清單，幾乎沒有誰公布。</p>
-
-  <!-- spec §9.1, nota final: o layout achatado (d/XX/YYY…) resolve quase
-       sozinho o limite de 260 caracteres do Windows -->
-  <p class="vault-note" data-i18n-html="vt_paths"><strong>一個值得知道的副作用：</strong>每個加密資料夾在磁碟上都位於同樣很淺的層級，所以巢狀二十層的資料夾依然只是四段路徑。Windows 檔案總管打不開的路徑，在保險庫裡可以用。</p>
-
-
-  <p class="vault-note" data-i18n-html="vt_premium"><a class="prem-word" href="#premium">PREMIUM</a> — 建立保險庫。打開保險庫是免費的，包括在別處建立的。</p>
-</section>
+<!-- 14/12/2026: a secção do cofre passou para uma linha da grelha dos cartões (id="vault"), por cima das línguas. -->
 
 <!-- ══════════════════════════════════════════════════════════════════════
      OUVIR E ESCREVER — a 2.1.2 (20/10/2026). Textos aprovados.
@@ -3551,11 +3568,12 @@
     b.setAttribute('aria-expanded', 'false');
     f.insertBefore(b, f.firstChild);
     f.classList.add('compacto');
+    if (f.hasAttribute('data-cofres')) f.classList.add('linha', 'painel');
     cartoes.push(f);
   });
   if (!cartoes.length) return;
   var topo = cartoes.filter(function (f) { return f.hasAttribute('data-topo'); });
-  var resto = cartoes.filter(function (f) { return !f.hasAttribute('data-topo'); });
+  var resto = cartoes.filter(function (f) { return !f.hasAttribute('data-topo') && !f.hasAttribute('data-cofres'); });
 
   /* O Renomear em lote (data-resumo): o conteúdo vai para uma .feat-corpo; só no ecrã largo, onde fica ao lado do 3D, o
      cartão ganha a classe `resumido` (o CSS corta-o à altura do 3D e abre-o inteiro por cima). Fora disso fica como era. */
@@ -3612,6 +3630,8 @@
     det.style.width = w + 'px';
     det.style.left = (x - r.left) + 'px';
     det.style.right = 'auto';
+    /* Os cofres: abre sempre por baixo e inteira (rola-se a página para a ler). */
+    if (f.classList.contains('painel')) { det.style.maxHeight = 'none'; f.classList.remove('para-cima'); return; }
     var baixo = vh - r.bottom - 12, cima = r.top - 80;
     var paraCima = baixo < 260 && cima > baixo;
     det.style.maxHeight = Math.max(160, paraCima ? cima : baixo) + 'px';
@@ -3703,7 +3723,7 @@
 
   /* As novidades e um endereço com #featNN: o cartão compacto abre-se depois do salto. */
   function abrirPorHash(hash, espera) {
-    if (!hash || hash.indexOf('#feat') !== 0) return;
+    if (!hash || !/^#(feat|vault$)/.test(hash)) return;
     var f = document.getElementById(hash.slice(1));
     if (!f || !ativo(f)) return;
     setTimeout(function () { abrir(f, true); }, espera);

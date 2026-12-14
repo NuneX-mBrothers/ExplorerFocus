@@ -1491,6 +1491,40 @@
   @media (max-width: 560px) {
     [dir="rtl"] .lang-picker { right: auto; left: 12px; }
   }
+  /* 14/12/2026, o João: «os cartões […] já são 40 e tal […] tornam o site muito comprido». Ficam inteiros, à cabeça, só os
+     quatro em destaque (data-destaque: as 20 línguas, o 3D, a pré-visualização e o Renomear em lote, por esta ordem). Os
+     outros ficam COMPACTOS (o número, os selos, a frase principal e a linha das specs) e o resto abre numa janelinha por
+     cima: ao passar o rato, ou com o botão «+» (no telefone, com um toque). A classe `compacto` e a `.feat-det` são postas
+     pelo script; sem JS a página fica como era. Os textos não mudam: nenhuma chave nova nas 20 línguas. */
+  .features .feat[data-destaque="1"] { order: -4; }
+  .features .feat[data-destaque="2"] { order: -3; }
+  .features .feat[data-destaque="3"] { order: -2; }
+  .features .feat[data-destaque="4"] { order: -1; }
+  .features .feat.compacto { grid-column: span 4; padding: 24px 26px 26px; overflow: visible; cursor: pointer; }
+  .features .feat.compacto .pad { padding: 0; }
+  .features .feat.compacto .num { margin-bottom: 12px; padding-inline-end: 34px; }
+  .features .feat.compacto h3 { font-size: 20px; line-height: 1.22; margin: 0; }
+  .features .feat.compacto .feat-mark { margin-top: 14px; line-height: 1.6; }
+  .features .feat.compacto > .feat-det { display: none; }
+  .features .feat.compacto.aberto { z-index: 40; background: var(--bg-1); }
+  .features .feat.compacto.aberto > .feat-det {
+    display: block; position: absolute; top: calc(100% - 4px); cursor: auto; z-index: 41;
+    max-height: 70vh; overflow: auto; overscroll-behavior: contain;
+    background: var(--bg-1); border: 1px solid var(--accent-soft); border-radius: 10px;
+    padding: 22px 26px; box-shadow: 0 22px 60px -14px rgba(0,0,0,.65);
+  }
+  .features .feat.compacto.aberto.para-cima > .feat-det { top: auto; bottom: calc(100% - 4px); }
+  .features .feat.compacto .feat-det .visual { margin: 16px -26px -22px; border-radius: 0 0 10px 10px; }
+  .features .feat-mais {
+    position: absolute; top: 18px; inset-inline-end: 18px; width: 26px; height: 26px; padding: 0;
+    display: grid; place-items: center; border-radius: 6px; cursor: pointer;
+    background: transparent; border: 1px solid var(--border-2); color: var(--fg-2);
+    font: 500 16px/1 var(--font-mono); transition: color .15s, border-color .15s;
+  }
+  .features .feat-mais:hover, .features .feat.aberto .feat-mais { border-color: var(--accent-dim); color: var(--accent); }
+  .features .feat-mais:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  @media (max-width: 1100px) { .features .feat.compacto { grid-column: span 6; } }
+  @media (max-width: 640px)  { .features .feat.compacto { grid-column: span 12; } }
 </style>
 <script>window.EF_FREE="Kostenlos";window.EF_ROOT="../";</script>
 </head>
@@ -1961,7 +1995,7 @@
     <div class="feat-mark" data-i18n="f04_mark2">Opt-in · Öffnet hier oder in einem neuen Fenster</div>
   </div>
 
-  <div class="feat hero-card w12">
+  <div class="feat hero-card w12" data-destaque="3">
     <div class="pad">
       <div class="num"><span data-i18n="f05_num">05 — VORSCHAU</span><a class="badge-free" href="#free" data-i18n="badge_free">Kostenlos</a></div>
       <h3 data-i18n="f05_h">Reichhaltiges Vorschau-Panel. Jeder Dateityp mit idealer Darstellung.</h3>
@@ -2076,7 +2110,7 @@
        O «troca sem reiniciar» não é figura de estilo: o LocalizationService
        levanta PropertyChanged em todas as strings, e cada {loc:T …} reavalia
        na hora (está escrito no cabeçalho do próprio ficheiro). -->
-  <div class="feat w12" id="feat18">
+  <div class="feat w12" id="feat18" data-destaque="1">
     <div class="num"><span data-i18n="f18_num">18 — 20 SPRACHEN</span><a class="badge-free" href="#free" data-i18n="badge_free">Kostenlos</a></div>
     <h3 data-i18n-html="f18_h">Die ganze App, in <em>zwanzig</em> Sprachen.</h3>
     <p data-i18n-html="f18_p">Nicht nur die Menüs — jeder Dialog, jede Meldung, jeder Tooltip. Eine auswählen, und die Oberfläche wechselt <em>sofort</em>: nichts neu starten, nichts neu installieren.</p>
@@ -2372,7 +2406,7 @@
 
   <!-- 30/11/2026: a 2.2.12, o «Renomear em lote» (PREMIUM, a família «Organizar»; o João: «uma lista intensiva daquilo que ele
        faz»). Os factos são os da engenharia (ENG_EF-000655 a 665). -->
-  <div class="feat w12" id="feat41">
+  <div class="feat w12" id="feat41" data-destaque="4">
     <div class="num"><span data-i18n="f41_num">41 — IM STAPEL UMBENENNEN</span><a class="badge-pro" href="#premium" data-i18n="badge_pro">PREMIUM</a></div>
     <h3 data-i18n="f41_h">Viele Dateien auf einmal umbenennen und jeden neuen Namen vorher sehen.</h3>
     <p data-i18n-html="f41_p5">Markieren Sie zwei oder mehr Dateien, und die Schaltfläche <strong>„Organisieren“</strong> in der Leiste leuchtet auf: <strong>„Im Stapel umbenennen…“</strong> öffnet das Fenster. Sie finden es auch im Rechtsklickmenü → „Organisieren“ → „Im Stapel umbenennen…“ oder mit Strg+F2. Links stehen die aktuellen Namen, rechts die neuen, die sich ändern, während Sie die Regeln einstellen; was wegfällt, erscheint rot, was hinzukommt, grün.</p>
@@ -2408,7 +2442,7 @@
 
   <!-- 05/12/2026: a 2.3.0, o 3D (grátis; «a versão de atração», o João a 05/12). O título é a frase do João (~20:00: «not a list
        of folders, but a planetary system of information»). Os factos são os do cartão, das dicas e das notas (Docs/cartao-2-3.md). -->
-  <div class="feat w12" id="feat43">
+  <div class="feat w12" id="feat43" data-destaque="2">
     <div class="num"><span data-i18n="f43_num">43 — DIE 3D-ANSICHT</span><a class="badge-free" href="#free" data-i18n="badge_free">Kostenlos</a></div>
     <h3 data-i18n="f43_h">Ihr Computer, wie Sie ihn sich noch nie vorgestellt haben: keine Liste von Ordnern, sondern ein Planetensystem aus Informationen.</h3>
     <p data-i18n-html="f43_p">Die Schaltfläche <strong>3D</strong> neben PREMIUM macht <em>Dieser PC</em> zur Sonne, um die die Laufwerke, der Desktop, die Profile, die Cloud-Ordner, der Papierkorb und das Netzwerk kreisen. Ziehen Sie, um die Ansicht zu drehen; das Mausrad zoomt, ein Klick öffnet einen Planeten, und mit einem Doppelklick landen Sie in diesem Ordner, in ExplorerFocus.</p>
@@ -3456,6 +3490,156 @@
       if (history.replaceState) history.replaceState(null, '', href);
     });
   });
+</script>
+<script>
+/* 14/12/2026: os cartões compactos e a janelinha de cada um (ver o CSS do mesmo dia). Os pedaços do cartão que não são o
+   número, a frase principal e a linha das specs MUDAM-SE (não se copiam) para uma caixa .feat-det dentro do próprio cartão,
+   que só aparece aberta. Abre ao passar o rato (com um pequeno atraso, porque a grelha é densa) e fecha logo que o rato
+   sai; o botão «+», um toque (no telefone), o Enter e o Espaço abrem e fecham; o Esc e um clique fora fecham. As novidades
+   (#featNN) e um endereço com #featNN abrem o cartão compacto a que levam. */
+(function () {
+  var sec = document.querySelector('section.features');
+  if (!sec) return;
+  var rtl = document.documentElement.getAttribute('dir') === 'rtl';
+  var temRato = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  var cartoes = [];
+  Array.prototype.forEach.call(sec.querySelectorAll(':scope > .feat'), function (f) {
+    if (f.hasAttribute('data-destaque')) return;
+    var det = document.createElement('div');
+    det.className = 'feat-det';
+    var fica = function (el) { return el.matches('.num, h3, .feat-mark'); };
+    var mover = function (caixa) {
+      Array.prototype.slice.call(caixa.children).forEach(function (c) {
+        if (fica(c)) return;
+        if (c.querySelector('.num, h3, .feat-mark')) { mover(c); return; }
+        det.appendChild(c);
+      });
+    };
+    mover(f);
+    if (!det.children.length) return;
+    f.appendChild(det);
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'feat-mais';
+    b.textContent = '+';
+    var h = f.querySelector('h3');
+    b.setAttribute('aria-label', h ? h.textContent.trim() : '+');
+    b.setAttribute('aria-expanded', 'false');
+    f.insertBefore(b, f.firstChild);
+    f.classList.add('compacto');
+    cartoes.push(f);
+  });
+  if (!cartoes.length) return;
+
+  var aberto = null, temporizador = null;
+  function fechar() {
+    clearTimeout(temporizador);
+    if (!aberto) return;
+    aberto.classList.remove('aberto', 'para-cima');
+    var b = aberto.querySelector('.feat-mais');
+    if (b) { b.textContent = '+'; b.setAttribute('aria-expanded', 'false'); }
+    aberto = null;
+  }
+  /* A caixa fica onde cabe: mais larga do que o cartão, dentro do ecrã, por baixo dele ou, se lá não couber, por cima.
+     Recalcula-se ao rolar a página, porque um salto das novidades ainda está a rolar quando a caixa abre. */
+  function posicionar(f) {
+    var det = f.querySelector(':scope > .feat-det');
+    if (!det) return;
+    var vw = document.documentElement.clientWidth, vh = window.innerHeight, r = f.getBoundingClientRect();
+    var w = Math.min(680, vw - 24);
+    var x = rtl ? r.right - w : r.left;
+    x = Math.max(12, Math.min(x, vw - 12 - w));
+    det.style.width = w + 'px';
+    det.style.left = (x - r.left) + 'px';
+    det.style.right = 'auto';
+    var baixo = vh - r.bottom - 12, cima = r.top - 80;
+    var paraCima = baixo < 260 && cima > baixo;
+    det.style.maxHeight = Math.max(160, paraCima ? cima : baixo) + 'px';
+    f.classList.toggle('para-cima', paraCima);
+  }
+  function abrir(f) {
+    if (aberto === f) return;
+    fechar();
+    var det = f.querySelector(':scope > .feat-det');
+    if (!det) return;
+    posicionar(f);
+    f.classList.add('aberto');
+    var b = f.querySelector('.feat-mais');
+    if (b) { b.textContent = '\u2212'; b.setAttribute('aria-expanded', 'true'); }
+    det.scrollTop = 0;
+    aberto = f;
+  }
+
+  cartoes.forEach(function (f) {
+    if (temRato) {
+      f.addEventListener('mouseenter', function () {
+        clearTimeout(temporizador);
+        temporizador = setTimeout(function () { abrir(f); }, 220);
+      });
+      f.addEventListener('mouseleave', function () {
+        clearTimeout(temporizador);
+        if (aberto === f) fechar();
+      });
+    }
+    f.addEventListener('click', function (e) {
+      if (e.target.closest('a')) return;
+      if (e.target.closest('.feat-det')) return;
+      clearTimeout(temporizador);
+      if (aberto === f && (!temRato || e.target.closest('.feat-mais'))) fechar(); else abrir(f);
+    });
+    f.addEventListener('focusout', function (e) {
+      if (aberto === f && !f.contains(e.relatedTarget)) fechar();
+    });
+  });
+  document.addEventListener('click', function (e) {
+    if (aberto && !aberto.contains(e.target)) fechar();
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && aberto) {
+      var b = aberto.querySelector('.feat-mais');
+      fechar();
+      if (b) b.focus();
+    }
+  });
+  /* No telefone a barra do endereço aparece e some ao rolar, e isso também é um «resize»: só a largura fecha a caixa. */
+  var largura = window.innerWidth;
+  window.addEventListener('resize', function () {
+    if (window.innerWidth !== largura) { largura = window.innerWidth; fechar(); } else if (aberto) posicionar(aberto);
+  });
+  var pedido = false;
+  window.addEventListener('scroll', function () {
+    if (!aberto || pedido) return;
+    pedido = true;
+    requestAnimationFrame(function () { pedido = false; if (aberto) posicionar(aberto); });
+  }, { passive: true });
+
+  /* Sem buracos na grelha: a última fila dos compactos estica o último cartão até ao fim (3 colunas no ecrã largo, 2 no
+     médio, 1 no telefone; as mesmas fronteiras do CSS). */
+  var largo = window.matchMedia('(min-width: 1101px)'), medio = window.matchMedia('(min-width: 641px)');
+  function acertarFim() {
+    var col = largo.matches ? 3 : (medio.matches ? 2 : 1);
+    var ultimo = cartoes[cartoes.length - 1];
+    var resto = cartoes.length % col;
+    ultimo.style.gridColumn = resto ? 'span ' + (12 - (resto - 1) * (12 / col)) : '';
+  }
+  acertarFim();
+  [largo, medio].forEach(function (m) {
+    if (m.addEventListener) m.addEventListener('change', acertarFim); else if (m.addListener) m.addListener(acertarFim);
+  });
+
+  /* As novidades e um endereço com #featNN: o cartão compacto abre-se depois do salto. */
+  function abrirPorHash(hash, espera) {
+    if (!hash || hash.indexOf('#feat') !== 0) return;
+    var f = document.getElementById(hash.slice(1));
+    if (!f || !f.classList.contains('compacto')) return;
+    setTimeout(function () { abrir(f); }, espera);
+  }
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a');
+    if (a) abrirPorHash(a.getAttribute('href') || '', 750);
+  });
+  if (location.hash) abrirPorHash(location.hash, 900);
+})();
 </script>
 
 <script>

@@ -383,6 +383,9 @@
   .hero-history:hover { border-bottom-style: solid; }
   /* 01/12/2026: o Reddit ao lado do historico, discreto, o mesmo estilo (o Joao). */
   .hero-sep { color: var(--fg-2); opacity: .6; margin: 0 8px; }
+  /* 18/12/2026: as novidades por email, por baixo, com o envelope da barra do topo. */
+  .hero-news-line { margin-top: 8px; }
+  .hero-news-line .nav-news-ico { vertical-align: -2px; margin-inline-end: 2px; }
   /* As especificacoes debaixo do carrossel (01/11/2026): o mesmo afastamento da caixa dos diretorios. */
   /* uma por linha (01/11/2026): o Windows, o pacote e o tamanho, e o historico logo a seguir */
   .hero-preview .hero-meta { margin-top: 18px; flex-direction: column; align-items: flex-start; gap: 8px; letter-spacing: 0.1em; }
@@ -1733,7 +1736,7 @@
       <a href="#premium" data-i18n="nav_premium">Premium</a>
       <a href="#prices" data-i18n="nav_prices">가격</a>
       <a href="#download" data-i18n="nav_download">받기</a>
-      <a href="#news" id="navNews" title="새 소식을 받아 보세요" data-i18n-attr="title:news_title"><svg class="nav-news-ico" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><rect x="1.5" y="3.5" width="13" height="9" rx="1.5"/><path d="M2.2 4.6 8 9l5.8-4.4"/></svg><span class="nav-news-txt" data-i18n="nav_news">소식</span></a>
+      <a href="#news" id="navNews" title="새 소식 받기" data-i18n-attr="title:news_title"><svg class="nav-news-ico" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><rect x="1.5" y="3.5" width="13" height="9" rx="1.5"/><path d="M2.2 4.6 8 9l5.8-4.4"/></svg><span class="nav-news-txt" data-i18n="nav_news">소식</span></a>
       <a href="#contact" data-i18n="nav_contact">문의</a>
       <span class="nav-version">v2.3.2</span>
     </nav>
@@ -1979,6 +1982,8 @@
       <!-- 01/11/2026: o historico das versoes, as Releases do GitHub, numa pagina nova, debaixo da linha
            do Windows. Sempre a vista: nao depende do version.json. -->
       <p class="hero-history-line"><a class="hero-history" href="https://github.com/NuneX-mBrothers/ExplorerFocus/releases" target="_blank" rel="noopener"><span data-i18n="hero_history">버전 기록</span> <span aria-hidden="true">→</span></a><span class="hero-sep" aria-hidden="true">·</span><a class="hero-history" href="https://www.reddit.com/r/ExplorerFocus/" target="_blank" rel="noopener" title="Reddit의 영어 커뮤니티, 새 탭에서 열림" data-i18n-attr="title:hero_reddit_title"><span data-i18n="hero_reddit">Reddit에서 새 소식과 팁</span> <span aria-hidden="true">→</span></a></p>
+      <!-- 18/12/2026 (o João): as novidades por email, logo por baixo. Não descarrega: abre a caixa só com a inscrição. -->
+      <p class="hero-history-line hero-news-line"><a class="hero-history" href="#news" id="heroNews"><svg class="nav-news-ico" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><rect x="1.5" y="3.5" width="13" height="9" rx="1.5"/><path d="M2.2 4.6 8 9l5.8-4.4"/></svg> <span data-i18n="hero_news">이메일로 소식 받기</span></a></p>
   </div>
 </section>
 
@@ -3224,21 +3229,21 @@
   <div class="ef-card news-card">
     <button class="ef-card-x" type="button" aria-label="닫기" data-i18n-attr="aria-label:modal_close">✕</button>
     <div class="news-dl" id="newsDl" hidden>
-      <p class="news-dl-t"><span aria-hidden="true">⬇</span> <span data-i18n="news_dl_started">다운로드가 시작됐어요.</span></p>
-      <p class="news-dl-alt"><span data-i18n="news_dl_retry">시작되지 않았나요?</span><a href="https://intrepidparallel.com/explorerfocus/descarregar/exe" rel="nofollow">.exe</a><a href="https://intrepidparallel.com/explorerfocus/descarregar/zip" rel="nofollow">.zip</a></p>
+      <p class="news-dl-t"><span aria-hidden="true">⬇</span> <span data-i18n="news_dl_started">다운로드가 시작되었습니다.</span></p>
+      <p class="news-dl-alt"><span data-i18n="news_dl_retry">시작되지 않았습니까?</span><a href="https://intrepidparallel.com/explorerfocus/descarregar/exe" rel="nofollow">.exe</a><a href="https://intrepidparallel.com/explorerfocus/descarregar/zip" rel="nofollow">.zip</a></p>
     </div>
-    <p class="ef-sha-title" id="newsTitle" data-i18n="news_title">새 소식을 받아 보세요</p>
+    <p class="ef-sha-title" id="newsTitle" data-i18n="news_title">새 소식 받기</p>
     <form id="newsStep1" novalidate>
-      <p class="ef-prose" data-i18n="news_text">이메일을 남기면 ExplorerFocus의 새 소식을 보내 드려요. 이 용도로만 사용하며, 언제든지 구독을 취소할 수 있어요. 6자리 코드를 받게 되는데, 그 코드를 확인해야만 이메일이 목록에 추가돼요.</p>
+      <p class="ef-prose" data-i18n="news_text">이메일을 남기시면 ExplorerFocus의 새 소식을 보내 드립니다. 이 용도로만 사용하며, 언제든지 구독을 취소할 수 있습니다. 6자리 코드가 발송되며, 코드를 확인해야만 이메일이 목록에 추가됩니다.</p>
       <div class="news-hp" aria-hidden="true"><input type="text" name="website" id="newsHp" tabindex="-1" autocomplete="off"></div>
       <div class="news-row">
         <input type="email" id="newsEmail" maxlength="254" autocomplete="email" spellcheck="false" placeholder="이메일 주소" aria-label="이메일 주소" data-i18n-attr="placeholder:news_email_ph;aria-label:news_email_ph">
         <button type="submit" class="news-btn" id="newsSend" data-i18n="news_btn">구독하기</button>
       </div>
-      <p class="news-small"><a href="../privacy.html#news" data-i18n="news_privacy">개인정보</a> · <a href="#" id="newsHaveCode" data-i18n="news_have_code">이미 코드가 있어요</a></p>
+      <p class="news-small"><a href="../privacy.html#news" data-i18n="news_privacy">개인정보</a> · <a href="#" id="newsHaveCode" data-i18n="news_have_code">이미 코드가 있습니다</a></p>
     </form>
     <form id="newsStep2" novalidate hidden>
-      <p class="ef-prose" data-i18n="news_code_text">이메일이 맞다면 몇 분 안에 6자리 코드를 받게 돼요. 여기에 입력하세요. 도착하지 않으면 스팸 폴더도 확인해 보세요.</p>
+      <p class="ef-prose" data-i18n="news_code_text">이메일이 맞다면 몇 분 안에 6자리 코드가 도착합니다. 받은편지함과 스팸 폴더도 확인하십시오. 그다음 여기에 코드를 입력하십시오.</p>
       <div class="news-row">
         <input type="email" id="newsEmail2" maxlength="254" autocomplete="email" spellcheck="false" placeholder="이메일 주소" aria-label="이메일 주소" data-i18n-attr="placeholder:news_email_ph;aria-label:news_email_ph">
       </div>
@@ -3248,18 +3253,18 @@
       </div>
       <p class="news-small"><a href="#" id="newsBack" data-i18n="news_back">새 코드 요청하기</a></p>
     </form>
-    <div id="newsDone" hidden><p class="ef-prose news-ok" data-i18n="news_done">완료됐어요. ExplorerFocus의 새 소식을 이 이메일로 보내 드릴게요. 구독 취소 링크는 모든 이메일에 있어요.</p></div>
+    <div id="newsDone" hidden><p class="ef-prose news-ok" data-i18n="news_done">완료되었습니다. ExplorerFocus의 새 소식을 이 이메일로 보내 드리겠습니다. 구독 취소 링크는 모든 이메일에 있습니다.</p></div>
     <p class="news-msg" id="newsMsg" role="status" aria-live="polite"></p>
     <div id="newsTexts" hidden>
       <span data-k="enviando" data-i18n="news_sending">보내는 중…</span>
-      <span data-k="pedido_invalido" data-i18n="news_err_email">이메일 주소가 올바르지 않은 것 같아요. 입력한 내용을 확인해 보세요.</span>
-      <span data-k="codigo_errado" data-i18n="news_err_code">코드가 맞지 않아요. 6자리 숫자를 확인해 보세요.</span>
-      <span data-k="codigo_anulado" data-i18n="news_err_void">잘못된 시도가 너무 많아 이 코드는 더 이상 쓸 수 없어요. 24시간 뒤에 새 코드를 요청할 수 있어요.</span>
-      <span data-k="codigo_expirado" data-i18n="news_err_expired">이 이메일에 유효한 코드가 없어요. 새 코드를 요청하세요.</span>
-      <span data-k="mais_tarde" data-i18n="news_err_later">지금은 요청을 처리할 수 없어요. 잠시 후 다시 시도해 주세요.</span>
-      <span data-k="fechada" data-i18n="news_err_closed">지금은 구독을 받지 않아요. 나중에 다시 와 주세요.</span>
-      <span data-k="indisponivel" data-i18n="news_err_unavailable">지금은 코드를 보낼 수 없었어요. 잠시 후 다시 시도해 주세요.</span>
-      <span data-k="erro" data-i18n="news_err_ours">저희 쪽에 문제가 생겼어요. 잠시 후 다시 시도해 주세요.</span>
+      <span data-k="pedido_invalido" data-i18n="news_err_email">이메일 주소가 올바르지 않은 것 같습니다. 입력한 내용을 확인하십시오.</span>
+      <span data-k="codigo_errado" data-i18n="news_err_code">코드가 맞지 않습니다. 6자리 숫자를 확인하십시오.</span>
+      <span data-k="codigo_anulado" data-i18n="news_err_void">잘못된 시도가 너무 많아 이 코드는 더 이상 사용할 수 없습니다. 24시간 뒤에 새 코드를 요청할 수 있습니다.</span>
+      <span data-k="codigo_expirado" data-i18n="news_err_expired">이 이메일에 유효한 코드가 없습니다. 새 코드를 요청하십시오.</span>
+      <span data-k="mais_tarde" data-i18n="news_err_later">지금은 요청을 처리할 수 없습니다. 잠시 후 다시 시도하십시오.</span>
+      <span data-k="fechada" data-i18n="news_err_closed">지금은 구독을 받지 않습니다. 나중에 다시 방문하십시오.</span>
+      <span data-k="indisponivel" data-i18n="news_err_unavailable">지금은 코드를 보낼 수 없습니다. 잠시 후 다시 시도하십시오.</span>
+      <span data-k="erro" data-i18n="news_err_ours">저희 쪽에 문제가 생겼습니다. 잠시 후 다시 시도하십시오.</span>
     </div>
   </div>
 </div>
@@ -3712,6 +3717,7 @@
       setTimeout(function () { if (fim.hidden) (p2.hidden ? em1 : cod).focus(); }, 30);
     }
     $('navNews').addEventListener('click', function (e) { e.preventDefault(); abrir(false); });
+    $('heroNews').addEventListener('click', function (e) { e.preventDefault(); abrir(false); });
     document.querySelectorAll('a[href$="descarregar/exe"], a[href$="descarregar/zip"]').forEach(function (a) {
       if (m.contains(a)) return;
       a.addEventListener('click', function (e) {

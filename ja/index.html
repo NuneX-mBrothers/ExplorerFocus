@@ -383,6 +383,9 @@
   .hero-history:hover { border-bottom-style: solid; }
   /* 01/12/2026: o Reddit ao lado do historico, discreto, o mesmo estilo (o Joao). */
   .hero-sep { color: var(--fg-2); opacity: .6; margin: 0 8px; }
+  /* 18/12/2026: as novidades por email, por baixo, com o envelope da barra do topo. */
+  .hero-news-line { margin-top: 8px; }
+  .hero-news-line .nav-news-ico { vertical-align: -2px; margin-inline-end: 2px; }
   /* As especificacoes debaixo do carrossel (01/11/2026): o mesmo afastamento da caixa dos diretorios. */
   /* uma por linha (01/11/2026): o Windows, o pacote e o tamanho, e o historico logo a seguir */
   .hero-preview .hero-meta { margin-top: 18px; flex-direction: column; align-items: flex-start; gap: 8px; letter-spacing: 0.1em; }
@@ -1979,6 +1982,8 @@
       <!-- 01/11/2026: o historico das versoes, as Releases do GitHub, numa pagina nova, debaixo da linha
            do Windows. Sempre a vista: nao depende do version.json. -->
       <p class="hero-history-line"><a class="hero-history" href="https://github.com/NuneX-mBrothers/ExplorerFocus/releases" target="_blank" rel="noopener"><span data-i18n="hero_history">バージョン履歴</span> <span aria-hidden="true">→</span></a><span class="hero-sep" aria-hidden="true">·</span><a class="hero-history" href="https://www.reddit.com/r/ExplorerFocus/" target="_blank" rel="noopener" title="Reddit の英語のコミュニティ。新しいタブで開きます" data-i18n-attr="title:hero_reddit_title"><span data-i18n="hero_reddit">Reddit で最新情報とヒント</span> <span aria-hidden="true">→</span></a></p>
+      <!-- 18/12/2026 (o João): as novidades por email, logo por baixo. Não descarrega: abre a caixa só com a inscrição. -->
+      <p class="hero-history-line hero-news-line"><a class="hero-history" href="#news" id="heroNews"><svg class="nav-news-ico" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><rect x="1.5" y="3.5" width="13" height="9" rx="1.5"/><path d="M2.2 4.6 8 9l5.8-4.4"/></svg> <span data-i18n="hero_news">メールで最新情報を受け取る</span></a></p>
   </div>
 </section>
 
@@ -3238,7 +3243,7 @@
       <p class="news-small"><a href="../privacy.html#news" data-i18n="news_privacy">プライバシー</a> · <a href="#" id="newsHaveCode" data-i18n="news_have_code">コードを持っています</a></p>
     </form>
     <form id="newsStep2" novalidate hidden>
-      <p class="ef-prose" data-i18n="news_code_text">アドレスが正しければ、数分以内に 6 桁のコードが届きます。ここに入力してください。届かない場合は、迷惑メールフォルダーもご確認ください。</p>
+      <p class="ef-prose" data-i18n="news_code_text">アドレスが正しければ、数分以内に 6 桁のコードが届きます。受信トレイと、迷惑メールフォルダーもご確認ください。そのあと、ここにコードを入力してください。</p>
       <div class="news-row">
         <input type="email" id="newsEmail2" maxlength="254" autocomplete="email" spellcheck="false" placeholder="メールアドレス" aria-label="メールアドレス" data-i18n-attr="placeholder:news_email_ph;aria-label:news_email_ph">
       </div>
@@ -3712,6 +3717,7 @@
       setTimeout(function () { if (fim.hidden) (p2.hidden ? em1 : cod).focus(); }, 30);
     }
     $('navNews').addEventListener('click', function (e) { e.preventDefault(); abrir(false); });
+    $('heroNews').addEventListener('click', function (e) { e.preventDefault(); abrir(false); });
     document.querySelectorAll('a[href$="descarregar/exe"], a[href$="descarregar/zip"]').forEach(function (a) {
       if (m.contains(a)) return;
       a.addEventListener('click', function (e) {

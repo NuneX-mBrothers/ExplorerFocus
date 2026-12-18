@@ -19,7 +19,7 @@ window.I18N.ko = {
   "shots_prev": "이전 스크린샷",
   "shots_next": "다음 스크린샷",
   "modal_close": "닫기",
-  "nav_news": "이메일로 소식 받기",
+  "nav_news": "소식",
   "news_title": "새 소식을 받아 보세요",
   "news_text": "이메일을 남기면 ExplorerFocus의 새 소식을 보내 드려요. 이 용도로만 사용하며, 언제든지 구독을 취소할 수 있어요. 6자리 코드를 받게 되는데, 그 코드를 확인해야만 이메일이 목록에 추가돼요.",
   "news_email_ph": "이메일 주소",

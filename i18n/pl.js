@@ -19,7 +19,7 @@ window.I18N.pl = {
   "shots_prev": "Poprzedni zrzut ekranu",
   "shots_next": "Następny zrzut ekranu",
   "modal_close": "Zamknij",
-  "nav_news": "Nowości e-mailem",
+  "nav_news": "Nowości",
   "news_title": "Bądź na bieżąco",
   "news_text": "Zostaw swój e-mail, a dostaniesz nowości o ExplorerFocus. Używamy go tylko do tego, a wypisać się możesz w każdej chwili. Dostaniesz 6-cyfrowy kod: e-mail trafi na listę dopiero po jego potwierdzeniu.",
   "news_email_ph": "Twój e-mail",

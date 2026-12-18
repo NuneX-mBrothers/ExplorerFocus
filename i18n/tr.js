@@ -20,7 +20,7 @@ window.I18N.tr = {
   "shots_prev": "Önceki ekran görüntüsü",
   "shots_next": "Sonraki ekran görüntüsü",
   "modal_close": "Kapat",
-  "nav_news": "E-postayla haberler",
+  "nav_news": "Haberler",
   "news_title": "Gelişmelerden haberdar olun",
   "news_text": "E-posta adresinizi bırakın, ExplorerFocus yeniliklerini alın. Adresinizi yalnızca bunun için kullanırız ve istediğiniz zaman ayrılabilirsiniz. 6 haneli bir kod alacaksınız: adresiniz ancak kodu onayladıktan sonra listeye eklenir.",
   "news_email_ph": "E-posta adresiniz",

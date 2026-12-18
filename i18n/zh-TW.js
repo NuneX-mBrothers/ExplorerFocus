@@ -23,7 +23,7 @@ window.I18N["zh-TW"] = {
   "shots_prev": "上一張截圖",
   "shots_next": "下一張截圖",
   "modal_close": "關閉",
-  "nav_news": "電子報訂閱",
+  "nav_news": "電子報",
   "news_title": "掌握最新消息",
   "news_text": "留下你的電子郵件，收到 ExplorerFocus 的最新消息。我們只用它來做這件事，你隨時可以取消訂閱。你會收到一組 6 位數的驗證碼：確認之後，你的電子郵件才會加入名單。",
   "news_email_ph": "你的電子郵件",

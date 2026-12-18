@@ -19,7 +19,7 @@ window.I18N.en = {
   "shots_prev": "Previous screenshot",
   "shots_next": "Next screenshot",
   "modal_close": "Close",
-  "nav_news": "News by email",
+  "nav_news": "News",
   "news_title": "Stay up to date",
   "news_text": "Leave your email to get ExplorerFocus news. We only use it for that, and you can leave anytime. You'll get a 6-digit code: your email is only added once you confirm it.",
   "news_email_ph": "Your email",

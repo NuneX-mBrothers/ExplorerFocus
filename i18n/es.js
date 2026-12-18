@@ -19,7 +19,7 @@ window.I18N.es = {
   "shots_prev": "Captura anterior",
   "shots_next": "Captura siguiente",
   "modal_close": "Cerrar",
-  "nav_news": "Novedades por email",
+  "nav_news": "Novedades",
   "news_title": "Mantente al día",
   "news_text": "Deja tu email y recibe las novedades de ExplorerFocus. Solo lo usamos para eso, y puedes darte de baja cuando quieras. Recibirás un código de 6 dígitos: tu email solo entra en la lista cuando lo confirmes.",
   "news_email_ph": "Tu email",

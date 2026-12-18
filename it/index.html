@@ -253,6 +253,15 @@
     transition: border-color .15s, color .15s;
   }
   .nav a:hover { color: var(--accent); border-color: var(--accent); }
+  /* 18/12/2026: as ligações não se partem em duas linhas; quando a barra não cabe, o script mais abaixo
+     («a barra do topo cabe») tira as que menos se procuram. */
+  .nav a { white-space: nowrap; }
+  #navNews { display: inline-flex; align-items: center; gap: 7px; }
+  .nav-news-ico { width: 14px; height: 14px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.3;
+                  stroke-linejoin: round; }
+  .nav .nav-fora, .nav.nav-fora-toda { display: none !important; }
+  .nav.so-icone .nav-news-txt { position: absolute; width: 1px; height: 1px; overflow: hidden;
+                                clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; }
   .nav-version {
     font-family: var(--font-mono); font-size: 11px; color: var(--fg-3);
     padding-left: 28px; border-left: 1px solid var(--border-1);
@@ -1724,7 +1733,7 @@
       <a href="#premium" data-i18n="nav_premium">Premium</a>
       <a href="#prices" data-i18n="nav_prices">Prezzi</a>
       <a href="#download" data-i18n="nav_download">Scaricalo</a>
-      <a href="#news" id="navNews" data-i18n="nav_news">Novità via email</a>
+      <a href="#news" id="navNews" title="Resta aggiornato" data-i18n-attr="title:news_title"><svg class="nav-news-ico" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><rect x="1.5" y="3.5" width="13" height="9" rx="1.5"/><path d="M2.2 4.6 8 9l5.8-4.4"/></svg><span class="nav-news-txt" data-i18n="nav_news">Novità</span></a>
       <a href="#contact" data-i18n="nav_contact">Contatti</a>
       <span class="nav-version">v2.3.2</span>
     </nav>
@@ -3710,6 +3719,53 @@
         abrir(true);
       });
     });
+  })();
+
+  /* ============================================================
+     A barra do topo cabe (18/12/2026): mede-se a barra e, se tocar no seletor das línguas ou no logótipo,
+     saem pela ordem a versão, «Stack», «Atalhos», «Cofre», a palavra das novidades (fica o envelope),
+     «Funcionalidades», «Contactos» (que está também no rodapé) e, se nem assim couber, a barra toda, como
+     no telemóvel. Mede-se a folga entre o logótipo e a barra: a barra está encostada ao fim, e toda a sobra
+     fica ali. Antes, se o seletor das línguas for mais largo do que o espaço guardado para ele (o chinês
+     tradicional tapava a versão), a barra afasta-se dele. Mede-se outra vez quando a janela muda e quando
+     as letras acabam de carregar.
+     ============================================================ */
+  (function () {
+    var nav = document.querySelector('.nav'), marca = document.querySelector('.brand');
+    if (!nav || !marca) return;
+    var caixa = nav.parentNode, seletor = document.querySelector('.lang-cur');
+    var rtl = document.documentElement.dir === 'rtl';
+    function um(sel) { return function (sim) { var e = nav.querySelector(sel); if (e) e.classList.toggle('nav-fora', sim); }; }
+    var passos = [um('.nav-version'), um('a[href="#stack"]'), um('a[href="#shortcuts"]'), um('a[href="#vault"]'),
+                  function (sim) { nav.classList.toggle('so-icone', sim); }, um('a[href="#features"]'),
+                  um('a[href="#contact"]'), function (sim) { nav.classList.toggle('nav-fora-toda', sim); }];
+    function longeDoSeletor() {
+      caixa.style.paddingLeft = caixa.style.paddingRight = '';
+      if (!seletor || getComputedStyle(nav).display === 'none') return;
+      var c = seletor.getBoundingClientRect(), r = caixa.getBoundingClientRect(), cs = getComputedStyle(caixa);
+      if (rtl) {
+        var pl = parseFloat(cs.paddingLeft), falta = (c.right + 16) - (r.left + pl);
+        if (falta > 0) caixa.style.paddingLeft = (pl + falta) + 'px';
+      } else {
+        var pr = parseFloat(cs.paddingRight), falta2 = (r.right - pr) - (c.left - 16);
+        if (falta2 > 0) caixa.style.paddingRight = (pr + falta2) + 'px';
+      }
+    }
+    function cabe() {
+      if (getComputedStyle(nav).display === 'none') return true;
+      var n = nav.getBoundingClientRect(), b = marca.getBoundingClientRect();
+      return rtl ? b.left - n.right >= 20 : n.left - b.right >= 20;
+    }
+    function ajustar() {
+      passos.forEach(function (p) { p(false); });
+      longeDoSeletor();
+      for (var i = 0; i < passos.length && !cabe(); i++) passos[i](true);
+    }
+    var pedido = 0;
+    window.addEventListener('resize', function () { if (!pedido) pedido = requestAnimationFrame(function () { pedido = 0; ajustar(); }); });
+    window.addEventListener('load', ajustar);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(ajustar);
+    ajustar();
   })();
 
   /* ============================================================

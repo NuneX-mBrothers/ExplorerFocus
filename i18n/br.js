@@ -23,7 +23,7 @@ window.I18N.br = {
   "shots_prev": "Captura anterior",
   "shots_next": "Próxima captura",
   "modal_close": "Fechar",
-  "nav_news": "Novidades por e-mail",
+  "nav_news": "Novidades",
   "news_title": "Fique por dentro das novidades",
   "news_text": "Deixe seu e-mail e receba as novidades do ExplorerFocus. Só usamos o e-mail para isso, e você pode sair quando quiser. Você vai receber um código de 6 dígitos: o e-mail só entra na lista depois que você confirmar.",
   "news_email_ph": "Seu e-mail",

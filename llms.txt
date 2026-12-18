@@ -5,6 +5,7 @@
 ## What it does
 
 - **Profiles:** each tab is a profile with its own tree of folders, so the folders of each piece of work are always one click away.
+- **Dual Pane:** two folders side by side in one window, each with its own tree. Copy and move what's checked in one click, or drag between them, and verify them (free); Bulk copy, Mirror and Sync list every file with what will happen to it, with a preview of both versions, and nothing changes until it's confirmed (seeing what will change is free; running it is PREMIUM).
 - **Preview:** code, Markdown, PDF, Word, Excel, e-books, images, video and audio, in a side pane or a separate window.
 - **Encrypted vaults:** AES-256, in a format compatible with Cryptomator, readable on Android, iOS, macOS and Linux. They open as an ordinary drive letter.
 - **Remote connections:** SFTP, FTP, WebDAV, Dropbox and OneDrive, in the same tree as local folders.

@@ -427,6 +427,27 @@
 
   .ef-modal { position: fixed; inset: 0; z-index: 1000; display: none; align-items: flex-start; justify-content: center; padding: 40px 16px; overflow-y: auto; background: rgba(0,0,0,.62); }
   .ef-modal.open { display: flex; }
+  /* 18/12/2026: a caixa da lista de novidades (#newsModal). */
+  .news-card { max-width: 500px; }
+  .news-card [hidden] { display: none !important; }
+  .news-dl { margin: 0 40px 18px 0; padding: 11px 14px; border-radius: 10px; background: rgba(127,167,122,.10); border: 1px solid rgba(127,167,122,.30); }
+  .news-dl-t { margin: 0; font-weight: 600; font-size: 14px; color: #7FA77A; }
+  .news-dl-alt { margin: 5px 0 0; font-size: 12.5px; color: var(--fg-2); }
+  .news-dl-alt a { color: var(--accent); margin: 0 0 0 8px; font-family: var(--font-mono); }
+  .news-row { display: flex; gap: 8px; margin-top: 12px; }
+  .news-row input { flex: 1 1 auto; min-width: 0; background: var(--bg-0); border: 1px solid var(--border-2); border-radius: 8px; padding: 10px 12px; color: var(--fg-0); font: inherit; font-size: 14px; }
+  .news-row input:focus { outline: none; border-color: var(--accent); }
+  .news-btn { flex: 0 0 auto; padding: 10px 18px; border-radius: 8px; border: 0; background: var(--accent); color: var(--bg-0); font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; }
+  .news-btn:hover { background: #ecb066; }
+  .news-btn:disabled { opacity: .6; cursor: progress; }
+  #newsCode { font-family: var(--font-mono); letter-spacing: .25em; }
+  .news-small { margin: 12px 0 0; font-size: 12.5px; color: var(--fg-2); }
+  .news-small a { color: var(--accent); }
+  .news-msg { margin: 12px 0 0; font-size: 13px; line-height: 1.5; color: var(--accent); }
+  .news-msg:empty { display: none; }
+  .news-ok { color: #7FA77A; margin: 0; }
+  .news-hp { position: absolute; left: -10000px; top: auto; width: 1px; height: 1px; overflow: hidden; }
+  @media (max-width: 480px) { .news-row { flex-direction: column; } }
   .ef-card { position: relative; background: var(--bg-1); border: 1px solid var(--border-1); border-radius: 14px; max-width: 600px; width: 100%; padding: 26px 24px 28px; box-shadow: 0 40px 90px -20px rgba(0,0,0,.7); }
   .ef-card-x { position: absolute; top: 14px; right: 14px; width: 30px; height: 30px; border-radius: 6px; background: transparent; border: 1px solid var(--border-2); color: var(--fg-2); font-size: 14px; cursor: pointer; }
   .ef-card-x:hover { border-color: var(--accent-dim); color: var(--accent); }
@@ -1703,6 +1724,7 @@
       <a href="#premium" data-i18n="nav_premium">Premium</a>
       <a href="#prices" data-i18n="nav_prices">الأسعار</a>
       <a href="#download" data-i18n="nav_download">التنزيل</a>
+      <a href="#news" id="navNews" data-i18n="nav_news">الأخبار بالبريد</a>
       <a href="#contact" data-i18n="nav_contact">اتصل بنا</a>
       <span class="nav-version">v2.3.2</span>
     </nav>
@@ -3186,6 +3208,53 @@
   <div class="mb-legal" data-i18n="ft_company2">منتج من شركة Intrepid Parallel, Lda، ومقرّها لشبونة، البرتغال.</div>
 </footer>
 
+<!-- 18/12/2026: a LISTA DE NOVIDADES do EF (o João). Abre ao descarregar (a descarga segue sozinha) e na ligação
+     «News by email» da barra. Fala com o servidor dos Pagamentos (ENG_PAG-000482/483/487). ⛔ Todas as mensagens
+     vivem aqui, no #newsTexts, para o gerador as traduzir: dentro do JavaScript não há uma palavra que se veja. -->
+<div class="ef-modal" id="newsModal" role="dialog" aria-modal="true" aria-labelledby="newsTitle">
+  <div class="ef-card news-card">
+    <button class="ef-card-x" type="button" aria-label="إغلاق" data-i18n-attr="aria-label:modal_close">✕</button>
+    <div class="news-dl" id="newsDl" hidden>
+      <p class="news-dl-t"><span aria-hidden="true">⬇</span> <span data-i18n="news_dl_started">بدأ التنزيل.</span></p>
+      <p class="news-dl-alt"><span data-i18n="news_dl_retry">لم يبدأ؟</span><a href="https://intrepidparallel.com/explorerfocus/descarregar/exe" rel="nofollow">.exe</a><a href="https://intrepidparallel.com/explorerfocus/descarregar/zip" rel="nofollow">.zip</a></p>
+    </div>
+    <p class="ef-sha-title" id="newsTitle" data-i18n="news_title">ابقَ على اطلاع</p>
+    <form id="newsStep1" novalidate>
+      <p class="ef-prose" data-i18n="news_text">اترك بريدك الإلكتروني لتصلك أخبار ExplorerFocus. لا نستخدمه إلا لهذا الغرض، ويمكنك إلغاء الاشتراك متى شئت. سيصلك رمز من 6 أرقام: لا يُضاف بريدك إلى القائمة إلا بعد تأكيده.</p>
+      <div class="news-hp" aria-hidden="true"><input type="text" name="website" id="newsHp" tabindex="-1" autocomplete="off"></div>
+      <div class="news-row">
+        <input type="email" id="newsEmail" maxlength="254" autocomplete="email" spellcheck="false" placeholder="بريدك الإلكتروني" aria-label="بريدك الإلكتروني" data-i18n-attr="placeholder:news_email_ph;aria-label:news_email_ph">
+        <button type="submit" class="news-btn" id="newsSend" data-i18n="news_btn">اشترك</button>
+      </div>
+      <p class="news-small"><a href="../privacy.html#news" data-i18n="news_privacy">الخصوصية</a> · <a href="#" id="newsHaveCode" data-i18n="news_have_code">لدي رمز بالفعل</a></p>
+    </form>
+    <form id="newsStep2" novalidate hidden>
+      <p class="ef-prose" data-i18n="news_code_text">إن كان البريد صحيحًا، فسيصلك رمز من 6 أرقام خلال بضع دقائق. اكتبه هنا. إن لم يصل، فابحث أيضًا في مجلد الرسائل غير المرغوب فيها.</p>
+      <div class="news-row">
+        <input type="email" id="newsEmail2" maxlength="254" autocomplete="email" spellcheck="false" placeholder="بريدك الإلكتروني" aria-label="بريدك الإلكتروني" data-i18n-attr="placeholder:news_email_ph;aria-label:news_email_ph">
+      </div>
+      <div class="news-row">
+        <input type="text" id="newsCode" inputmode="numeric" maxlength="6" autocomplete="one-time-code" placeholder="رمز من 6 أرقام" aria-label="رمز من 6 أرقام" data-i18n-attr="placeholder:news_code_ph;aria-label:news_code_ph">
+        <button type="submit" class="news-btn" id="newsConfirm" data-i18n="news_code_btn">تأكيد</button>
+      </div>
+      <p class="news-small"><a href="#" id="newsBack" data-i18n="news_back">اطلب رمزًا جديدًا</a></p>
+    </form>
+    <div id="newsDone" hidden><p class="ef-prose news-ok" data-i18n="news_done">تم. ستصلك أخبار ExplorerFocus على هذا البريد. لإلغاء الاشتراك، في كل رسالة رابط لذلك.</p></div>
+    <p class="news-msg" id="newsMsg" role="status" aria-live="polite"></p>
+    <div id="newsTexts" hidden>
+      <span data-k="enviando" data-i18n="news_sending">جارٍ الإرسال…</span>
+      <span data-k="pedido_invalido" data-i18n="news_err_email">لا يبدو هذا البريد صحيحًا. تحقق من طريقة كتابته.</span>
+      <span data-k="codigo_errado" data-i18n="news_err_code">الرمز غير صحيح. تحقق من الأرقام الـ6.</span>
+      <span data-k="codigo_anulado" data-i18n="news_err_void">لم يعد هذا الرمز صالحًا بسبب كثرة المحاولات الخاطئة. يمكنك طلب رمز جديد بعد 24 ساعة.</span>
+      <span data-k="codigo_expirado" data-i18n="news_err_expired">لا يوجد رمز صالح لهذا البريد. اطلب رمزًا جديدًا.</span>
+      <span data-k="mais_tarde" data-i18n="news_err_later">لا يمكننا معالجة طلبك الآن. حاول مرة أخرى لاحقًا.</span>
+      <span data-k="fechada" data-i18n="news_err_closed">الاشتراك مغلق حاليًا. عُد لاحقًا.</span>
+      <span data-k="indisponivel" data-i18n="news_err_unavailable">تعذّر إرسال الرمز الآن. حاول مرة أخرى لاحقًا.</span>
+      <span data-k="erro" data-i18n="news_err_ours">حدث خطأ من جهتنا. حاول مرة أخرى لاحقًا.</span>
+    </div>
+  </div>
+</div>
+
 <div class="ef-modal" id="verifyModal" role="dialog" aria-modal="true" aria-labelledby="verifyModalTitle">
   <div class="ef-card">
     <button class="ef-card-x" id="verifyClose" type="button" aria-label="إغلاق" data-i18n-attr="aria-label:modal_close">✕</button>
@@ -3526,6 +3595,121 @@
         .catch(function () {});
     };
     if (window.requestIdleCallback) requestIdleCallback(corre); else setTimeout(corre, 1200);
+  })();
+
+  /* ============================================================
+     18/12/2026: a LISTA DE NOVIDADES do EF (o João; ver o #newsModal).
+     A descarga segue sozinha: não se trava o clique. Se o aviso de fora do
+     Windows a cancelou (preventDefault + stopImmediatePropagation, mais acima,
+     no mesmo botão), esta caixa nem chega a ouvir o clique. Os botões DENTRO
+     da caixa só descarregam.
+     ⛔ TEXTO: um texto novo junto do botão é uma VERSÃO nova e vai aos
+        Pagamentos ANTES de vir para aqui; uma versão que o servidor não
+        conhece é recusada (texto_desconhecido) e não sai email nenhum.
+     ⛔ O <html lang> é BCP-47 (pt-BR, zh-Hans…); o servidor quer o código do
+        código da app: a tabela LINGUA faz a ponte (ENG_PAG-000488).
+  ============================================================ */
+  (function () {
+    var m = document.getElementById('newsModal');
+    if (!m || !window.fetch) return;
+    var API = 'https://pagamentos.intrepidparallel.com/v1/explorerfocus/lists/explorerfocus-news/';
+    var TEXTO = 'site-2026-12-18';
+    var LINGUA = { 'pt': 'pt', 'pt-BR': 'pt-BR', 'en': 'en', 'es': 'es', 'fr': 'fr', 'it': 'it', 'de': 'de',
+      'el': 'el', 'tr': 'tr', 'pl': 'pl', 'uk': 'uk', 'he': 'he', 'ru': 'ru', 'ar': 'ar', 'hi': 'hi',
+      'zh-Hans': 'zh', 'zh-Hant': 'zh-Hant', 'ja': 'ja', 'ko': 'ko' };   /* os códigos da app (ENG_PAG-000488) */
+    var lingua = LINGUA[document.documentElement.lang] || 'en';
+    function $(id) { return document.getElementById(id); }
+    var dl = $('newsDl'), p1 = $('newsStep1'), p2 = $('newsStep2'), fim = $('newsDone'), msg = $('newsMsg');
+    var em1 = $('newsEmail'), em2 = $('newsEmail2'), cod = $('newsCode'), hp = $('newsHp');
+    var ocupado = false;
+
+    function aviso(k) {
+      var e = k ? m.querySelector('#newsTexts [data-k="' + k + '"]') : null;
+      msg.textContent = e ? e.textContent : '';
+    }
+    function passo(n) { p1.hidden = n !== 1; p2.hidden = n !== 2; fim.hidden = n !== 3; aviso(''); }
+    /* O João, 18/12: o email tem de ser bem construído. Esta é só a primeira
+       porta; o servidor confere tudo outra vez (ENG_PAG-000487). */
+    function emailBom(s) {
+      if (!s || s.length > 254 || /[\x00-\x20\x7f<>"(),;:\\\[\]]/.test(s)) return false;
+      var p = s.split('@');
+      if (p.length !== 2) return false;
+      var l = p[0], d = p[1];
+      if (!l || l.length > 64 || l.charAt(0) === '.' || l.charAt(l.length - 1) === '.' || l.indexOf('..') >= 0) return false;
+      if (!/^[A-Za-z0-9!#$%&'*+\/=?^_`{|}~.-]+$/.test(l)) return false;
+      var r = d.split('.');
+      if (r.length < 2) return false;
+      for (var i = 0; i < r.length; i++) {
+        if (!/^[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?$/.test(r[i])) return false;
+      }
+      return /^[A-Za-z]{2,63}$/.test(r[r.length - 1]);
+    }
+    function limpo(s) {
+      s = (s || '').trim();
+      var a = s.lastIndexOf('@');
+      return a > 0 ? s.slice(0, a) + '@' + s.slice(a + 1).toLowerCase() : s;
+    }
+    function pedir(caminho, corpo) {
+      var ctl = window.AbortController ? new AbortController() : null;
+      var t = ctl ? setTimeout(function () { ctl.abort(); }, 20000) : 0;
+      return fetch(API + caminho, {
+        method: 'POST', mode: 'cors', credentials: 'omit', cache: 'no-store', referrerPolicy: 'no-referrer',
+        headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(corpo),
+        signal: ctl ? ctl.signal : undefined
+      }).then(function (r) {
+        clearTimeout(t);
+        if (r.status === 429) return 'mais_tarde';          /* pode vir sem corpo */
+        return r.json().then(function (j) { return (j && typeof j.estado === 'string') ? j.estado : 'erro'; },
+                             function () { return 'erro'; });
+      }, function () { clearTimeout(t); return 'mais_tarde'; });  /* rede, ou o porteiro sem CORS */
+    }
+    var AVISOS = { pedido_invalido: 1, codigo_errado: 1, codigo_anulado: 1, codigo_expirado: 1,
+      mais_tarde: 1, fechada: 1, indisponivel: 1 };
+    function tratar(estado, email) {
+      if (estado === 'codigo_enviado') { passo(2); em2.value = email; cod.value = ''; cod.focus(); return; }
+      if (estado === 'confirmado') { passo(3); return; }
+      aviso(AVISOS[estado] ? estado : 'erro');   /* desconhecida, texto_desconhecido…: um erro nosso */
+    }
+    function enviar(botao, caminho, corpo, email) {
+      if (ocupado) return;
+      ocupado = true; botao.disabled = true; aviso('enviando');
+      pedir(caminho, corpo).then(function (estado) {
+        ocupado = false; botao.disabled = false; tratar(estado, email);
+      });
+    }
+    p1.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var email = limpo(em1.value);
+      if (!emailBom(email)) { aviso('pedido_invalido'); em1.focus(); return; }
+      enviar($('newsSend'), 'subscribe', { email: email, lingua: lingua, origem: 'site', website: hp.value, texto: TEXTO }, email);
+    });
+    p2.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var email = limpo(em2.value), c = (cod.value || '').replace(/\s+/g, '');
+      if (!emailBom(email)) { aviso('pedido_invalido'); em2.focus(); return; }
+      if (!/^[0-9]{6}$/.test(c)) { aviso('codigo_errado'); cod.focus(); return; }
+      enviar($('newsConfirm'), 'confirm', { email: email, codigo: c }, email);
+    });
+    $('newsHaveCode').addEventListener('click', function (e) {
+      e.preventDefault(); passo(2); em2.value = limpo(em1.value); (em2.value ? cod : em2).focus();
+    });
+    $('newsBack').addEventListener('click', function (e) {
+      e.preventDefault(); passo(1); if (em2.value) em1.value = em2.value; em1.focus();
+    });
+    function abrir(descarga) {
+      dl.hidden = !descarga;
+      if (fim.hidden) passo(p2.hidden ? 1 : 2);
+      m.classList.add('open'); document.body.style.overflow = 'hidden';
+      setTimeout(function () { if (fim.hidden) (p2.hidden ? em1 : cod).focus(); }, 30);
+    }
+    $('navNews').addEventListener('click', function (e) { e.preventDefault(); abrir(false); });
+    document.querySelectorAll('a[href$="descarregar/exe"], a[href$="descarregar/zip"]').forEach(function (a) {
+      if (m.contains(a)) return;
+      a.addEventListener('click', function (e) {
+        if (e.defaultPrevented) return;
+        abrir(true);
+      });
+    });
   })();
 
   /* ============================================================

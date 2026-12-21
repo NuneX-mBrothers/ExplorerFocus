@@ -96,7 +96,7 @@
     "20 interface languages: Portuguese (Portugal and Brazil), English (UK and US), Spanish, French, Italian, German, Greek, Turkish, Polish, Ukrainian, Hebrew, Russian, Arabic, Hindi, Chinese (Simplified and Traditional), Japanese and Korean",
     "PDF tools: merge and split PDF, rotate and reorder pages, PDF to JPG/PNG, password-protect or unlock PDF, convert Word and JPG to PDF",
     "Read aloud: English e-books and PDFs with 28 natural voices (American and British), the sentence and the word highlighted, each book with its own speed, a sleep timer and marks, all on the computer (free)",
-    "EPUB to audiobook: an MP3 per chapter with the cover, an M4B with chapters, or an EPUB 3 with the voice inside (PREMIUM; a sample of up to 3 minutes is free)",
+    "EPUB to audiobook: an MP3 per chapter with the cover, an M4B with chapters, or an EPUB 3 with the voice inside; one voice or several, for the narrator, men and women (PREMIUM; a sample of up to 3 minutes is free)",
     "Compressed archives: open ZIP, RAR, 7z and TAR like folders; create ZIP, TAR, TAR.GZ and TAR.BZ2 archives from the right-click menu, compatible with WinZip, WinRAR and 7-Zip (RAR too, with WinRAR installed; a password on ZIP and RAR is PREMIUM)",
     "DAISY talking books (DAISY 2.02 and DAISY 3, including audio-only) and W3C (LPF) and Readium audiobooks, played with their own recorded voice, highlighting what is being heard (free)",
     "Redesigned right-click context menus in the tree and the list: the options in columns, with where the action takes place at the top",
@@ -2042,6 +2042,9 @@
          antiga das que podem sair (os segredos e as legendas foram escolhas do João a 24/11; o cofre é A novidade da versão 2). -->
     <!-- 11/12/2026: a 2.3.2. Entram os ícones (#feat44), à cabeça, SEM SAIR NENHUM (o João: «acrescenta esta sem remover
          nenhuma»; «Não vamos retirar uma coisa paga para colocar uma coisa gratuita»). Passam a sete. -->
+    <!-- 21/12/2026: a 2.4.2. Entram as várias vozes dos audiolivros (#audiobooks), à cabeça, SEM SAIR NENHUMA (a regra de
+ 11/12: «Não vamos retirar uma coisa paga para colocar uma coisa gratuita»). Passam a nove. -->
+    <a href="#audiobooks" data-i18n="wn_vozes">🎧 Аудиокниги несколькими голосами</a>
     <a href="#feat45" data-i18n="wn_dual">↔️ Две панели</a>
     <a href="#feat44" data-i18n="wn_icones">🎨 Свои значки</a>
     <a href="#feat18" data-i18n="wn_linguas20">🌐 20 языков</a>
@@ -2540,8 +2543,8 @@
       </div>
       <div class="stack-cell">
         <div class="ic" data-i18n="au_vz_ic">ГОЛОСА</div>
-        <h4 data-i18n="au_vz_h">28, американские и британские.</h4>
-        <p data-i18n-html="au_vz">Женские и мужские, с образцом каждого перед выбором, в настройках, в разделе <em>Голоса</em>.</p>
+        <h4 data-i18n="au_vz_h2">28, американские и британские, и несколько в одной книге.</h4>
+        <p data-i18n-html="au_vz2">Женские и мужские, с образцом каждого перед выбором, в настройках, в разделе <em>Голоса</em>. В окне <em>Создать аудиокнигу…</em> вариант <em>Несколько голосов</em> даёт свой голос рассказчику, мужчинам и женщинам. Кто произносит каждую реплику, определяется по тексту: в некоторых репликах голос может оказаться не тем, которого вы ждёте.</p>
       </div>
       <div class="stack-cell">
         <div class="ic" data-i18n="au_loc_ic">НА САМОМ КОМПЬЮТЕРЕ</div>
@@ -2774,7 +2777,7 @@
   <div class="feat w12" id="feat35">
     <div class="num"><span data-i18n="fau_num">33 — АУДИО</span><a class="badge-free" href="#free" data-i18n="badge_free">Бесплатно</a><a class="badge-pro" href="#premium" data-i18n="badge_pro">PREMIUM</a></div>
     <h3 data-i18n="fau_h">Вырезайте, разделяйте и объединяйте аудио — не открывая редактор.</h3>
-    <p data-i18n-html="fau_p">Выделите аудиофайл — и вверху загорится кнопка <em>Аудио</em>. <em>Вырезать фрагмент</em> прямо во время прослушивания, <em>разделить на части</em> в отмеченных вами точках или на равные части, <em>объединить</em> несколько файлов в один — даже разных форматов — и одним кликом <em>изменить формат</em>: MP3, AAC, WMA, WAV, FLAC или ALAC. <em>Теги MP3</em> (название, исполнитель, альбом и обложка) записываются в сам файл, не затрагивая звук. В окне <em>Настроить звук…</em> — громкость и функция <em>Нормализовать</em>, скорость без изменения тона, плавное нарастание и затухание, обрезка тишины в начале и в конце и сокращение пауз в записи голоса. <strong>Оригинал остаётся как есть.</strong></p>
+    <p data-i18n-html="fau_p3">Выделите аудиофайл — и вверху загорится кнопка <em>Аудио</em>. <em>Вырезать фрагмент</em> прямо во время прослушивания, <em>разделить на части</em> в отмеченных вами точках или на равные части, <em>объединить</em> несколько файлов в один — даже разных форматов — и <em>изменить формат</em>: MP3, AAC, WMA, WAV, FLAC или ALAC, с выбором битрейта для MP3, AAC и WMA — даже чтобы сделать MP3 легче. <em>Теги MP3</em> (название, исполнитель, альбом и обложка) записываются в сам файл, не затрагивая звук. В окне <em>Настроить звук…</em> — громкость и функция <em>Нормализовать</em>, скорость без изменения тона, плавное нарастание и затухание, обрезка тишины в начале и в конце и сокращение пауз в записи голоса. <strong>Оригинал остаётся как есть.</strong></p>
     <p class="feat-p2" data-i18n-html="fau_212"><strong>Рентген и расшифровка.</strong> <em>Рентген звука…</em> показывает формат, каналы, теги и все метаданные, а <em>Расшифровать…</em> превращает запись в текст.</p>
     <div class="feat-mark" data-i18n="fau_mark2">Вырезка · Разделение · Объединение · Смена формата · Теги MP3 · Громкость · Скорость · Тишина · Паузы · Рентген · Расшифровка</div>
     <p class="feat-note">

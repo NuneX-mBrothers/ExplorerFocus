@@ -96,7 +96,7 @@
     "20 interface languages: Portuguese (Portugal and Brazil), English (UK and US), Spanish, French, Italian, German, Greek, Turkish, Polish, Ukrainian, Hebrew, Russian, Arabic, Hindi, Chinese (Simplified and Traditional), Japanese and Korean",
     "PDF tools: merge and split PDF, rotate and reorder pages, PDF to JPG/PNG, password-protect or unlock PDF, convert Word and JPG to PDF",
     "Read aloud: English e-books and PDFs with 28 natural voices (American and British), the sentence and the word highlighted, each book with its own speed, a sleep timer and marks, all on the computer (free)",
-    "EPUB to audiobook: an MP3 per chapter with the cover, an M4B with chapters, or an EPUB 3 with the voice inside (PREMIUM; a sample of up to 3 minutes is free)",
+    "EPUB to audiobook: an MP3 per chapter with the cover, an M4B with chapters, or an EPUB 3 with the voice inside; one voice or several, for the narrator, men and women (PREMIUM; a sample of up to 3 minutes is free)",
     "Compressed archives: open ZIP, RAR, 7z and TAR like folders; create ZIP, TAR, TAR.GZ and TAR.BZ2 archives from the right-click menu, compatible with WinZip, WinRAR and 7-Zip (RAR too, with WinRAR installed; a password on ZIP and RAR is PREMIUM)",
     "DAISY talking books (DAISY 2.02 and DAISY 3, including audio-only) and W3C (LPF) and Readium audiobooks, played with their own recorded voice, highlighting what is being heard (free)",
     "Redesigned right-click context menus in the tree and the list: the options in columns, with where the action takes place at the top",
@@ -2042,6 +2042,9 @@
          antiga das que podem sair (os segredos e as legendas foram escolhas do João a 24/11; o cofre é A novidade da versão 2). -->
     <!-- 11/12/2026: a 2.3.2. Entram os ícones (#feat44), à cabeça, SEM SAIR NENHUM (o João: «acrescenta esta sem remover
          nenhuma»; «Não vamos retirar uma coisa paga para colocar uma coisa gratuita»). Passam a sete. -->
+    <!-- 21/12/2026: a 2.4.2. Entram as várias vozes dos audiolivros (#audiobooks), à cabeça, SEM SAIR NENHUMA (a regra de
+ 11/12: «Não vamos retirar uma coisa paga para colocar uma coisa gratuita»). Passam a nove. -->
+    <a href="#audiobooks" data-i18n="wn_vozes">🎧 複数の声のオーディオブック</a>
     <a href="#feat45" data-i18n="wn_dual">↔️ 2 画面</a>
     <a href="#feat44" data-i18n="wn_icones">🎨 好きなアイコン</a>
     <a href="#feat18" data-i18n="wn_linguas20">🌐 20 の言語</a>
@@ -2540,8 +2543,8 @@
       </div>
       <div class="stack-cell">
         <div class="ic" data-i18n="au_vz_ic">音声</div>
-        <h4 data-i18n="au_vz_h">28 種類、アメリカ英語とイギリス英語。</h4>
-        <p data-i18n-html="au_vz">女性と男性の声。選ぶ前にそれぞれ試聴できます。設定の<em>音声</em>で。</p>
+        <h4 data-i18n="au_vz_h2">28 種類、アメリカ英語とイギリス英語。1 冊に複数の声も。</h4>
+        <p data-i18n-html="au_vz2">女性と男性の声。選ぶ前にそれぞれ試聴できます。設定の<em>音声</em>で。<em>オーディオブックを作成…</em>で<em>複数の声</em>を選ぶと、ナレーター、男性、女性にそれぞれ別の声が付きます。どのせりふを誰が話すかは本文から判断するため、せりふによっては期待どおりの声にならないことがあります。</p>
       </div>
       <div class="stack-cell">
         <div class="ic" data-i18n="au_loc_ic">パソコンの中で</div>
@@ -2774,7 +2777,7 @@
   <div class="feat w12" id="feat35">
     <div class="num"><span data-i18n="fau_num">33 — オーディオ</span><a class="badge-free" href="#free" data-i18n="badge_free">無料</a><a class="badge-pro" href="#premium" data-i18n="badge_pro">PREMIUM</a></div>
     <h3 data-i18n="fau_h">音声の切り出し・分割・結合を、編集ソフトを開かずに。</h3>
-    <p data-i18n-html="fau_p">オーディオファイルを選ぶと、上部の<em>オーディオ</em>ボタンが点灯します。聞きながら<em>一部分を切り出し</em>、印を付けた位置で、または等分に<em>パートに分割</em>し、複数を 1 つに<em>結合</em>し——形式が違っていてもかまいません——ワンクリックで<em>形式を変更</em>できます：MP3、AAC、WMA、WAV、FLAC、ALAC。<em>MP3 タグ</em>（タイトル、アーティスト、アルバム、ジャケット画像）はファイルそのものに書き込まれ、音には手を加えません。<em>音声を調整…</em>では、音量と<em>ノーマライズ</em>、音程を変えない速度の変更、フェードイン・フェードアウト、最初と最後の無音のカット、そして声の録音の間（ま）の短縮ができます。<strong>元のファイルはそのまま残ります。</strong></p>
+    <p data-i18n-html="fau_p3">オーディオファイルを選ぶと、上部の<em>オーディオ</em>ボタンが点灯します。聞きながら<em>一部分を切り出し</em>、印を付けた位置で、または等分に<em>パートに分割</em>し、複数を 1 つに<em>結合</em>し——形式が違っていてもかまいません——<em>形式を変更</em>できます：MP3、AAC、WMA、WAV、FLAC、ALAC。MP3、AAC、WMA ではビットレートも選べるので、MP3 を軽くすることもできます。<em>MP3 タグ</em>（タイトル、アーティスト、アルバム、ジャケット画像）はファイルそのものに書き込まれ、音には手を加えません。<em>音声を調整…</em>では、音量と<em>ノーマライズ</em>、音程を変えない速度の変更、フェードイン・フェードアウト、最初と最後の無音のカット、そして声の録音の間（ま）の短縮ができます。<strong>元のファイルはそのまま残ります。</strong></p>
     <p class="feat-p2" data-i18n-html="fau_212"><strong>X 線と文字起こし。</strong><em>音声のX線…</em> は形式、チャンネル、タグ、すべてのメタデータを表示し、<em>文字起こし…</em> は録音を文章にします。</p>
     <div class="feat-mark" data-i18n="fau_mark2">切り出し · 分割 · 結合 · 形式の変更 · MP3 タグ · 音量 · 速度 · 無音 · 間 · X 線 · 文字起こし</div>
     <p class="feat-note">

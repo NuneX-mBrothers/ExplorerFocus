@@ -96,7 +96,7 @@
     "20 interface languages: Portuguese (Portugal and Brazil), English (UK and US), Spanish, French, Italian, German, Greek, Turkish, Polish, Ukrainian, Hebrew, Russian, Arabic, Hindi, Chinese (Simplified and Traditional), Japanese and Korean",
     "PDF tools: merge and split PDF, rotate and reorder pages, PDF to JPG/PNG, password-protect or unlock PDF, convert Word and JPG to PDF",
     "Read aloud: English e-books and PDFs with 28 natural voices (American and British), the sentence and the word highlighted, each book with its own speed, a sleep timer and marks, all on the computer (free)",
-    "EPUB to audiobook: an MP3 per chapter with the cover, an M4B with chapters, or an EPUB 3 with the voice inside (PREMIUM; a sample of up to 3 minutes is free)",
+    "EPUB to audiobook: an MP3 per chapter with the cover, an M4B with chapters, or an EPUB 3 with the voice inside; one voice or several, for the narrator, men and women (PREMIUM; a sample of up to 3 minutes is free)",
     "Compressed archives: open ZIP, RAR, 7z and TAR like folders; create ZIP, TAR, TAR.GZ and TAR.BZ2 archives from the right-click menu, compatible with WinZip, WinRAR and 7-Zip (RAR too, with WinRAR installed; a password on ZIP and RAR is PREMIUM)",
     "DAISY talking books (DAISY 2.02 and DAISY 3, including audio-only) and W3C (LPF) and Readium audiobooks, played with their own recorded voice, highlighting what is being heard (free)",
     "Redesigned right-click context menus in the tree and the list: the options in columns, with where the action takes place at the top",
@@ -2042,6 +2042,9 @@
          antiga das que podem sair (os segredos e as legendas foram escolhas do João a 24/11; o cofre é A novidade da versão 2). -->
     <!-- 11/12/2026: a 2.3.2. Entram os ícones (#feat44), à cabeça, SEM SAIR NENHUM (o João: «acrescenta esta sem remover
          nenhuma»; «Não vamos retirar uma coisa paga para colocar uma coisa gratuita»). Passam a sete. -->
+    <!-- 21/12/2026: a 2.4.2. Entram as várias vozes dos audiolivros (#audiobooks), à cabeça, SEM SAIR NENHUMA (a regra de
+ 11/12: «Não vamos retirar uma coisa paga para colocar uma coisa gratuita»). Passam a nove. -->
+    <a href="#audiobooks" data-i18n="wn_vozes">🎧 여러 목소리의 오디오북</a>
     <a href="#feat45" data-i18n="wn_dual">↔️ 이중 패널</a>
     <a href="#feat44" data-i18n="wn_icones">🎨 나만의 아이콘</a>
     <a href="#feat18" data-i18n="wn_linguas20">🌐 20개 언어</a>
@@ -2540,8 +2543,8 @@
       </div>
       <div class="stack-cell">
         <div class="ic" data-i18n="au_vz_ic">음성</div>
-        <h4 data-i18n="au_vz_h">28가지, 미국식과 영국식.</h4>
-        <p data-i18n-html="au_vz">여성과 남성 음성이 있으며, 고르기 전에 각각 미리 들어 볼 수 있습니다. 설정의 <em>음성</em>에서.</p>
+        <h4 data-i18n="au_vz_h2">28가지, 미국식과 영국식, 한 책에 여러 목소리도.</h4>
+        <p data-i18n-html="au_vz2">여성과 남성 음성이 있으며, 고르기 전에 각각 미리 들어 볼 수 있습니다. 설정의 <em>음성</em>에서. <em>오디오북 만들기…</em>에서 <em>여러 목소리</em>를 선택하면 내레이터, 남성, 여성이 각각 다른 목소리로 읽습니다. 각 대사를 누가 말하는지는 본문에서 찾기 때문에, 일부 대사는 예상과 다른 목소리로 읽힐 수 있습니다.</p>
       </div>
       <div class="stack-cell">
         <div class="ic" data-i18n="au_loc_ic">컴퓨터 안에서</div>
@@ -2774,7 +2777,7 @@
   <div class="feat w12" id="feat35">
     <div class="num"><span data-i18n="fau_num">33 — 오디오</span><a class="badge-free" href="#free" data-i18n="badge_free">무료</a><a class="badge-pro" href="#premium" data-i18n="badge_pro">PREMIUM</a></div>
     <h3 data-i18n="fau_h">오디오 자르기, 나누기, 합치기 — 편집기를 열지 않고.</h3>
-    <p data-i18n-html="fau_p">오디오 파일을 선택하면 위쪽에 <em>오디오</em> 버튼이 켜집니다. 들으면서 <em>구간을 자르고</em>, 표시한 지점에서 또는 같은 길이로 <em>여러 부분으로 나누고</em>, 여러 개를 하나로 <em>합치고</em> — 형식이 달라도 됩니다 — 한 번의 클릭으로 <em>형식을 변경</em>합니다: MP3, AAC, WMA, WAV, FLAC, ALAC. <em>MP3 태그</em>(제목, 아티스트, 앨범, 커버)는 소리를 건드리지 않고 파일 자체에 기록됩니다. <em>오디오 조정…</em>에서는 음량과 <em>정규화</em>, 음높이를 바꾸지 않는 속도 조절, 페이드 인·아웃, 처음과 끝의 무음 잘라 내기, 음성 녹음의 쉼 줄이기를 할 수 있습니다. <strong>원본은 그대로 유지됩니다.</strong></p>
+    <p data-i18n-html="fau_p3">오디오 파일을 선택하면 위쪽에 <em>오디오</em> 버튼이 켜집니다. 들으면서 <em>구간을 자르고</em>, 표시한 지점에서 또는 같은 길이로 <em>여러 부분으로 나누고</em>, 여러 개를 하나로 <em>합치고</em> — 형식이 달라도 됩니다 — <em>형식을 변경</em>합니다: MP3, AAC, WMA, WAV, FLAC, ALAC. MP3, AAC, WMA는 비트레이트도 고를 수 있어 MP3를 더 가볍게 만들 수도 있습니다. <em>MP3 태그</em>(제목, 아티스트, 앨범, 커버)는 소리를 건드리지 않고 파일 자체에 기록됩니다. <em>오디오 조정…</em>에서는 음량과 <em>정규화</em>, 음높이를 바꾸지 않는 속도 조절, 페이드 인·아웃, 처음과 끝의 무음 잘라 내기, 음성 녹음의 쉼 줄이기를 할 수 있습니다. <strong>원본은 그대로 유지됩니다.</strong></p>
     <p class="feat-p2" data-i18n-html="fau_212"><strong>엑스레이와 받아쓰기.</strong> <em>오디오 엑스레이…</em>는 형식, 채널, 태그와 모든 메타데이터를 보여 주고, <em>받아쓰기…</em>는 녹음을 글로 바꿉니다.</p>
     <div class="feat-mark" data-i18n="fau_mark2">자르기 · 나누기 · 합치기 · 형식 변경 · MP3 태그 · 음량 · 속도 · 무음 · 쉼 · 엑스레이 · 받아쓰기</div>
     <p class="feat-note">

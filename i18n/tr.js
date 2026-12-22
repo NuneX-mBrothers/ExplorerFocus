@@ -305,7 +305,7 @@ window.I18N.tr = {
   "pr_soon": "Premium'u doğrudan uygulamadan satın alırsınız: sarı PREMIUM düğmesine tıklayın, bir plan seçin ve bir Stripe sayfasında ödeyin. Anahtar hemen gelir; uygulamada ve e-postayla. Elinizdeki Premium anahtarları çalışmaya devam eder.",
   "nav_prices": "Fiyatlar",
   "pr_prices_h": "Fiyatlar",
-  "pr_price_intro": "Premium, 3 bilgisayar için. Lansman fiyatı 31 Aralık 2026 tarihine kadar geçerlidir.",
+  "pr_price_intro": "Premium, 3 bilgisayar için. Lansman fiyatı 28 Şubat 2027 tarihine kadar geçerlidir.",
   "pr_th_plan": "Plan",
   "pr_th_price": "Fiyat",
   "pr_th_launch": "Lansman fiyatı",

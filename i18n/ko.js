@@ -304,7 +304,7 @@ window.I18N.ko = {
   "pr_soon": "Premium은 앱 안에서 바로 구매합니다. 노란색 PREMIUM 버튼을 누르고 요금제를 선택한 뒤 Stripe 페이지에서 결제하세요. 키는 앱과 이메일로 바로 도착합니다. 이미 가지고 계신 Premium 키는 계속 사용할 수 있습니다.",
   "nav_prices": "가격",
   "pr_prices_h": "가격",
-  "pr_price_intro": "Premium, 컴퓨터 3대. 출시 기념가는 2026년 12월 31일까지입니다.",
+  "pr_price_intro": "Premium, 컴퓨터 3대. 출시 기념가는 2027년 2월 28일까지입니다.",
   "pr_th_plan": "요금제",
   "pr_th_price": "가격",
   "pr_th_launch": "출시 기념가",

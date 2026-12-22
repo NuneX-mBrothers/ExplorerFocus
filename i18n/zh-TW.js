@@ -308,7 +308,7 @@ window.I18N["zh-TW"] = {
   "pr_soon": "Premium 直接在 App 內購買：點選黃色的 PREMIUM 按鈕，選擇方案，在 Stripe 頁面上付款。金鑰會立即送達，App 內和電子郵件中都會收到。你已經有的 Premium 金鑰會繼續有效。",
   "nav_prices": "價格",
   "pr_prices_h": "價格",
-  "pr_price_intro": "Premium，適用於 3 台電腦。首發價有效期至2026年12月31日。",
+  "pr_price_intro": "Premium，適用於 3 台電腦。首發價有效期至2027年2月28日。",
   "pr_th_plan": "方案",
   "pr_th_price": "價格",
   "pr_th_launch": "首發價",

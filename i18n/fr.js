@@ -304,7 +304,7 @@ window.I18N.fr = {
   "pr_soon": "Le Premium s'achète directement dans l'app : cliquez sur le bouton jaune PREMIUM, choisissez la formule et payez sur une page Stripe. La clé arrive aussitôt, dans l'app et par e-mail. Les clés Premium que vous avez déjà continuent de fonctionner.",
   "nav_prices": "Tarifs",
   "pr_prices_h": "Tarifs",
-  "pr_price_intro": "Premium, pour 3 ordinateurs. Le prix de lancement est valable jusqu'au 31 décembre 2026.",
+  "pr_price_intro": "Premium, pour 3 ordinateurs. Le prix de lancement est valable jusqu'au 28 février 2027.",
   "pr_th_plan": "Formule",
   "pr_th_price": "Prix",
   "pr_th_launch": "Prix de lancement",

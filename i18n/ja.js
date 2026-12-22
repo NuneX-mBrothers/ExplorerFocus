@@ -304,7 +304,7 @@ window.I18N.ja = {
   "pr_soon": "PREMIUM はアプリ内で購入できます。黄色の PREMIUM ボタンをクリックし、プランを選んで、Stripe のページでお支払いください。キーはすぐに、アプリ内とメールで届きます。お持ちの PREMIUM キーは引き続きご利用いただけます。",
   "nav_prices": "料金",
   "pr_prices_h": "料金",
-  "pr_price_intro": "Premium（パソコン 3 台）。発売記念価格は2026年12月31日までです。",
+  "pr_price_intro": "Premium（パソコン 3 台）。発売記念価格は2027年2月28日までです。",
   "pr_th_plan": "プラン",
   "pr_th_price": "価格",
   "pr_th_launch": "発売記念価格",

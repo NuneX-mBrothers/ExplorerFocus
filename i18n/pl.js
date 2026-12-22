@@ -304,7 +304,7 @@ window.I18N.pl = {
   "pr_soon": "Premium kupujesz w samej aplikacji: kliknij żółty przycisk PREMIUM, wybierz plan i zapłać na stronie Stripe. Klucz przychodzi od razu, w aplikacji i e-mailem. Klucze Premium, które już masz, nadal działają.",
   "nav_prices": "Ceny",
   "pr_prices_h": "Ceny",
-  "pr_price_intro": "Premium na 3 komputery. Cena premierowa obowiązuje do 31 grudnia 2026.",
+  "pr_price_intro": "Premium na 3 komputery. Cena premierowa obowiązuje do 28 lutego 2027.",
   "pr_th_plan": "Plan",
   "pr_th_price": "Cena",
   "pr_th_launch": "Cena premierowa",

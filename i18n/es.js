@@ -304,7 +304,7 @@ window.I18N.es = {
   "pr_soon": "Premium se compra en la propia app: pulsa el botón amarillo PREMIUM, elige el plan y paga en una página de Stripe. La clave llega al momento, en la app y por correo. Las claves Premium que ya tienes siguen funcionando.",
   "nav_prices": "Precios",
   "pr_prices_h": "Precios",
-  "pr_price_intro": "Premium, para 3 ordenadores. El precio de lanzamiento vale hasta el 31 de diciembre de 2026.",
+  "pr_price_intro": "Premium, para 3 ordenadores. El precio de lanzamiento vale hasta el 28 de febrero de 2027.",
   "pr_th_plan": "Plan",
   "pr_th_price": "Precio",
   "pr_th_launch": "Precio de lanzamiento",

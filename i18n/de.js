@@ -304,7 +304,7 @@ window.I18N.de = {
   "pr_soon": "Premium kaufst du direkt in der App: Klicke auf den gelben PREMIUM-Knopf, wähle den Tarif und bezahle auf einer Stripe-Seite. Der Schlüssel kommt sofort, in der App und per E-Mail. Premium-Schlüssel, die du schon hast, funktionieren weiter.",
   "nav_prices": "Preise",
   "pr_prices_h": "Preise",
-  "pr_price_intro": "Premium, für 3 Computer. Der Einführungspreis gilt bis zum 31. Dezember 2026.",
+  "pr_price_intro": "Premium, für 3 Computer. Der Einführungspreis gilt bis zum 28. Februar 2027.",
   "pr_th_plan": "Tarif",
   "pr_th_price": "Preis",
   "pr_th_launch": "Einführungspreis",

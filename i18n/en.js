@@ -304,7 +304,7 @@ window.I18N.en = {
   "pr_soon": "You buy Premium in the app itself: click the yellow PREMIUM button, choose a plan and pay on a Stripe page. The key arrives right away, in the app and by email. Premium keys you already have keep working.",
   "nav_prices": "Prices",
   "pr_prices_h": "Prices",
-  "pr_price_intro": "Premium, for 3 computers. The launch price is valid until 31 December 2026.",
+  "pr_price_intro": "Premium, for 3 computers. The launch price is valid until 28 February 2027.",
   "pr_th_plan": "Plan",
   "pr_th_price": "Price",
   "pr_th_launch": "Launch price",

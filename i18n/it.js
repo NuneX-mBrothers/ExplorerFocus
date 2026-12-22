@@ -304,7 +304,7 @@ window.I18N.it = {
   "pr_soon": "Premium si acquista direttamente nell'app: clicca sul pulsante giallo PREMIUM, scegli il piano e paga su una pagina di Stripe. La chiave arriva subito, nell'app e via email. Le chiavi Premium che hai già continuano a funzionare.",
   "nav_prices": "Prezzi",
   "pr_prices_h": "Prezzi",
-  "pr_price_intro": "Premium, per 3 computer. Il prezzo di lancio vale fino al 31 dicembre 2026.",
+  "pr_price_intro": "Premium, per 3 computer. Il prezzo di lancio vale fino al 28 febbraio 2027.",
   "pr_th_plan": "Piano",
   "pr_th_price": "Prezzo",
   "pr_th_launch": "Prezzo di lancio",

@@ -304,7 +304,7 @@ window.I18N.zh = {
   "pr_soon": "高级版直接在应用内购买：点击黄色的 PREMIUM 按钮，选择方案，在 Stripe 页面上付款。密钥会立即送达，应用内和电子邮件中都会收到。你已有的高级版密钥继续有效。",
   "nav_prices": "价格",
   "pr_prices_h": "价格",
-  "pr_price_intro": "Premium，适用于 3 台电脑。首发价有效期至2026年12月31日。",
+  "pr_price_intro": "Premium，适用于 3 台电脑。首发价有效期至2027年2月28日。",
   "pr_th_plan": "方案",
   "pr_th_price": "价格",
   "pr_th_launch": "首发价",

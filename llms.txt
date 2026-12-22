@@ -5,12 +5,14 @@
 ## What it does
 
 - **Profiles:** each tab is a profile with its own tree of folders, so the folders of each piece of work are always one click away.
-- **Dual Pane:** two folders side by side in one window, each with its own tree. Copy and move what's checked in one click, or drag between them, and verify them (free); Bulk copy, Mirror and Sync list every file with what will happen to it, with a preview of both versions, and nothing changes until it's confirmed (seeing what will change is free; running it is PREMIUM).
+- **Dual Pane:** two folders side by side in one window, each with its own tree. Copy and move what's checked in one click, or drag between them, and verify them (free); Bulk copy, Mirror and Sync list every file with what will happen to it, with a preview of both versions, and nothing changes until it's confirmed (seeing what will change is free; running it is PREMIUM). Link panes marks, file by file, what is different between the two folders, also the folders that are not the same inside, and Swap panes switches the two sides (free).
+- **What do you need to do today?** A window with 24 everyday tasks, from listening to a book to merging PDFs, each with three steps. It appears once a day and can be turned off (free).
+- **Columns:** more than the usual ones to choose from, folder by folder: for photos (date taken, camera, lens, nearest town), videos (quality, audio languages, subtitles) and music (track, artist, album) (free).
 - **Preview:** code, Markdown, PDF, Word, Excel, e-books, images, video and audio, in a side pane or a separate window.
 - **Encrypted vaults:** AES-256, in a format compatible with Cryptomator, readable on Android, iOS, macOS and Linux. They open as an ordinary drive letter.
 - **Remote connections:** SFTP, FTP, WebDAV, Dropbox and OneDrive, in the same tree as local folders.
 - **Tools:** PDF (merge, split and more), images, video and audio, text recognition (OCR), transcription and dictation, and translation, all running on the computer.
-- **Read aloud and audiobooks:** English e-books and PDFs read aloud with 28 natural voices, American and British, with the sentence and the word highlighted, each book with its own speed, a sleep timer and marks (free). EPUB to audiobook: an MP3 per chapter with the cover, an M4B with chapters, or an EPUB 3 with the voice inside, with one voice or several: the narrator, one voice for men and another for women (PREMIUM; a sample of up to 3 minutes is free). Everything runs on the computer: the voices are downloaded once, with permission, and books are never uploaded.
+- **Read aloud and audiobooks:** English e-books and PDFs read aloud with 28 natural voices, American and British, with the sentence and the word highlighted, each book with its own speed, a sleep timer and marks (free). EPUB to audiobook: an MP3 per chapter with the cover, an M4B with chapters, or an EPUB 3 with the voice inside, with one voice or up to five: the narrator, two for men and two for women, in English books (PREMIUM; a sample of up to 3 minutes is free). Everything runs on the computer: the voices are downloaded once, with permission, and books are never uploaded.
 - **DAISY and audiobook formats:** DAISY 2.02 and DAISY 3 talking books (with text, or audio only) and W3C Audiobooks (.lpf) and Readium audiobooks (.audiobook) are recognised as e-books and play with their own recorded voice, with what is being heard highlighted (free).
 - **Compressed archives:** ZIP, RAR, 7z and TAR open like folders. ZIP, TAR, TAR.GZ and TAR.BZ2 archives are created from the right-click menu, with no other programs to install, and open in WinZip, WinRAR and 7-Zip; RAR too, with WinRAR installed. A password on ZIP (AES-256) and RAR is PREMIUM.
 - **Context menus:** the right-click menus in the tree and the list show the options in columns and, at the top, where the action takes place or how many items are selected.
@@ -28,7 +30,7 @@
 - **One signed .exe, with no installer and nothing else to install** (self-contained, .NET 10 and WPF). A .zip is also available for organisations that block .exe downloads.
 - **Free version with no time limit, no account and no ads.** PREMIUM adds more; the current price is on the website.
 - **Privacy:** the app works on the computer; the only things it sends are listed on the privacy page, and the anonymous usage counts can be turned off.
-- **Languages:** English (UK and US), Portuguese (Portugal), Portuguese (Brazil), Spanish, French, Italian, German, Polish, Russian, Arabic, Hindi, Chinese (Simplified and Traditional), Japanese and Korean.
+- **Languages:** English (UK and US), Portuguese (Portugal), Portuguese (Brazil), Spanish, French, Italian, German, Polish, Russian, Arabic, Hindi, Chinese (Simplified and Traditional), Japanese, Korean, Hebrew, Ukrainian, Greek and Turkish.
 - **Uninstalling:** About (the "i" button at the top right) → "Remove ExplorerFocus from this computer…".
 
 ## Links

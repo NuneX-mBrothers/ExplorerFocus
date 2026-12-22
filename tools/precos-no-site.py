@@ -161,6 +161,10 @@ CHAVES = ("nav_prices", "pr_prices_h", "pr_price_intro", "pr_th_plan", "pr_th_pr
           "pr_p_1ano", "pr_l_1ano", "pr_p_3anos", "pr_l_3anos", "pr_p_vida", "pr_l_vida", "pr_price_vat", "pr_buy_soon")
 
 def main():
+    # 22/12/2026: este programa é de 04/11, de antes de as compras abrirem. Corrido hoje, repõe «As compras abrem nos próximos dias»
+    # e tira a oferta para empresas (24/11) das 20 línguas. A data e os preços mudam-se nas chaves pr_price_intro, pr_p_* e pr_l_*.
+    if 'id="companies"' in open(INDEX, encoding="utf-8").read():
+        sys.exit("⛔ este programa está desatualizado: apagava a oferta para empresas e a frase das compras. Mudar as chaves pr_* à mão.")
     p = json.load(open(PRECOS, encoding="utf-8"))
     if p.get("moeda") != "EUR":
         sys.exit("⛔ o preçário não está em euros")

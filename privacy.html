@@ -53,6 +53,8 @@
   th, td { text-align:left; vertical-align:top; padding:8px 10px; border-bottom:1px solid var(--border-1); color:var(--fg-1); }
   th { color:var(--fg-0); font-weight:600; border-bottom:1px solid var(--border-2); }
   footer { margin-top:54px; padding-top:20px; border-top:1px solid var(--border-1); font-family:var(--font-mono); font-size:12px; color:var(--fg-2); }
+  .cop { margin-left:.45rem; padding:.05rem .6rem; border:1px solid currentColor; border-radius:999px; background:none; color:inherit; font:inherit; font-size:.85em; white-space:nowrap; cursor:pointer; }
+  .cop:hover { color:var(--accent); }
 </style>
 </head>
 <body>
@@ -69,7 +71,7 @@
   <p class="lead"><strong>Who we are.</strong> ExplorerFocus is made by Intrepid Parallel, Lda ("we", "us"), Av. Afonso
   Costa, 20, Galeria Esq., 1900-036 Lisboa, Portugal, single registration and tax number (NIPC) 519724976. mBrothers is
   a brand used by Intrepid Parallel, Lda. For anything about your data, write to
-  <a href="mailto:explorerfocus@intrepidparallel.com">explorerfocus@intrepidparallel.com</a>.</p>
+  <a href="mailto:explorerfocus@intrepidparallel.com">explorerfocus@intrepidparallel.com</a><button type="button" class="cop" data-c="explorerfocus@intrepidparallel.com" data-ok="Copied" title="Copy the email address">Copy</button>.</p>
 
   <div class="card">
     <strong>The short version</strong>
@@ -260,7 +262,7 @@
 
   <h2>Your rights</h2>
   <p>You can ask us to see, correct or delete your data, to stop using it, or to receive a copy of it. Write to
-  <a href="mailto:explorerfocus@intrepidparallel.com">explorerfocus@intrepidparallel.com</a> and we will answer within
+  <a href="mailto:explorerfocus@intrepidparallel.com">explorerfocus@intrepidparallel.com</a><button type="button" class="cop" data-c="explorerfocus@intrepidparallel.com" data-ok="Copied" title="Copy the email address">Copy</button> and we will answer within
   one month. If we delete a licence record, we can no longer send codes for it, renew it or move it to another
   computer, and for the giveaway the special price is lost.</p>
   <p>You can also complain to the Portuguese data protection authority, the CNPD
@@ -356,7 +358,7 @@
   keep, we tell you in the app.</p>
 
   <h2>Contact</h2>
-  <p><a href="mailto:explorerfocus@intrepidparallel.com">explorerfocus@intrepidparallel.com</a> · Intrepid Parallel,
+  <p><a href="mailto:explorerfocus@intrepidparallel.com">explorerfocus@intrepidparallel.com</a><button type="button" class="cop" data-c="explorerfocus@intrepidparallel.com" data-ok="Copied" title="Copy the email address">Copy</button> · Intrepid Parallel,
   Lda, Av. Afonso Costa, 20, Galeria Esq., 1900-036 Lisboa, Portugal.</p>
 
   <footer>
@@ -365,5 +367,13 @@
   </footer>
 
 </div>
+<script>
+// Copy the address, for people who use another mail program. If the browser refuses, the address is shown on the button, ready to select.
+[].forEach.call(document.querySelectorAll('.cop'),function(b){var t,w=b.textContent,v=b.getAttribute('data-c');b.addEventListener('click',function(){
+  function ok(){b.textContent=b.getAttribute('data-ok');clearTimeout(t);t=setTimeout(function(){b.textContent=w},2200)}
+  function no(){b.textContent=v;b.style.userSelect='all'}
+  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(v).then(ok,no);else no();
+})});
+</script>
 </body>
 </html>

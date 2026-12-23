@@ -153,10 +153,10 @@ a:hover>.im i,button:hover>.im i{transform:scale(1.14)}
 .trilho{flex:1;height:6px;border-radius:9px;background:var(--linha);overflow:hidden}
 .trilho i{display:block;height:100%;width:0;background:var(--pasta2);transition:width .25s linear}
 /* fotografias */
-.monte{position:relative;aspect-ratio:1/.86}
+.monte{position:relative;aspect-ratio:1/.86;container-type:inline-size;--mes:7.1}:lang(uk) .monte,:lang(tr) .monte,:lang(pl) .monte,:lang(ar) .monte{--mes:7.8}:lang(el) .monte{--mes:9}
 .monte img{position:absolute;width:27%;aspect-ratio:4/3;object-fit:cover;border:4px solid #fff;border-radius:4px;box-shadow:0 2px 9px #10243a33;left:var(--x);top:var(--y);rotate:var(--r);transition:left .7s,top .7s,rotate .7s;transition-timing-function:cubic-bezier(.3,.8,.3,1);transition-delay:calc(var(--n)*35ms)}
 .monte.arr img{left:var(--ax);top:var(--ay);rotate:0deg}
-.monte .mes{position:absolute;top:0;width:30%;text-align:center;font-weight:700;font-size:.95rem;background:var(--pasta);border-radius:8px;padding:.35rem .2rem;opacity:0;transition:opacity .4s .3s}
+.monte .mes{position:absolute;top:0;width:30%;text-align:center;font-weight:700;font-size:.8rem;font-size:min(.95rem,calc((30cqw - .5rem)/var(--mes)));white-space:nowrap;background:var(--pasta);border-radius:8px;padding:.35rem .2rem;opacity:0;transition:opacity .4s .3s}
 .monte.arr .mes{opacity:1}
 /* pdf */
 .juntar{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:clamp(.8rem,3vw,2rem);align-items:center}

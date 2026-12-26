@@ -66,7 +66,7 @@
     <svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg"><rect width="32" height="32" rx="6" fill="#16181B"/><path d="M16 4l12 12-12 12L4 16z" fill="#E0A458"/></svg>
     <h1>Privacy Policy</h1>
   </div>
-  <div class="updated">ExplorerFocus · Last updated: 24 December 2026</div>
+  <div class="updated">ExplorerFocus · Last updated: 26 December 2026</div>
 
   <p class="lead"><strong>Who we are.</strong> ExplorerFocus is made by Intrepid Parallel, Lda ("we", "us"), Av. Afonso
   Costa, 20, Galeria Esq., 1900-036 Lisboa, Portugal, single registration and tax number (NIPC) 519724976. mBrothers is
@@ -96,7 +96,7 @@
     <tbody>
       <tr><td>The app checks for updates (you can turn this off)</td><td>a request for a small version file</td><td>GitHub Pages</td><td>nothing</td></tr>
       <tr><td>You accept an update</td><td>the download of the new version</td><td>GitHub</td><td>nothing</td></tr>
-      <tr><td>The app starts (you can turn this off in <em>About → Send usage statistics</em>)</td><td>usage statistics: a random number of this installation (not the computer identifier), the app's version, edition and language</td><td>our server</td><td>see <em>Usage statistics</em></td></tr>
+      <tr><td>The app starts (you can turn this off in <em>About → Send usage statistics</em>)</td><td>usage statistics: a random number of this installation, always the same (not the computer identifier), the app's name, version (and the previous one, after an update), edition and language, whether the licence is free or PREMIUM, and the names of the parts and features of the app that were used or tried</td><td>our server</td><td>see <em>Usage statistics</em></td></tr>
       <tr><td>You download the voice, speech, translation or camera background models (the app asks first)</td><td>the download request</td><td>Hugging Face, GitHub, nuget.org</td><td>nothing</td></tr>
       <tr><td>You install the vault drive engine (Dokany)</td><td>the download request</td><td>GitHub</td><td>nothing</td></tr>
       <tr><td>You ask <em>My machine</em> for your public address</td><td>a request</td><td>ipify.org or Amazon</td><td>nothing</td></tr>
@@ -104,11 +104,11 @@
       <tr><td>You connect a cloud account or a server</td><td>your sign-in, directly</td><td>the provider or server you chose</td><td>nothing</td></tr>
       <tr><td>You open <em>Activate PREMIUM on this computer</em>, after allowing the connection</td><td>first, only this computer's identifier, to check whether it already has a licence (for example after reinstalling Windows); then, to show the plans and their prices, the identifier and your Windows currency (to show an approximate price); for the price of a renewal or an upgrade, also its licence key</td><td>our licence server</td><td>see <em>Visits</em> and <em>Requests</em></td></tr>
       <tr><td>You open <em>Licence status</em>, or a key arrives from our server and the app confirms it</td><td>this computer's identifier, a random code, and its licence key if it has one</td><td>our licence server</td><td>see <em>Visits</em> and <em>Requests</em></td></tr>
-      <tr><td>This computer has a licence, whenever needed to confirm it</td><td>this computer's identifier and its licence key</td><td>our licence server</td><td>see <em>Requests</em></td></tr>
+      <tr><td>This computer has a licence, whenever needed to confirm it or to fetch its new key after a renewal</td><td>this computer's identifier and its licence key</td><td>our licence server</td><td>see <em>Requests</em></td></tr>
       <tr><td>You use your licence on this computer (<em>I already have a licence</em>)</td><td>this computer's identifier and its name in Windows, the licence email, the code we sent to it, the app's language (for the email), a name if you write one, and your answer about promotions if you give one</td><td>our licence server</td><td>see <em>Licences</em></td></tr>
       <tr><td>You deactivate PREMIUM on this computer</td><td>this computer's identifier and its licence key</td><td>our licence server</td><td>see <em>Licences</em></td></tr>
       <tr><td>You activate the giveaway edition (optional)</td><td>this computer's identifier</td><td>our licence server</td><td>the identifier, only encrypted, and the time</td></tr>
-      <tr><td>You buy, renew or add computers</td><td>in the app, the licence email and the plan; on the payment page, your payment details, country and address</td><td>our licence server; Stripe, for Sold through Link, LLC</td><td>see <em>Buying</em></td></tr>
+      <tr><td>You buy, renew or add computers</td><td>in the app, always this computer's identifier and the app's language. For a new licence: the licence email, the plan, the number of computers, a name if you write one and your answer about promotions if you give one. To renew or change to lifetime: the licence key and the plan. To add computers: how many, and the licence key or, on a computer without one, the licence email, the code we sent to it and a name if you write one. When buying or adding computers, also a one-time password the app uses to fetch the key. On the payment page, your payment details, country and address</td><td>our licence server; Stripe, for Sold through Link, LLC</td><td>see <em>Buying</em></td></tr>
       <tr><td>A request to our licence server that you made gets no answer (the app then checks the connection, to tell you why)</td><td>a request for each site's home page, with only the app's version (like any visit to a website, they see the IP address)</td><td>GitHub Pages, Microsoft and Cloudflare</td><td>nothing</td></tr>
       <tr><td>You write to us</td><td>your email and your message</td><td>us, and the artificial intelligence service our automatic assistant uses</td><td>your email and message, to answer you</td></tr>
     </tbody>
@@ -134,7 +134,9 @@
         receives your payment details, country and address directly, under its own
         <a href="https://link.com/privacy" target="_blank" rel="noopener">privacy policy</a>, and sends you the receipt and
         the invoice. From Stripe we keep, for each payment, your email, your country, the amounts (with the tax and any
-        refund), the type of payment and its status, and the computer it was for. Never your card details, and not the
+        refund), the type of payment
+        and its status, and the computer it was for. That computer's identifier is the reference of the payment, also at
+        Stripe. Never your card details, and not the
         name or VAT number you may give on the payment page. A refunded purchase cancels its licence.</li>
     <li><strong>Offer pages.</strong> If you register your email on one of our offer pages, we keep only a secure
         fingerprint of it (a keyed hash), to give you the offer price when you buy with that same email in the app. If
@@ -143,7 +145,8 @@
         language, the plan and its dates, what you paid, the identifiers and Windows names of the computers it is used
         on (three, or more if you bought more), the keys issued for them, the emails we sent you, a history of what was
         done to the licence and by whom (issued, used on a computer, released, details corrected), and your answers
-        about promotions, with the date, the channel and the version of the text, as proof of what you chose.</li>
+        about promotions, with the date, the channel and the version of the text, as proof of what you chose.
+        When a computer is deactivated, its identifier leaves the licence and stays in its history only encrypted.</li>
     <li><strong>Requests.</strong> The app talks to our licence server when you open the PREMIUM window, check your licence
         or activate it. If this computer has a licence, it also confirms it whenever needed. For each of these requests we keep
         the time, what was asked and the answer, with the computer identifier encrypted, for support and to stop abuse.
@@ -157,10 +160,12 @@
         deleted once it has not visited for 12 months; the totals by day, week, month and year, by country, by US
         state and by version of the app, stay, and they carry nothing about any computer.</li>
     <li><strong>Usage statistics.</strong> When the app starts, it sends a random number of this installation, created by
-        the app and not taken from your computer or from you, with the app's version, edition and language. The server
+        the app, always the same, and not taken from your computer or from you, with the app's name, version (and the
+        previous one, after an update), edition and language, whether the licence is free or PREMIUM, and the names of
+        the parts and features of the app that were used or tried. It never sends names of files or folders. The server
         works out the country (in the United States, the state) from the connection and does not keep the IP address. We
         keep each installation's line, with the number encrypted, until it has sent nothing for 12 months; after that only
-        totals remain. You can turn this off in <em>About → Send usage statistics</em>.</li>
+        totals remain. The names of the parts and features are kept only in totals, never in that line. You can turn this off in <em>About → Send usage statistics</em>.</li>
     <li><strong>Where our users are, roughly.</strong> The first time a computer contacts our server, the server works
         out an approximate area from the connection (country, region, nearest town) and adds one to a count for that
         area and month. The count is not linked to your computer or to you. The IP address is read only for that
@@ -225,7 +230,7 @@
     <li><strong>ExplorerFocus news by email,</strong> only with your consent, which you give by typing the code and can
         withdraw with one click in any news email.</li>
     <li><strong>The usage statistics,</strong> to know how many installations use the app, in which versions, languages
-        and countries (our legitimate interest). You can turn them off in <em>About → Send usage statistics</em>.</li>
+        and countries, and which parts of it are used (our legitimate interest). You can turn them off in <em>About → Send usage statistics</em>.</li>
   </ul>
 
   <h2>How long we keep it</h2>
@@ -239,10 +244,11 @@
       <tr><td>Your answers about promotions</td><td>while your customer record exists; anonymising removes the email from them</td></tr>
       <tr><td>The request records</td><td>1 year</td></tr>
       <tr><td>The usage statistics of an installation</td><td>until it has sent nothing for 12 months; the totals stay</td></tr>
+      <tr><td>Which parts and features of the app are used</td><td>only as totals, which carry nothing about any installation; they stay</td></tr>
       <tr><td>The payment records</td><td>for as long as accounting law requires</td></tr>
       <tr><td>The visits of a computer</td><td>until it has not visited for 12 months</td></tr>
       <tr><td>The codes, the code requests and the errors</td><td>30 days</td></tr>
-      <tr><td>A purchase you started but did not pay for: your computer's identifier, the app's language and, if you wrote it, your name</td><td>30 days</td></tr>
+      <tr><td>A purchase you started but did not pay for: your computer's identifier, the app's language and, if you wrote it, your name</td><td>30 days on our server; what Stripe has follows its own policy</td></tr>
       <tr><td>An email registered on an offer page, without a purchase</td><td>until the day after the offer ends</td></tr>
       <tr><td>A news sign-up you did not confirm</td><td>24 hours (deleted at the next request or, at the latest, in the daily clean-up)</td></tr>
       <tr><td>Your email on the news list, with the proof of your consent</td><td>while you stay on the list; when you leave, your email and its dates are deleted at once, and only your number on the list remains, marked as unsubscribed with the date you left, with nothing about you</td></tr>
@@ -275,7 +281,8 @@
   <h2>Everything else stays on your computer</h2>
   <p>The app stores its settings, your configured folders and trees, and your saved connections
   <strong>locally</strong>, in your Windows user profile. This information never leaves your device except in the cases
-  above.</p>
+  above. Your licence key, its email and our server's last answer are kept in a file that Windows encrypts for your
+  account.</p>
 
   <h3>Cloud connections (Dropbox, OneDrive, Google Drive)</h3>
   <p>Connecting a cloud account is optional. When you do:</p>

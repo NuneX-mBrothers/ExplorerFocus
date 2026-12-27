@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""O site novo do ExplorerFocus (22/12/2026). As páginas já vêm feitas, nas 19 línguas, de Marketing\\ExplorerFocus\\Docs\\pagina-nova (gerar.py --final e instalar.py):
+"""O site novo do ExplorerFocus (22/12/2026). As páginas já vêm feitas, nas 19 línguas, de Marketing\\ExplorerFocus\\Site\\pagina-nova (gerar.py --final e instalar.py):
 aqui não se traduz nada. O .cmd de publicar põe a versão no index.html da raiz e corre este programa, que:
   1. leva essa versão a todas as outras páginas (index.html e everything.html de cada língua);
   2. refaz o sitemap.xml.
